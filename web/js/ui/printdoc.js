@@ -141,7 +141,7 @@ export function worksheetDoc(app, ex, meta, { solution = false, answer = null } 
     }
   }
   if (find) {
-    parts.push(h('h2', {}, app.t('exercise.findLabel')));
+    parts.push(h('h2', {}, app.t(solution ? 'pdf.equation' : 'exercise.findLabel')));
     if (solution) parts.push(...findSolutionText(ex, result).split('\n').map((x) => h('p', { class: 'eq' }, x)));
     else if (answer?.find) {
       const check = checkEquation(ex, answer.find);
