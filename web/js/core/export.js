@@ -1,4 +1,5 @@
 // Text exports of a simulation result: CSV raw data and TikZ (tikz-timing), as +dw/+export/diagram.m.
+import { BAR, toLatex } from './notation.js';
 const labelOf = (t, mode) => (mode === 'name' ? t.name : t.label);
 
 export function toCsv(result, labelMode = 'both') {
@@ -19,11 +20,21 @@ export function toTikz(result, labelMode = 'both') {
       parts.push(t.kind === 'bus' ? `${len}D{${v}}` : `${len}${v ? 'H' : 'L'}`);
       start = k;
     }
-    const label = labelOf(t, labelMode).replaceAll('·', '$\\cdot$').replaceAll('¬', '$\\lnot$').replaceAll('_', '\\_');
+    const label = latexLabel(labelOf(t, labelMode));
     lines.push(`  ${label} & ${parts.join(' ')} \\\\`);
   }
   lines.push('\\extracode');
   lines.push(`  \\begin{pgfonlayer}{background}\\vertlines[help lines, dashed]{0,1,...,${result.steps}}\\end{pgfonlayer}`);
   lines.push('\\end{tikztimingtable}');
   return lines.join('\n');
+}
+
+// TikZ label: names with the bar (Q̄) and "¬…" become \overline{…}; · and _ are escaped
+export function latexLabel(text) {
+  const escText = (t) => t.replaceAll('_', '\\_').replaceAll('·', '$\\cdot$');
+  const barred = new RegExp(`((?:[^${BAR}]${BAR})+)`, 'gu');
+  return String(text).split(barred).map((part, i) => {
+    if (i % 2) return `$\\overline{${part.replaceAll(BAR, '').replaceAll('_', '\\_')}}$`;
+    return part.includes('¬') ? `$${toLatex(part)}$` : escText(part);
+  }).join('');
 }

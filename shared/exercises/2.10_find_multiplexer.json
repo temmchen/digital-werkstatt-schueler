@@ -1,0 +1,139 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.10",
+  "level": 2,
+  "type": "G",
+  "title": {
+    "de": "Verknüpfung finden: Datenwahl",
+    "fr": "Trouver la fonction : sélecteur de données"
+  },
+  "text": {
+    "de": "Eine Schaltung hat die Eingänge S, A und B und den Ausgang Q. Das Zeitablaufdiagramm zeigt alle Eingangskombinationen, aber nicht der Reihe nach. Fülle zuerst die Wahrheitstabelle aus dem Diagramm aus. Stelle dann die Gleichung für Q auf und vereinfache sie.",
+    "fr": "Un circuit a les entrées S, A et B et la sortie Q. Le chronogramme montre toutes les combinaisons d’entrée, mais pas dans l’ordre. Remplis d’abord la table de vérité à partir du chronogramme. Établis ensuite l’équation de Q et simplifie-la."
+  },
+  "hints": {
+    "de": [
+      "Suche für jede Zeile der Tabelle den Schritt mit derselben Kombination von S, A und B und lies dort Q ab.",
+      "Vergleiche Q mit A und mit B: Bei S = 0 folgt Q dem Eingang A, bei S = 1 dem Eingang B.",
+      "Q = ¬S ∧ A ∨ S ∧ B. Das ist ein Datenwähler (Multiplexer)."
+    ],
+    "fr": [
+      "Pour chaque ligne de la table, cherche le pas avec la même combinaison de S, A et B et relève Q.",
+      "Compare Q avec A et avec B : pour S = 0, Q suit l’entrée A, pour S = 1 l’entrée B.",
+      "Q = ¬S ∧ A ∨ S ∧ B. C’est un sélecteur de données (multiplexeur)."
+    ]
+  },
+  "practice": {
+    "de": "Datenwähler (Multiplexer) schalten zwischen zwei Quellen um: Hand- oder Automatikbetrieb, Sollwert vom Bedienfeld oder vom Leitrechner, Kamera 1 oder Kamera 2 auf denselben Bildschirm.",
+    "fr": "Les multiplexeurs commutent entre deux sources : mode manuel ou automatique, consigne du pupitre ou du calculateur central, caméra 1 ou caméra 2 sur le même écran."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": {
+      "de": "Datenwahl",
+      "fr": "Sélecteur de données"
+    },
+    "inputs": [
+      {
+        "id": "I1",
+        "name": "S",
+        "type": "switch",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "id": "I2",
+        "name": "A",
+        "type": "switch",
+        "x": 0,
+        "y": 5
+      },
+      {
+        "id": "I3",
+        "name": "B",
+        "type": "switch",
+        "x": 0,
+        "y": 9
+      }
+    ],
+    "outputs": [
+      {
+        "id": "Q1",
+        "name": "Q",
+        "x": 22,
+        "y": 6
+      }
+    ],
+    "blocks": [
+      {
+        "id": "B1",
+        "type": "not",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "id": "B2",
+        "type": "and",
+        "x": 11,
+        "y": 4
+      },
+      {
+        "id": "B3",
+        "type": "and",
+        "x": 11,
+        "y": 8
+      },
+      {
+        "id": "B4",
+        "type": "or",
+        "x": 16,
+        "y": 6
+      }
+    ],
+    "wires": [
+      {
+        "from": "I1",
+        "to": "B1.1"
+      },
+      {
+        "from": "B1",
+        "to": "B2.1"
+      },
+      {
+        "from": "I2",
+        "to": "B2.2"
+      },
+      {
+        "from": "I1",
+        "to": "B3.1"
+      },
+      {
+        "from": "I3",
+        "to": "B3.2"
+      },
+      {
+        "from": "B2",
+        "to": "B4.1"
+      },
+      {
+        "from": "B3",
+        "to": "B4.2"
+      },
+      {
+        "from": "B4",
+        "to": "Q1"
+      }
+    ]
+  },
+  "stimulus": {
+    "I1": "0001111001",
+    "I2": "0111001010",
+    "I3": "0011100111"
+  },
+  "task": {
+    "find": [
+      "Q1"
+    ],
+    "table": true
+  }
+}

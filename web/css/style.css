@@ -183,3 +183,9 @@ dialog menu { display: flex; justify-content: flex-end; padding: 0; }
 .logic-row strong { color: var(--accent); }
 @media (max-width: 1100px) { .logic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .logic .logic-schematic { grid-column: 1 / -1; } }
 @media (max-width: 700px) { .logic { grid-template-columns: minmax(0, 1fr); } }
+
+/* NOT as a bar over the letter or the bracket (web/js/core/notation.js) */
+.ov { display: inline-block; line-height: 1.05; border-top: .075em solid currentColor; white-space: nowrap; }
+.logic-preview { min-height: 1.7em; padding: .2em .1em; color: var(--accent); font-size: 1.15em; }
+.find-line { border-bottom: 1px solid #999; padding-bottom: .2em; margin-bottom: 1.2em; }
+.find-box { display: flex; flex-direction: column; gap: .3em; margin-top: .5em; }

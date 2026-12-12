@@ -1,0 +1,92 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "1.8",
+  "level": 1,
+  "type": "G",
+  "title": {
+    "de": "Welches Gatter ist das?",
+    "fr": "Quelle est cette porte ?"
+  },
+  "text": {
+    "de": "Das Zeitablaufdiagramm zeigt die Eingänge A und B und den Ausgang Q eines unbekannten Gatters. Lies ab, in welchen Schritten Q = 1 ist, und gib die Gleichung für Q ein, zum Beispiel Q = A ∧ B.",
+    "fr": "Le chronogramme montre les entrées A et B et la sortie Q d’une porte inconnue. Relève les pas où Q = 1 et écris l’équation de Q, par exemple Q = A ∧ B."
+  },
+  "hints": {
+    "de": [
+      "Schau dir die Schritte an, in denen Q = 1 ist. Was gilt dort für A und B?",
+      "Q ist schon 1, wenn nur einer der beiden Eingänge 1 ist.",
+      "Das ist die ODER-Verknüpfung: Q = A ∨ B."
+    ],
+    "fr": [
+      "Regarde les pas où Q = 1. Que valent A et B à ces moments ?",
+      "Q vaut déjà 1 quand une seule des deux entrées vaut 1.",
+      "C’est la fonction OU : Q = A ∨ B."
+    ]
+  },
+  "practice": {
+    "de": "So prüft man im Betrieb ein unbekanntes Gerät: Man legt alle Eingangskombinationen an, schreibt die Ausgänge mit (Logikanalysator, Oszilloskop) und schließt daraus auf die Funktion.",
+    "fr": "C’est ainsi qu’on teste un appareil inconnu : on applique toutes les combinaisons d’entrée, on enregistre les sorties (analyseur logique, oscilloscope) et on en déduit la fonction."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": {
+      "de": "Welches Gatter ist das?",
+      "fr": "Quelle est cette porte ?"
+    },
+    "inputs": [
+      {
+        "id": "I1",
+        "name": "A",
+        "type": "switch",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "id": "I2",
+        "name": "B",
+        "type": "switch",
+        "x": 0,
+        "y": 4
+      }
+    ],
+    "outputs": [
+      {
+        "id": "Q1",
+        "name": "Q",
+        "x": 14,
+        "y": 2
+      }
+    ],
+    "blocks": [
+      {
+        "id": "B1",
+        "type": "or",
+        "x": 7,
+        "y": 1
+      }
+    ],
+    "wires": [
+      {
+        "from": "I1",
+        "to": "B1.1"
+      },
+      {
+        "from": "I2",
+        "to": "B1.2"
+      },
+      {
+        "from": "B1",
+        "to": "Q1"
+      }
+    ]
+  },
+  "stimulus": {
+    "I1": "0011010",
+    "I2": "0101100"
+  },
+  "task": {
+    "find": [
+      "Q1"
+    ]
+  }
+}

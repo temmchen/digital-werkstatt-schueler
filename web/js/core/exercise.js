@@ -1,6 +1,7 @@
 // Exercises: combinational test, truth table, checks. Same rules as +dw/+exercise.
 import { compile, simulate, signalString, counterValues } from './sim.js';
 import { normalizeCircuit } from './circuit.js';
+import { parseEquations, evaluate, minimize, sumOfProducts, format, LogicError } from './logic.js';
 
 export function isCombinational(circuit) {
   const net = compile(circuit);
@@ -50,8 +51,8 @@ export function normalizeExercise(raw, file = '') {
   ex.circuit = normalizeCircuit(ex.circuit);
   if (!ex.stimulus) ex.stimulus = {};
   ex.circuit.stimulus = ex.stimulus;
-  const task = { draw: [], counters: [], table: false, build: false, test: {}, faulty: null, free: false, blocks: [], locked: [] };
-  for (const [k, v] of Object.entries(ex.task ?? {})) task[k] = ['draw', 'counters', 'blocks', 'locked'].includes(k) ? [].concat(v) : v;
+  const task = { draw: [], counters: [], find: [], table: false, build: false, test: {}, faulty: null, free: false, blocks: [], locked: [] };
+  for (const [k, v] of Object.entries(ex.task ?? {})) task[k] = ['draw', 'counters', 'find', 'blocks', 'locked'].includes(k) ? [].concat(v) : v;
   if (task.faulty) task.faulty = normalizeCircuit(task.faulty);
   ex.task = task;
   if (!ex.hints) ex.hints = { de: [], fr: [] };
@@ -155,4 +156,77 @@ export function expression(circuit, outputId) {
     return [blk.def.expression(blk.p, parts), parts.length > 1];
   };
   return build(net.outSrc[j])[0];
+}
+
+// ---------------------------------------------------------------------------
+// Task "find": the timing diagram is given, the student writes the equation of every
+// output in task.find. The equation is evaluated at every step with the input
+// values of the diagram; a step counts when it gives the output of the diagram.
+
+// values seen in the diagram per output: one character per truth-table row,
+// '0'/'1' where the combination occurs, 'x' where it never occurs (free)
+export function findTable(ex, result = simulate(ex.circuit, ex.stimulus)) {
+  const inputs = ex.circuit.inputs;
+  const n = inputs.length;
+  const cols = inputs.map((s) => signalString(result, s.id));
+  return Object.fromEntries(ex.task.find.map((id) => {
+    const out = signalString(result, id);
+    const v = Array(2 ** n).fill('x');
+    for (let k = 0; k < result.steps; k++) {
+      if (result.unstable?.[k]) continue;
+      const row = cols.reduce((r, c) => r * 2 + (c[k] === '1' ? 1 : 0), 0);
+      v[row] = out[k];
+    }
+    return [id, v.join('')];
+  }));
+}
+
+// shortest equations that fit the diagram, e.g. {Q1: 'A ∧ ¬B'}
+export function findSolution(ex, result) {
+  const names = ex.circuit.inputs.map((s) => s.name);
+  const table = findTable(ex, result);
+  return Object.fromEntries(ex.task.find.map((id) => [id, format(sumOfProducts(minimize(table[id], names.length), names))]));
+}
+
+export function findSolutionText(ex, result) {
+  const sol = findSolution(ex, result);
+  return ex.task.find.map((id) => `${ex.circuit.outputs.find((o) => o.id === id).name} = ${sol[id]}`).join('\n');
+}
+
+// res.error: {key, args} of the first problem (syntax, unknown name, missing output)
+export function checkEquation(ex, text) {
+  const result = simulate(ex.circuit, ex.stimulus);
+  const res = { wrong: {}, got: {}, points: 0, maxPoints: 0, passed: false, error: null, solution: findSolution(ex, result) };
+  const outputs = ex.task.find.map((id) => ex.circuit.outputs.find((o) => o.id === id));
+  for (const o of outputs) { res.wrong[o.id] = Array(result.steps).fill(true); res.maxPoints += result.steps; }
+  let parsed;
+  try {
+    parsed = parseEquations(text);
+  } catch (err) {
+    if (!(err instanceof LogicError)) throw err;
+    res.error = { key: err.key, args: err.args ?? [] };
+    return res;
+  }
+  const inputNames = ex.circuit.inputs.map((s) => s.name);
+  const unknown = parsed.inputs.find((name) => !inputNames.includes(name));
+  if (unknown) { res.error = { key: 'exercise.findUnknown', args: [unknown, inputNames.join(', ')] }; return res; }
+  const byName = new Map(parsed.equations.map((e) => [e.name, e]));
+  const cols = ex.circuit.inputs.map((s) => signalString(result, s.id));
+  for (const o of outputs) {
+    // one equation without a name ("A ∧ B") belongs to the only output
+    const eq = byName.get(o.name) ?? (outputs.length === 1 && parsed.equations.length === 1 ? parsed.equations[0] : null);
+    if (!eq) { res.error ??= { key: 'exercise.findMissing', args: [o.name] }; continue; }
+    const expected = signalString(result, o.id);
+    let got = '';
+    for (let k = 0; k < result.steps; k++) {
+      const env = Object.fromEntries(inputNames.map((name, i) => [name, cols[i][k] === '1' ? 1 : 0]));
+      got += String(evaluate(eq.ast, env));
+      const ok = got[k] === expected[k];
+      res.wrong[o.id][k] = !ok;
+      if (ok) res.points += 1;
+    }
+    res.got[o.id] = got;
+  }
+  res.passed = !res.error && res.points === res.maxPoints;
+  return res;
 }

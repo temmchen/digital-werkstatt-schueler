@@ -230,7 +230,14 @@
     "infoBuild": "Diese Schaltung baust du in der Werkstatt. Eingänge und Ausgänge sind vorgegeben. „Kontrolle“ vergleicht deine Schaltung mit der Musterschaltung.",
     "infoFault": "In dieser Schaltung steckt ein Fehler. Öffne sie in der Werkstatt, finde den Fehler und behebe ihn.",
     "infoFree": "Freie Aufgabe: Öffne die Werkstatt und entwirf deine eigene Lösung.",
-    "infoDemo": "Vorführung: Öffne die Schaltung in der Werkstatt und probiere sie aus."
+    "infoDemo": "Vorführung: Öffne die Schaltung in der Werkstatt und probiere sie aus.",
+    "findHint": "Lies im Diagramm ab, wann der Ausgang 1 ist, und schreibe die Gleichung (eine Zeile je Ausgang). NICHT tippst du als ¬ oder ! – angezeigt wird es als Querstrich über dem Buchstaben.",
+    "findLabel": "Deine Gleichung",
+    "findYours": "{1}*",
+    "findUnknown": "„{1}“ kommt im Diagramm nicht vor. Erlaubt sind: {2}.",
+    "findMissing": "Es fehlt die Gleichung für {1}.",
+    "findSolution": "Eine passende Gleichung: {1}",
+    "findLegend": "{1}* ist der Verlauf deiner Gleichung. Schraffierte Schritte stimmen nicht mit dem Diagramm überein."
   },
   "export": {
     "source": "Quelle",

@@ -2,7 +2,7 @@
 // print dialog ("Save as PDF"). Same content as +dw/+export/protocol.m and worksheet.m.
 import { simulate } from '../core/sim.js';
 import { registry, blockParams } from '../core/blocks.js';
-import { truthTable, expression, checkTraces, checkTable } from '../core/exercise.js';
+import { truthTable, expression, checkTraces, checkTable, checkEquation, findSolutionText } from '../core/exercise.js';
 import { TimingDiagram } from './diagram.js';
 import { drawSchematic } from './schematic.js';
 import { h, s } from './dom.js';
@@ -94,7 +94,10 @@ export function worksheetDoc(app, ex, meta, { solution = false, answer = null } 
   if (!solution && app.pick(ex.text)) parts.push(h('h2', {}, app.t('pdf.task')), h('p', {}, app.pick(ex.text)));
   if (answer?.points) parts.push(h('p', { class: 'eq' }, app.t('exercise.points', answer.points[0], answer.points[1])));
   const buildOnly = task.build && !task.faulty;
-  if (solution || !buildOnly) {
+  const find = (task.find?.length ?? 0) > 0;       // the circuit would give the answer away
+  if (find && !solution) {
+    // no circuit: the diagram is the whole information
+  } else if (solution || !buildOnly) {
     parts.push(h('h2', {}, app.t('pdf.circuit')), schematic(!solution && task.faulty ? task.faulty : ex.circuit));
   } else if (!answer) {
     parts.push(h('h2', {}, app.t('pdf.circuit')), h('p', { class: 'small' }, app.t('pdf.buildHint')),
@@ -107,9 +110,21 @@ export function worksheetDoc(app, ex, meta, { solution = false, answer = null } 
     else parts.push(ttTable(app, tt, solution || task.faulty ? tt.out : tt.out.map((r) => r.map(() => NaN))));
   }
   const hasTraces = task.draw.length || task.counters.length;
-  if ((hasTraces || solution || !tt.valid) && result.steps > 0 && (hasTraces || Object.keys(ex.stimulus).length)) {
+  if ((hasTraces || solution || find || !tt.valid) && result.steps > 0 && (hasTraces || Object.keys(ex.stimulus).length)) {
     parts.push(h('h2', {}, app.t('diagram.title')));
-    if (solution || !hasTraces) parts.push(diagram(app, result, { labelMode: 'name' }));
+    if (answer && find && answer.find?.trim()) {
+      const check = checkEquation(ex, answer.find);
+      const traces = [];
+      const wrong = {};
+      for (const t of result.traces) {
+        traces.push(t);
+        const got = check.got[t.id];
+        if (!got) continue;
+        traces.push({ ...t, id: `${t.id}_eq`, name: app.t('exercise.findYours', t.name), label: app.t('exercise.findYours', t.label ?? t.name), hatch: t.hatch.map(() => false), values: [...got].map(Number) });
+        wrong[`${t.id}_eq`] = check.wrong[t.id];
+      }
+      parts.push(diagram(app, result, { labelMode: 'name', traces, wrong }), h('p', { class: 'small' }, app.t('pdf.wrongLegend')));
+    } else if (solution || !hasTraces) parts.push(diagram(app, result, { labelMode: 'name' }));
     else if (answer) {
       const check = checkTraces(ex, answer.traces);
       const traces = result.traces.map((t) => {
@@ -123,6 +138,17 @@ export function worksheetDoc(app, ex, meta, { solution = false, answer = null } 
       let hint = app.t('pdf.drawHint');
       for (const id of task.counters) hint += ` ${app.t('pdf.counterHint', `${id} · Z`)}`;
       parts.push(h('p', { class: 'small' }, hint), diagram(app, result, { labelMode: 'name', blank: [...task.draw, ...task.counters], guides: task.draw }));
+    }
+  }
+  if (find) {
+    parts.push(h('h2', {}, app.t('exercise.findLabel')));
+    if (solution) parts.push(...findSolutionText(ex, result).split('\n').map((x) => h('p', { class: 'eq' }, x)));
+    else if (answer?.find) {
+      const check = checkEquation(ex, answer.find);
+      parts.push(...answer.find.split(/[;\n]/).filter((x) => x.trim()).map((x) => h('p', { class: 'eq' }, x.trim())),
+        h('p', { class: 'small' }, check.error ? app.t(check.error.key, ...check.error.args) : app.t('exercise.points', check.points, check.maxPoints)));
+    } else {
+      parts.push(...task.find.map((id) => h('p', { class: 'eq find-line' }, `${ex.circuit.outputs.find((o) => o.id === id).name} = `)));
     }
   }
   const hints = app.pick(ex.hints) ?? [];

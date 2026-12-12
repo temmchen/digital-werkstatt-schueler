@@ -1,0 +1,102 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.9",
+  "level": 2,
+  "type": "G",
+  "title": {
+    "de": "Verknüpfung finden: Freigabe mit Störung",
+    "fr": "Trouver la fonction : validation avec défaut"
+  },
+  "text": {
+    "de": "Ein Förderband hat den Schalter E (Einschalten) und den Störungsmelder S. Das Zeitablaufdiagramm zeigt, wann der Motor Q läuft. Finde die Gleichung für Q. Gib sie ein und prüfe sie mit „Kontrolle“.",
+    "fr": "Un convoyeur a l’interrupteur E (marche) et le détecteur de défaut S. Le chronogramme montre quand le moteur Q tourne. Trouve l’équation de Q. Écris-la et vérifie-la avec « Contrôle »."
+  },
+  "hints": {
+    "de": [
+      "Lies jeden Schritt ab und schreibe eine Zeile der Wahrheitstabelle: E, S, Q.",
+      "Q ist nur 1, wenn E = 1 und gleichzeitig S = 0 ist.",
+      "S = 0 heißt „nicht S“: Q = E ∧ ¬S."
+    ],
+    "fr": [
+      "Lis chaque pas et écris une ligne de la table de vérité : E, S, Q.",
+      "Q vaut 1 seulement si E = 1 et en même temps S = 0.",
+      "S = 0 se dit « non S » : Q = E ∧ ¬S."
+    ]
+  },
+  "practice": {
+    "de": "Jede Freigabe in einer Steuerung ist so aufgebaut: Der Befehl wirkt nur, solange keine Störung ansteht. Im SPS-Programm ist das ein Schließer E in Reihe mit einem Öffner S.",
+    "fr": "Toute validation dans une commande est construite ainsi : l’ordre n’agit que tant qu’aucun défaut n’est présent. Dans un programme d’automate, c’est un contact NO E en série avec un contact NF S."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": {
+      "de": "Freigabe mit Störung",
+      "fr": "Validation avec défaut"
+    },
+    "inputs": [
+      {
+        "id": "I1",
+        "name": "E",
+        "type": "switch",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "id": "I2",
+        "name": "S",
+        "type": "switch",
+        "x": 0,
+        "y": 5
+      }
+    ],
+    "outputs": [
+      {
+        "id": "Q1",
+        "name": "Q",
+        "x": 18,
+        "y": 3
+      }
+    ],
+    "blocks": [
+      {
+        "id": "B1",
+        "type": "not",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "id": "B2",
+        "type": "and",
+        "x": 11,
+        "y": 2
+      }
+    ],
+    "wires": [
+      {
+        "from": "I2",
+        "to": "B1.1"
+      },
+      {
+        "from": "I1",
+        "to": "B2.1"
+      },
+      {
+        "from": "B1",
+        "to": "B2.2"
+      },
+      {
+        "from": "B2",
+        "to": "Q1"
+      }
+    ]
+  },
+  "stimulus": {
+    "I1": "01101101",
+    "I2": "00110100"
+  },
+  "task": {
+    "find": [
+      "Q1"
+    ]
+  }
+}

@@ -65,3 +65,16 @@ test('Gray order changes one input per step', () => {
     for (let k = 1; k < o.length; k++) assert.equal((o[k] ^ o[k - 1]).toString(2).replace(/0/g, '').length, 1);
   }
 });
+
+test('NOT with a bar: display and input', async () => {
+  const { toHtml, toLatex, toUnicode, fromBars } = await import('../js/core/notation.js');
+  const { parseEquations } = await import('../js/core/logic.js');
+  assert.equal(toUnicode('Q = ¬A ∧ B'), 'Q = A̅ ∧ B');
+  assert.equal(toLatex('¬(A ∧ ¬B)'), '\\overline{A \\wedge  \\overline{B}}');
+  assert.equal(toHtml('x ¬ y'), 'x ¬ y');
+  assert.equal(fromBars('Q = A̅ ∧ B'), 'Q = ¬(A) ∧ B');
+  assert.equal(fromBars('Q = A̅ ̅∧̅ ̅B̅'), 'Q = ¬(A ∧ B)');
+  const a = parseEquations('Q = A̅̅ ∨ B̅');
+  const b = parseEquations('Q = ¬¬A ∨ ¬B');
+  assert.deepEqual(a.equations, b.equations);
+});

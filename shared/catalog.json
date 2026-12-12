@@ -71,6 +71,16 @@
       "file": "1.7_door_bell.json"
     },
     {
+      "id": "1.8",
+      "level": 1,
+      "type": "G",
+      "title": {
+        "de": "Welches Gatter ist das?",
+        "fr": "Quelle est cette porte ?"
+      },
+      "file": "1.8_find_gate.json"
+    },
+    {
       "id": "2.1",
       "level": 2,
       "type": "Z",
@@ -149,6 +159,26 @@
         "fr": "Recherche de défaut : le logigramme ne correspond pas à la table"
       },
       "file": "2.8_fault_finding.json"
+    },
+    {
+      "id": "2.9",
+      "level": 2,
+      "type": "G",
+      "title": {
+        "de": "Verknüpfung finden: Freigabe mit Störung",
+        "fr": "Trouver la fonction : validation avec défaut"
+      },
+      "file": "2.9_find_enable.json"
+    },
+    {
+      "id": "2.10",
+      "level": 2,
+      "type": "G",
+      "title": {
+        "de": "Verknüpfung finden: Datenwahl",
+        "fr": "Trouver la fonction : sélecteur de données"
+      },
+      "file": "2.10_find_multiplexer.json"
     },
     {
       "id": "3.1",

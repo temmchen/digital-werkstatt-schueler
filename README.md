@@ -21,7 +21,7 @@ Rien à installer, pas de compte, pas de cookies, pas de publicité. La page ne 
 | **Werkbank · Établi** | Einen Baustein ausprobieren: Eingänge schalten, Ausgang und Wahrheitstabelle sehen. | Essayer un bloc : commuter les entrées, voir la sortie et la table de vérité. |
 | **Schaltfunktion · Fonction logique** | Gleichung oder Wahrheitstabelle eingeben: Das Programm baut die Schaltung und läuft die Tabelle Zeile für Zeile durch – du siehst, wann ein Ausgang umschaltet. | Saisir une équation ou une table de vérité : le programme construit le circuit et parcourt la table ligne par ligne – tu vois quand une sortie bascule. |
 | **Schaltungs-Werkstatt · Atelier** | Eigene Schaltungen bauen, prüfen, simulieren, speichern. | Construire, vérifier, simuler et enregistrer ses propres circuits. |
-| **Übungen · Exercices** | 34 Übungen in 5 Stufen, mit Tipps und Kontrolle. | 34 exercices en 5 niveaux, avec indices et contrôle. |
+| **Übungen · Exercices** | 37 Übungen in 5 Stufen, mit Tipps und Kontrolle. | 37 exercices en 5 niveaux, avec indices et contrôle. |
 | **Export** | Protokoll, Arbeitsblatt und Ergebnis als PDF (eine A4-Seite), Diagramm als Bild. | Compte rendu, fiche et résultat en PDF (une page A4), chronogramme en image. |
 
 ## Anleitung · Mode d’emploi

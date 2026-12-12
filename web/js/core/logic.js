@@ -8,6 +8,7 @@
 //   XOR  ⊕ ^ XOR
 //   OR   ∨ | + OR ODER OU
 // Precedence: NOT before AND before XOR before OR. Constants 0 and 1.
+import { fromBars } from './notation.js';
 
 import { BLOCK_W, TERMINAL_W, layout } from './layout.js';
 
@@ -39,7 +40,7 @@ const isNameChar = (c) => /[A-Za-z0-9ÄÖÜäöüß_]/.test(c);
 export function tokenize(text) {
   const tokens = [];
   let i = 0;
-  const s = String(text ?? '').replace(/\r/g, '');
+  const s = fromBars(String(text ?? '').replace(/\r/g, ''));   // A̅ (bar) is NOT as well
   while (i < s.length) {
     const c = s[i];
     if (c === ':' && s[i + 1] === '=') { tokens.push({ t: 'eq', pos: i }); i += 2; continue; }

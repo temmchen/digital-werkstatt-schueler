@@ -50,7 +50,7 @@ Unter der Kopfzeile wählst du den Bereich mit einem Klick auf den Reiter:
 | **Werkbank** | Einen einzelnen Baustein ausprobieren. |
 | **Schaltfunktion** | Aus einer Gleichung oder Wahrheitstabelle die Schaltung erzeugen und die Tabelle Zeile für Zeile durchlaufen. |
 | **Schaltungs-Werkstatt** | Eigene Schaltungen zeichnen und simulieren. |
-| **Übungen** | 34 Aufgaben in 5 Stufen lösen und kontrollieren. |
+| **Übungen** | 37 Aufgaben in 5 Stufen lösen und kontrollieren. |
 | **Export** | Protokoll, Arbeitsblatt, Lösung und Diagramm als Datei erzeugen. |
 
 ### Schalter, Taster und Taktgeber
@@ -200,6 +200,8 @@ Die Zeichen findest du auf den Knöpfen unter dem Eingabefeld. Du kannst sie auc
 
 NICHT bindet am stärksten, dann UND, dann XOR, zuletzt ODER. `A ∧ ¬B ∨ C` heißt also `(A ∧ ¬B) ∨ C`. Klammern darfst du immer setzen. Für mehrere Ausgänge schreibst du eine Gleichung je Zeile (oder trennst sie mit `;`). Höchstens 6 Eingänge.
 
+Unter dem Eingabefeld steht die Gleichung so, wie wir sie im Unterricht schreiben: **NICHT als Querstrich** über dem Buchstaben (B̄) oder über einer ganzen Klammer. Getippt wird NICHT als `¬` (oder `!`), im Programm erscheint es überall als Querstrich – in den Tabellen, im Schaltplan, im Zeitablaufdiagramm und auf den Arbeitsblättern. Auch kopierter Text mit Querstrich (zum Beispiel A̅) wird verstanden.
+
 Klicke auf `Schaltung erzeugen`. Ein Tippfehler wird rot gemeldet, mit der Stelle, an der er steht.
 
 ### Eine Wahrheitstabelle vorgeben
@@ -306,7 +308,7 @@ Mit `Wahrheitstabelle` erzeugt das Programm die Tabelle deiner Schaltung. Das ge
 
 ## 6. Die Übungen
 
-Die Übungen sind in fünf Stufen geordnet: Grundglieder, Verknüpfungen, Speicher, Zähler, Anwendungen. Insgesamt sind es 34 Aufgaben.
+Die Übungen sind in fünf Stufen geordnet: Grundglieder, Verknüpfungen, Speicher, Zähler, Anwendungen. Insgesamt sind es 37 Aufgaben.
 
 ![Der Bereich Übungen](../img/uebungen.png)
 
@@ -325,6 +327,7 @@ Die Übungen sind in fünf Stufen geordnet: Grundglieder, Verknüpfungen, Speich
 | **W** | Wahrheitstabelle ausfüllen. |
 | **B** | Schaltung in der Werkstatt bauen. |
 | **F** | Fehler in einer Schaltung finden und beheben. |
+| **G** | Gleichung finden: Das Zeitablaufdiagramm ist ganz vorgegeben. Du liest ab, wann der Ausgang 1 ist, und schreibst die Verknüpfung als Gleichung. |
 | **D** | Vorführung oder freie Aufgabe: ausprobieren, ohne Kontrolle. |
 
 ### Verläufe zeichnen (Typ Z)
@@ -342,6 +345,17 @@ Die Übungen sind in fünf Stufen geordnet: Grundglieder, Verknüpfungen, Speich
 ### Wahrheitstabelle ausfüllen (Typ W)
 
 Wähle in jedem Feld der Ausgangsspalten `0` oder `1` bzw. `L` oder `H`. Ein leeres Feld zählt als falsch.
+
+### Gleichung finden (Typ G)
+
+Hier ist es umgekehrt wie bei Typ Z: Alle Verläufe sind vorgegeben, die Schaltung ist versteckt. Du findest heraus, welche Verknüpfung dahintersteckt.
+
+1. Lies das Diagramm Schritt für Schritt ab. Schreibe dir für jeden Schritt die Eingänge und den Ausgang auf – das ist eine Zeile der Wahrheitstabelle. Manche Übungen haben dafür eine Tabelle zum Ausfüllen.
+2. Nimm die Zeilen, in denen der Ausgang 1 ist, und stelle die Gleichung auf. Vereinfache sie, wenn du kannst.
+3. Schreibe die Gleichung in das Feld `Deine Gleichung`, zum Beispiel `Q = E ∧ ¬S`. Darunter siehst du sie mit Querstrich.
+4. Klicke auf `Kontrolle`. Unter dem Ausgang erscheint die Spur **Q\***: So verläuft deine Gleichung. Schraffierte Schritte passen nicht zum Diagramm. Jeder passende Schritt gibt einen Punkt.
+
+Jede Gleichung, die in allen Schritten passt, ist richtig – sie muss nicht genau so aussehen wie die Lösung.
 
 ### Kontrollieren
 

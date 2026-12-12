@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { simulate, signalString, counterValues, compile } from '../js/core/sim.js';
-import { normalizeExercise, checkTraces, checkTable, checkCircuit, truthTable } from '../js/core/exercise.js';
+import { normalizeExercise, checkTraces, checkTable, checkCircuit, truthTable, checkEquation, findSolutionText } from '../js/core/exercise.js';
 import { normalizeCircuit, circuitToJson, parseCircuit } from '../js/core/circuit.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -49,6 +49,12 @@ for (const name of readdirSync(shared('exercises')).filter((f) => f.endsWith('.j
       const tt = truthTable(ex.circuit);
       assert.ok(tt.valid);
       assert.ok(checkTable(ex, tt.out).passed);
+    }
+    if (ex.task.find.length) {
+      // the shortest equation fits the diagram; a wrong one does not
+      assert.ok(checkEquation(ex, findSolutionText(ex)).passed, 'solution of the diagram passes');
+      assert.ok(!checkEquation(ex, ex.task.find.map((id) => `${ex.circuit.outputs.find((o) => o.id === id).name} = 0`).join('\n')).passed);
+      assert.equal(checkEquation(ex, 'Q = ').error?.key, 'logic.errEnd');
     }
     if (ex.task.build || ex.task.faulty) {
       assert.ok(checkCircuit(ex, ex.circuit).passed, 'model passes its own check');

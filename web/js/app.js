@@ -9,6 +9,7 @@ import { Workshop } from './ui/workshop.js';
 import { LogicView } from './ui/logic.js';
 import { Exercises } from './ui/exercises.js';
 import { ExportView } from './ui/export.js';
+import { notTree, toNodes, toUnicode } from './core/notation.js';
 
 const SHARED = new URL('../../shared/', import.meta.url).href.replace(/\/$/, '');
 const TABS = ['workbench', 'logic', 'workshop', 'exercises', 'export'];
@@ -32,7 +33,42 @@ class App {
     this.current = 'workbench';
   }
 
+  // NOT is written with a bar over the letter (Ā). All texts keep "¬" inside; this
+  // observer replaces every "¬…" that reaches the page by the bar. Input fields keep
+  // what was typed; SVG text (signal names) gets the combining bar.
+  watchNotation(root = document.body) {
+    const SKIP = new Set(['TEXTAREA', 'INPUT', 'OPTION', 'SELECT', 'SCRIPT', 'STYLE']);
+    const fix = (node) => {
+      if (node.nodeType !== Node.TEXT_NODE || !node.data.includes('¬')) return;
+      const parent = node.parentElement;
+      if (!parent || SKIP.has(parent.tagName) || parent.closest('.raw')) return;
+      if (parent instanceof SVGElement) {
+        const text = toUnicode(node.data);
+        if (text !== node.data) node.data = text;
+        return;
+      }
+      if (!notTree(node.data).some((x) => typeof x !== 'string')) return;
+      node.replaceWith(...toNodes(node.data));
+    };
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) { fix(node); return; }
+      if (node.nodeType !== Node.ELEMENT_NODE || SKIP.has(node.tagName)) return;
+      const it = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      const found = [];
+      for (let t = it.nextNode(); t; t = it.nextNode()) if (t.data.includes('¬')) found.push(t);
+      found.forEach(fix);
+    };
+    walk(root);
+    new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.type === 'characterData') fix(r.target);
+        else r.addedNodes.forEach(walk);
+      }
+    }).observe(root, { childList: true, subtree: true, characterData: true });
+  }
+
   async start() {
+    this.watchNotation();
     const params = new URLSearchParams(location.search);
     this.catalog = await (await fetch(`${SHARED}/catalog.json`)).json();
     this.version = (await (await fetch(`${SHARED}/version.json`)).json()).version;

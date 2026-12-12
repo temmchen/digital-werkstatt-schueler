@@ -1,7 +1,8 @@
 // Area "Übungen": catalogue by level, task text, hints, automatic check (as +dw/+ui/Exercises.m).
 // The solution always comes from the simulator. Nothing about the student is stored.
 import { simulate, signalString, counterValues } from '../core/sim.js';
-import { normalizeExercise, truthTable, checkTraces, checkTable } from '../core/exercise.js';
+import { normalizeExercise, truthTable, checkTraces, checkTable, checkEquation, findSolutionText } from '../core/exercise.js';
+import { fromBars } from '../core/notation.js';
 import { TimingDiagram } from './diagram.js';
 import { scaffold } from './workshop.js';
 import { worksheetDoc, printDocument } from './printdoc.js';
@@ -86,6 +87,8 @@ export class Exercises {
     this.answer = {};
     for (const id of ex.task.draw) this.answer[id] = '?'.repeat(this.solution.steps);
     for (const id of ex.task.counters) this.answer[id] = new Array(this.solution.steps).fill(NaN);
+    this.findText = '';
+    this.findChecked = null;
     this.tableAnswer = ex.task.table ? truthTable(ex.circuit).out.map((r) => r.map(() => NaN)) : null;
     this.checked = null;
     this.tableChecked = null;
@@ -117,6 +120,12 @@ export class Exercises {
       points += this.checked.points;
       maxPoints += this.checked.maxPoints;
     }
+    if (ex.task.find.length) {
+      this.findChecked = checkEquation(ex, this.findText);
+      points += this.findChecked.points;
+      maxPoints += this.findChecked.maxPoints;
+      this.renderFind();
+    }
     if (ex.task.table) {
       this.tableChecked = checkTable(ex, this.tableAnswer);
       points += this.tableChecked.points;
@@ -133,6 +142,12 @@ export class Exercises {
     for (const id of ex.task.draw) this.answer[id] = signalString(this.solution, id);
     for (const id of ex.task.counters) this.answer[id] = counterValues(this.solution, id);
     if (ex.task.table) this.tableAnswer = truthTable(ex.circuit).out.map((r) => r.slice());
+    if (ex.task.find.length) {
+      this.findText = findSolutionText(ex, this.solution);
+      this.findChecked = null;
+      if (this.findInput) this.findInput.value = this.findText;
+      this.renderFind();
+    }
     this.checked = null;
     this.tableChecked = null;
     this.updateDiagram();
@@ -160,7 +175,7 @@ export class Exercises {
   print(kind) {
     const meta = this.app.exportView.meta();
     const opts = kind === 'solution' ? { solution: true }
-      : kind === 'result' ? { answer: { traces: this.answer, table: this.tableAnswer, points: this.results.get(this.current.id) } } : {};
+      : kind === 'result' ? { answer: { traces: this.answer, table: this.tableAnswer, find: this.findText, points: this.results.get(this.current.id) } } : {};
     printDocument(this.app, worksheetDoc(this.app, this.current, meta, opts));
   }
 
@@ -186,8 +201,9 @@ export class Exercises {
     this.ui.title.textContent = `${app.t('pdf.exercise', ex.id)} – ${app.pick(ex.title)}`;
     this.ui.text.replaceChildren(h('p', {}, app.pick(ex.text)), h('p', {}, h('em', {}, `${t('pdf.practice')}: `), app.pick(ex.practice)));
     this.renderHints();
+    const find = ex.task.find.length > 0;
     const hasTraces = ex.task.draw.length || ex.task.counters.length;
-    const checkable = hasTraces || ex.task.table;
+    const checkable = hasTraces || ex.task.table || find;
     this.ui.check.disabled = !checkable;
     this.ui.solution.disabled = !checkable;
     this.ui.reset.disabled = !checkable;
@@ -195,7 +211,7 @@ export class Exercises {
     const parts = [];
     this.diagram = null;
     this.tableBox = null;
-    if (checkable && !(ex.task.build && !ex.task.faulty)) {
+    if (checkable && !find && !(ex.task.build && !ex.task.faulty)) {
       // the circuit belongs to the task (as on the worksheet): which flip-flop is "the upper one" etc.
       const svg = s('svg', { role: 'img', 'aria-label': t('pdf.circuit') });
       parts.push(h('div', { class: 'ex-schematic' }, svg));
@@ -214,6 +230,35 @@ export class Exercises {
         stepLabel: t('diagram.step'), guides: ex.task.draw, onClick: (k, trace, upper) => this.diagramClicked(k, trace, upper),
       });
     }
+    if (find) {
+      // the diagram is given completely; the student writes the equation
+      const box = h('div', { class: 'diagram-box' });
+      parts.push(box);
+      this.diagram = new TimingDiagram(box, {
+        style: app.presentation ? 'beamer' : 'screen', levelNames: app.levelNames, labelMode: 'name', showValue: false,
+        stepLabel: t('diagram.step'),
+      });
+      this.findInput = h('textarea', {
+        rows: Math.max(1, ex.task.find.length), spellcheck: 'false', class: 'logic-input', 'aria-label': t('exercise.findLabel'),
+        placeholder: ex.task.find.map((id) => `${ex.circuit.outputs.find((o) => o.id === id).name} = …`).join('\n'),
+        oninput: (e) => { this.findText = e.target.value; this.findChecked = null; this.renderFind(); },
+      });
+      this.findInput.value = this.findText;
+      const ops = ['¬', '∧', '∨', '⊕', '(', ')'].map((op) => h('button', { class: 'op', onclick: () => {
+        const ta = this.findInput;
+        const a = ta.selectionStart ?? ta.value.length;
+        ta.value = ta.value.slice(0, a) + op + ta.value.slice(ta.selectionEnd ?? a);
+        ta.selectionStart = ta.selectionEnd = a + op.length;
+        this.findText = ta.value;
+        this.findChecked = null;
+        this.renderFind();
+        ta.focus();
+      } }, op));
+      this.findPreview = h('div', { class: 'logic-preview', 'aria-live': 'polite' });
+      this.findMessage = h('p', { class: 'status', role: 'status' });
+      parts.push(h('div', { class: 'find-box' }, h('strong', {}, t('exercise.findLabel')), h('span', { class: 'small' }, t('exercise.findHint')),
+        this.findInput, this.findPreview, h('div', { class: 'toolbar' }, ...ops), this.findMessage));
+    }
     if (ex.task.table) {
       this.tableBox = h('div', { class: 'table-scroll' });
       parts.push(this.tableBox);
@@ -223,7 +268,8 @@ export class Exercises {
       parts.push(h('p', {}, t(`exercise.${key}`)));
     }
     this.ui.task.replaceChildren(...parts);
-    requestAnimationFrame(() => { this.updateDiagram(); this.updateTable(); });
+    if (!find) { this.findInput = null; this.findPreview = null; }
+    requestAnimationFrame(() => { this.updateDiagram(); this.updateTable(); this.renderFind(); });
     this.renderScore();
   }
 
@@ -240,8 +286,32 @@ export class Exercises {
     this.ui.score.textContent = !r ? '' : r[0] === r[1] ? this.app.t('exercise.correct', r[0], r[1]) : this.app.t('exercise.points', r[0], r[1]);
   }
 
+  // equation preview with bars, check message
+  renderFind() {
+    if (!this.findPreview) return;
+    const lines = fromBars(this.findText).split(/[;\n]/).map((x) => x.trim()).filter(Boolean);
+    this.findPreview.textContent = lines.join('   ·   ');
+    const c = this.findChecked;
+    this.findMessage.textContent = !c ? '' : c.error ? this.app.t(c.error.key, ...c.error.args)
+      : `${c.passed ? this.app.t('exercise.correct', c.points, c.maxPoints) : this.app.t('exercise.points', c.points, c.maxPoints)} · ${
+        this.app.t('exercise.findLegend', this.current.circuit.outputs.find((o) => o.id === this.current.task.find[0]).name)}`;
+    this.findMessage.className = `status${c && !c.passed ? ' bad' : ''}`;
+    this.updateDiagram();
+  }
+
   answerTraces() {
     const ex = this.current;
+    if (ex.task.find.length) {
+      // after the check: the course of the student's equation under the given output
+      const out = [];
+      for (const t of this.solution.traces) {
+        out.push(t);
+        const got = this.findChecked?.got?.[t.id];
+        if (got) out.push({ ...t, id: `${t.id}_eq`, name: this.app.t('exercise.findYours', t.name), label: this.app.t('exercise.findYours', t.label ?? t.name),
+          hatch: t.hatch.map(() => false), values: [...got].map(Number) });
+      }
+      return out;
+    }
     return this.solution.traces.map((t) => {
       const a = this.answer[t.id];
       if (ex.task.draw.includes(t.id)) return { ...t, hatch: t.hatch.map(() => false), values: t.values.map((_, k) => (a[k] === '1' ? 1 : a[k] === '0' ? 0 : NaN)) };
@@ -252,7 +322,8 @@ export class Exercises {
 
   updateDiagram() {
     if (!this.diagram) return;
-    this.diagram.set({ wrong: this.checked?.wrong ?? {} });
+    const findWrong = Object.fromEntries(Object.entries(this.findChecked?.wrong ?? {}).filter(([id]) => this.findChecked.got[id]).map(([id, w]) => [`${id}_eq`, w]));
+    this.diagram.set({ wrong: { ...(this.checked?.wrong ?? {}), ...findWrong } });
     this.diagram.setState(this.answerTraces(), this.solution.steps, [0, this.solution.steps], this.selectedCell ? this.selectedCell[1] : NaN);
   }
 

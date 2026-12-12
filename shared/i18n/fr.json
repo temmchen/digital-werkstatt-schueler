@@ -230,7 +230,14 @@
     "infoBuild": "Tu construis ce circuit dans l’atelier. Les entrées et les sorties sont imposées. « Contrôle » compare ton circuit au circuit de référence.",
     "infoFault": "Ce circuit contient une erreur. Ouvre-le dans l’atelier, trouve l’erreur et corrige-la.",
     "infoFree": "Exercice libre : ouvre l’atelier et conçois ta propre solution.",
-    "infoDemo": "Démonstration : ouvre le circuit dans l’atelier et essaie-le."
+    "infoDemo": "Démonstration : ouvre le circuit dans l’atelier et essaie-le.",
+    "findHint": "Relève sur le chronogramme quand la sortie vaut 1 et écris l’équation (une ligne par sortie). Tape NON comme ¬ ou ! – il s’affiche comme une barre au-dessus de la lettre.",
+    "findLabel": "Ton équation",
+    "findYours": "{1}*",
+    "findUnknown": "« {1} » n’apparaît pas dans le chronogramme. Noms permis : {2}.",
+    "findMissing": "Il manque l’équation de {1}.",
+    "findSolution": "Une équation qui convient : {1}",
+    "findLegend": "{1}* est le chronogramme de ton équation. Les pas hachurés ne correspondent pas au chronogramme."
   },
   "export": {
     "source": "Source",

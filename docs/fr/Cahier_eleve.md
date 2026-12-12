@@ -50,7 +50,7 @@ Sous la barre du haut, tu choisis la zone en cliquant sur l’onglet :
 | **Établi** | Essayer un seul bloc. |
 | **Fonction logique** | Créer le circuit à partir d’une équation ou d’une table de vérité et parcourir la table ligne par ligne. |
 | **Atelier de circuits** | Dessiner et simuler tes propres circuits. |
-| **Exercices** | Résoudre 34 exercices répartis en 5 niveaux et les contrôler. |
+| **Exercices** | Résoudre 37 exercices répartis en 5 niveaux et les contrôler. |
 | **Export** | Créer des fichiers : compte rendu, fiche de travail, corrigé, chronogramme. |
 
 ### Interrupteurs, boutons-poussoirs et horloges
@@ -200,6 +200,8 @@ Les signes se trouvent sur les boutons sous le champ de saisie. Tu peux aussi le
 
 NON est prioritaire, puis ET, puis XOR, et OU en dernier. `A ∧ ¬B ∨ C` veut donc dire `(A ∧ ¬B) ∨ C`. Tu peux toujours mettre des parenthèses. Pour plusieurs sorties, tu écris une équation par ligne (ou tu les sépares par `;`). Au plus 6 entrées.
 
+Sous le champ de saisie, l’équation s’affiche comme nous l’écrivons en classe : **NON comme une barre** au-dessus de la lettre (B̄) ou au-dessus de toute une parenthèse. On tape NON comme `¬` (ou `!`) ; dans le programme, il apparaît partout comme une barre – dans les tables, le logigramme, le chronogramme et les fiches. Un texte copié avec une barre (par exemple A̅) est compris aussi.
+
 Clique sur `Créer le circuit`. Une faute de frappe est signalée en rouge, avec l’endroit où elle se trouve.
 
 ### Donner une table de vérité
@@ -306,7 +308,7 @@ Avec `Table de vérité`, le programme crée la table de ton circuit. C’est po
 
 ## 6. Les exercices
 
-Les exercices sont classés en cinq niveaux : portes de base, combinaisons, mémoires, compteurs, applications. Il y a 34 exercices au total.
+Les exercices sont classés en cinq niveaux : portes de base, combinaisons, mémoires, compteurs, applications. Il y a 37 exercices au total.
 
 ![La zone Exercices](../img/exercices.png)
 
@@ -325,6 +327,7 @@ Les exercices sont classés en cinq niveaux : portes de base, combinaisons, mém
 | **W** | Compléter la table de vérité. |
 | **B** | Construire le circuit dans l’atelier. |
 | **F** | Trouver et corriger le défaut d’un circuit. |
+| **G** | Trouver l’équation : le chronogramme est entièrement donné. Tu relèves quand la sortie vaut 1 et tu écris la fonction sous forme d’équation. |
 | **D** | Démonstration ou exercice libre : essayer, sans contrôle. |
 
 ### Tracer les chronogrammes (genre Z)
@@ -342,6 +345,17 @@ Les exercices sont classés en cinq niveaux : portes de base, combinaisons, mém
 ### Compléter la table de vérité (genre W)
 
 Dans chaque case des colonnes de sortie, choisis `0` ou `1`, ou bien `L` ou `H`. Une case vide compte comme fausse.
+
+### Trouver l’équation (genre G)
+
+C’est l’inverse du genre Z : tous les chronogrammes sont donnés, le circuit est caché. Tu découvres quelle fonction logique se cache derrière.
+
+1. Lis le chronogramme pas à pas. Note pour chaque pas les entrées et la sortie – c’est une ligne de la table de vérité. Certains exercices ont une table à compléter pour cela.
+2. Prends les lignes où la sortie vaut 1 et établis l’équation. Simplifie-la si tu peux.
+3. Écris l’équation dans le champ `Ton équation`, par exemple `Q = E ∧ ¬S`. En dessous, tu la vois avec la barre.
+4. Clique sur `Contrôle`. Sous la sortie apparaît la trace **Q\*** : c’est le chronogramme de ton équation. Les pas hachurés ne correspondent pas au chronogramme. Chaque pas juste rapporte un point.
+
+Toute équation qui convient à tous les pas est juste – elle n’a pas besoin de ressembler exactement à la solution.
 
 ### Contrôler
 
