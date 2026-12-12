@@ -70,7 +70,11 @@ export class Exercises {
   }
 
   async select(id) {
-    this.current = await this.load(id);
+    // the latest choice wins, even if an earlier file arrives later (direct links at start)
+    const token = (this.selectToken = (this.selectToken ?? 0) + 1);
+    const ex = await this.load(id);
+    if (token !== this.selectToken) return;
+    this.current = ex;
     this.level = this.current.level;
     this.solution = simulate(this.current.circuit, this.current.stimulus);
     this.hintsShown = 0;

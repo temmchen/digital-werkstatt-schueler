@@ -103,6 +103,7 @@
   },
   "tab": {
     "workbench": "Werkbank",
+    "logic": "Schaltfunktion",
     "workshop": "Schaltungs-Werkstatt",
     "exercises": "Übungen",
     "export": "Export"
@@ -112,7 +113,8 @@
     "workshop": "Hier baust du eigene Schaltungen als Funktionsplan.\n\n1. Baustein in der Leiste wählen, dann auf einen freien Platz klicken.\n2. Verbinden: zuerst auf einen Ausgang (rechts am Baustein) klicken, dann auf einen Eingang (links).\n3. Element anklicken: rechts erscheinen seine Eigenschaften.\n4. Verschieben: Element anklicken, „Verschieben“ wählen, neuen Platz anklicken.\n5. „Simulieren“ schaltet in die Simulation. Dort bedienst du die Eingänge direkt im Plan oder unter dem Diagramm.\n\n„Prüfen“ nennt offene Eingänge und unbenutzte Bausteine. Die Schaltung wird laufend gesichert.",
     "exercises": "Wähle links die Stufe und die Übung.\n\nZ – Zeitablaufdiagramm zeichnen: Klicke in der oberen Hälfte einer Zeile für 1, in der unteren für 0. Bei Zählern klickst du das Feld an und trägst den Zählerstand ein.\nW – Wahrheitstabelle ausfüllen.\nB – Schaltung in der Werkstatt bauen.\nF – Fehler in einer Schaltung finden und beheben.\nD – Vorführung zum Ausprobieren.\n\n„Kontrolle“ markiert falsche Schritte und zeigt die Punkte. Tipps gibt es stufenweise. Es wird nichts über dich gespeichert.",
     "export": "Hier erzeugst du Dateien aus der Werkstatt, der Werkbank oder der gewählten Übung.\n\nProtokoll: Schaltplan, Bausteinliste, Wahrheitstabelle und Zeitablaufdiagramm.\nArbeitsblatt und Lösung: Die Verläufe der Ausgänge sind leer bzw. ausgefüllt.\nDiagramm als PDF oder PNG, Rohdaten als CSV (Tabelle mit Trennzeichen), TikZ für LaTeX.\n\nDie Dateien liegen im angegebenen Ordner. In MATLAB Online findest du sie links im Dateibereich; mit Rechtsklick › Herunterladen holst du sie auf dein Gerät.",
-    "exportWeb": "Hier erzeugst du Dateien aus der Werkstatt, der Werkbank oder der gewählten Übung.\n\nProtokoll: Schaltplan, Bausteinliste, Wahrheitstabelle und Zeitablaufdiagramm.\nArbeitsblatt und Lösung: Die Verläufe der Ausgänge sind leer bzw. ausgefüllt.\nDiagramm als SVG oder PNG, Rohdaten als CSV (Tabelle mit Trennzeichen), TikZ für LaTeX.\n\nSVG, PNG, CSV, TikZ und JSON lädt der Browser herunter. Protokoll, Arbeitsblatt und Lösung öffnen den Druckdialog: Wähle „Als PDF sichern“ oder deinen Drucker und das Format A4."
+    "exportWeb": "Hier erzeugst du Dateien aus der Werkstatt, der Werkbank oder der gewählten Übung.\n\nProtokoll: Schaltplan, Bausteinliste, Wahrheitstabelle und Zeitablaufdiagramm.\nArbeitsblatt und Lösung: Die Verläufe der Ausgänge sind leer bzw. ausgefüllt.\nDiagramm als SVG oder PNG, Rohdaten als CSV (Tabelle mit Trennzeichen), TikZ für LaTeX.\n\nSVG, PNG, CSV, TikZ und JSON lädt der Browser herunter. Protokoll, Arbeitsblatt und Lösung öffnen den Druckdialog: Wähle „Als PDF sichern“ oder deinen Drucker und das Format A4.",
+    "logic": "Hier gibst du eine Schaltfunktion ein – als Gleichung oder als Wahrheitstabelle. Daraus entstehen die Schaltung, die Wahrheitstabelle, die Normalform (DNF), die vereinfachte Gleichung und das Zeitablaufdiagramm.\n\nGleichung: z. B. Q = A ∧ ¬B ∨ C. Statt ∧ ∨ ¬ geht auch & | ! oder * + ' (A' heißt ¬A). Mehrere Ausgänge: eine Gleichung je Zeile.\nWahrheitstabelle: Werte der Ausgänge anklicken (0 → 1 → ×). × heißt beliebig und hilft beim Vereinfachen.\n\nTabelle durchlaufen: Mit ▶ Abspielen geht das Programm Zeile für Zeile durch die Tabelle. Schaltplan, Tabelle und Diagramm zeigen dieselbe Zeile. ⚡ markiert die Zeilen, in denen sich ein Ausgang ändert. Mit der Reihenfolge „Gray-Code“ ändert sich immer nur ein Eingang – so siehst du genau, welcher Eingang den Ausgang umschaltet."
   },
   "sim": {
     "mode": "Betriebsart",
@@ -197,7 +199,8 @@
     "msgUnusedInput": "Der Eingang {1} wird nicht benutzt.",
     "msgUnrouted": "Eine Leitung konnte nicht sauber verlegt werden. Schiebe die Bausteine etwas auseinander.",
     "msgOk": "Keine Auffälligkeiten: alle Eingänge sind angeschlossen, alle Bausteine werden benutzt.",
-    "msgNoTable": "Eine Wahrheitstabelle gibt es nur für Schaltungen ohne Speicher und Zähler mit höchstens 6 Eingängen."
+    "msgNoTable": "Eine Wahrheitstabelle gibt es nur für Schaltungen ohne Speicher und Zähler mit höchstens 6 Eingängen.",
+    "toLogic": "Als Schaltfunktion"
   },
   "exercise": {
     "level1": "Stufe 1 – Grundglieder",
@@ -250,5 +253,57 @@
     "csv": "Rohdaten (CSV)",
     "tikz": "Diagramm (TikZ)",
     "circuitJson": "Schaltung (JSON)"
+  },
+  "logic": {
+    "modeEquation": "Gleichung",
+    "modeTable": "Wahrheitstabelle",
+    "input": "Eingabe",
+    "syntax": "z. B. Q = A ∧ ¬B ∨ C · auch & | ! + * ' · mehrere Ausgänge: eine Zeile je Gleichung",
+    "op_not": "NICHT (auch ! ~ / oder A')",
+    "op_and": "UND (auch & *)",
+    "op_or": "ODER (auch | +)",
+    "op_xor": "Exklusiv-ODER (auch ^)",
+    "op_lpar": "Klammer auf",
+    "op_rpar": "Klammer zu",
+    "kind": "Schaltung aus",
+    "kindMin": "vereinfachter Gleichung",
+    "kindDnf": "Normalform (DNF)",
+    "generate": "Schaltung erzeugen",
+    "openWorkshop": "In der Werkstatt öffnen",
+    "runTable": "Tabelle durchlaufen",
+    "nInputs": "Eingänge",
+    "nOutputs": "Ausgänge",
+    "name": "Name",
+    "clearTable": "Alle Ausgänge auf 0",
+    "cellTip": "Klicken: 0 → 1 → × (beliebig) → 0",
+    "tableHint": "Klicke in der Ausgangsspalte auf die Werte: 0 → 1 → × (× = beliebig, darf 0 oder 1 sein). Die Namen kannst du im Tabellenkopf ändern.",
+    "given": "eingegeben",
+    "fromCircuit": "aus der Schaltung",
+    "dnf": "Normalform (DNF)",
+    "min": "vereinfacht",
+    "run": "Tabelle durchlaufen",
+    "first": "Zur ersten Zeile",
+    "back": "Eine Zeile zurück",
+    "forward": "Eine Zeile weiter",
+    "last": "Zur letzten Zeile",
+    "play": "Abspielen",
+    "pause": "Anhalten",
+    "speed": "Tempo",
+    "order": "Reihenfolge",
+    "orderBinary": "binär zählen",
+    "orderGray": "Gray-Code (immer nur ein Eingang ändert sich)",
+    "rowText": "Schritt {1} von {2}: {3} → {4}",
+    "changedIn": " · geändert: {1}",
+    "changedOut": " · Ausgang ändert sich: {1}",
+    "unchangedOut": " · Ausgang bleibt gleich",
+    "atPos": "(Stelle {1})",
+    "errEmpty": "Bitte eine Gleichung eingeben, zum Beispiel Q = A ∧ B.",
+    "errChar": "Das Zeichen „{1}“ ist nicht erlaubt.",
+    "errToken": "„{1}“ steht hier falsch. Fehlt ein Operator (∧, ∨) oder ein Name?",
+    "errParen": "Eine Klammer wird nicht geschlossen.",
+    "errEnd": "Die Gleichung ist unvollständig.",
+    "errInputs": "Höchstens {1} Eingänge sind erlaubt (gefunden: {2}).",
+    "errName": "Der Name „{1}“ kommt doppelt vor (Ausgang und Eingang müssen verschieden heißen).",
+    "errBadName": "„{1}“ ist kein gültiger Name. Namen beginnen mit einem Buchstaben, z. B. A, S1, Start."
   }
 }

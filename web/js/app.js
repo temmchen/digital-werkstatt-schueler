@@ -1,16 +1,17 @@
-// Digital-Werkstatt, web version: four areas like the MATLAB app (workbench,
-// circuit workshop, exercises, export). No build step, no network access
+// Digital-Werkstatt, web version: five areas like the MATLAB app (workbench,
+// switching function, circuit workshop, exercises, export). No build step, no network access
 // except the files of this repository. ?lang=fr selects French; #exercise=3.2
-// opens an exercise directly; #workshop etc. selects an area.
+// opens an exercise directly; #logic=Q = A ∧ B a switching function; #workshop etc. selects an area.
 import { Translator } from './i18n.js';
 import { h, select } from './ui/dom.js';
 import { Workbench } from './ui/workbench.js';
 import { Workshop } from './ui/workshop.js';
+import { LogicView } from './ui/logic.js';
 import { Exercises } from './ui/exercises.js';
 import { ExportView } from './ui/export.js';
 
 const SHARED = new URL('../../shared/', import.meta.url).href.replace(/\/$/, '');
-const TABS = ['workbench', 'workshop', 'exercises', 'export'];
+const TABS = ['workbench', 'logic', 'workshop', 'exercises', 'export'];
 const STORE = 'digital-werkstatt.settings';
 
 class App {
@@ -41,9 +42,10 @@ class App {
     this.translator = await Translator.load(SHARED, lang);
     this.workbench = new Workbench(this);
     this.workshop = new Workshop(this);
+    this.logic = new LogicView(this);
     this.exercises = new Exercises(this);
     this.exportView = new ExportView(this);
-    this.views = { workbench: this.workbench, workshop: this.workshop, exercises: this.exercises, export: this.exportView };
+    this.views = { workbench: this.workbench, logic: this.logic, workshop: this.workshop, exercises: this.exercises, export: this.exportView };
     this.workshop.restoreAutosave();
     this.buildAll();
     window.addEventListener('hashchange', () => this.route());
@@ -60,7 +62,12 @@ class App {
     const hash = decodeURIComponent(location.hash.slice(1));
     const m = hash.match(/^exercise=([\d.]+)$/);
     const sheet = hash.match(/^(worksheet|solution)=([\d.]+)$/);
-    if (sheet) {
+    const fn = hash.match(/^logic=(.+)$/s);
+    if (fn) {
+      // direct link to a switching function: #logic=Q%20%3D%20A%20%E2%88%A7%20B
+      this.selectTab('logic', false);
+      this.logic.route(fn[1]);
+    } else if (sheet) {
       // direct link to a printable sheet: #worksheet=3.2 or #solution=3.2
       await this.exercises.select(sheet[2]);
       this.selectTab('exercises', false);

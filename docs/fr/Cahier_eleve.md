@@ -2,19 +2,20 @@
 
 Avec la Digital-Werkstatt (l’atelier numérique), tu étudies des circuits de technique numérique : ET, OU, NON, la bascule RS (un élément de mémoire avec les entrées S = mise à un et R = remise à zéro) et les compteurs. Tu vois tout de suite comment les sorties évoluent au cours du temps, et tu peux résoudre des exercices et te contrôler toi-même.
 
-Ce cahier décrit d’abord les bases (démarrage, chronogramme), puis, pas à pas, les quatre zones du programme.
+Ce cahier décrit d’abord les bases (démarrage, chronogramme), puis, pas à pas, les cinq zones du programme.
 
 ## Contenu
 
 1. [Premiers pas](#1-premiers-pas)
 2. [Lire le chronogramme](#2-lire-le-chronogramme)
 3. [L’établi](#3-létabli)
-4. [L’atelier de circuits](#4-latelier-de-circuits)
-5. [Les exercices](#5-les-exercices)
-6. [L’export](#6-lexport)
-7. [Imprimer et créer un PDF](#7-imprimer-et-créer-un-pdf)
-8. [Quand quelque chose ne marche pas](#8-quand-quelque-chose-ne-marche-pas)
-9. [Petit lexique](#9-petit-lexique)
+4. [La fonction logique](#4-la-fonction-logique)
+5. [L’atelier de circuits](#5-latelier-de-circuits)
+6. [Les exercices](#6-les-exercices)
+7. [L’export](#7-lexport)
+8. [Imprimer et créer un PDF](#8-imprimer-et-créer-un-pdf)
+9. [Quand quelque chose ne marche pas](#9-quand-quelque-chose-ne-marche-pas)
+10. [Petit lexique](#10-petit-lexique)
 
 ---
 
@@ -40,13 +41,14 @@ En haut de la fenêtre se trouvent le nom du programme et ces éléments de comm
 | Aide | Affiche un court texte d’aide sur la zone où tu te trouves. |
 | Nombre à droite | Le numéro de version du programme. |
 
-### Les quatre zones
+### Les cinq zones
 
 Sous la barre du haut, tu choisis la zone en cliquant sur l’onglet :
 
 | Onglet | À quoi il sert |
 |---|---|
 | **Établi** | Essayer un seul bloc. |
+| **Fonction logique** | Créer le circuit à partir d’une équation ou d’une table de vérité et parcourir la table ligne par ligne. |
 | **Atelier de circuits** | Dessiner et simuler tes propres circuits. |
 | **Exercices** | Résoudre 34 exercices répartis en 5 niveaux et les contrôler. |
 | **Export** | Créer des fichiers : compte rendu, fiche de travail, corrigé, chronogramme. |
@@ -175,7 +177,66 @@ Avec `Recommencer`, tu effaces le tracé et remets toutes les mémoires à l’�
 
 ---
 
-## 4. L’atelier de circuits
+## 4. La fonction logique
+
+Ici, tu fais le chemin inverse : tu donnes une **équation** ou une **table de vérité**, et le programme en construit le circuit. Ensuite, il parcourt la table de vérité ligne par ligne. Tu vois ainsi pour quelle combinaison d’entrées une sortie change.
+
+### Saisir une équation
+
+Choisis `Équation` en haut et écris par exemple
+
+```
+Q = A ∧ ¬B ∨ C
+```
+
+Les signes se trouvent sur les boutons sous le champ de saisie. Tu peux aussi les taper au clavier :
+
+| Opération | Signe | aussi permis |
+|---|---|---|
+| NON | `¬A` | `!A`, `/A`, `~A`, `A'`, `NON A` |
+| ET | `A ∧ B` | `A & B`, `A * B`, `A ET B` |
+| OU | `A ∨ B` | `A \| B`, `A + B`, `A OU B` |
+| OU exclusif (XOR) | `A ⊕ B` | `A ^ B`, `A XOR B` |
+
+NON est prioritaire, puis ET, puis XOR, et OU en dernier. `A ∧ ¬B ∨ C` veut donc dire `(A ∧ ¬B) ∨ C`. Tu peux toujours mettre des parenthèses. Pour plusieurs sorties, tu écris une équation par ligne (ou tu les sépares par `;`). Au plus 6 entrées.
+
+Clique sur `Créer le circuit`. Une faute de frappe est signalée en rouge, avec l’endroit où elle se trouve.
+
+### Donner une table de vérité
+
+Choisis `Table de vérité` en haut. Règle le nombre d’entrées (1 à 5) et de sorties (1 à 3). Le champ `Nom` contient les noms, par exemple `A B C | Q` : à gauche du trait les entrées, à droite les sorties.
+
+Clique dans les colonnes des sorties pour noter une valeur : `0`, `1` ou `×`. La croix veut dire *indifférent* : cette ligne n’arrive jamais, le programme peut choisir la valeur qui rend l’équation la plus courte.
+
+Pour `Circuit à partir de`, tu choisis :
+
+- **l’équation simplifiée :** l’équation la plus courte, faite de termes ET reliés par OU ;
+- **la forme normale (FND) :** la forme normale disjonctive – pour chaque ligne où la sortie vaut 1, un terme ET avec toutes les entrées. Elle est longue, mais on la lit directement dans la table.
+
+### Ce que tu vois
+
+| Partie | Contenu |
+|---|---|
+| Équations | Pour chaque sortie : l’équation saisie, la forme normale (FND) et l’équation simplifiée. |
+| Table de vérité | Toutes les lignes, les sorties en couleur. |
+| Logigramme | Le circuit créé avec ET, OU et NON. Les liaisons au niveau 1 sont épaisses et en couleur. |
+| Chronogramme | S’allonge d’un pas k à chaque ligne. |
+
+### Parcourir la table
+
+Avec `▶ Lecture`, le programme passe seul par toutes les lignes. Avec `◀` et `▶`, tu recules ou avances d’une ligne ; `⏮` et `⏭` vont au début ou à la fin.
+
+- La ligne actuelle est mise en évidence, les lignes déjà vues sont légèrement colorées.
+- Au-dessus du chronogramme, une phrase dit quelles entrées ont changé et quelle sortie bascule.
+- `⚡` à côté de la ligne veut dire : ici, une sortie a changé.
+- `Vitesse` règle la vitesse.
+- `Ordre` : le **comptage binaire** parcourt les lignes de haut en bas. Avec le **code Gray**, une seule entrée change d’une ligne à l’autre. Tu vois ainsi exactement quelle entrée fait basculer la sortie.
+
+`Ouvrir dans l’atelier` reprend le circuit dans l’atelier de circuits. Dans l’autre sens, `Comme fonction logique` dans l’atelier et `Parcourir la table` dans l’établi t’amènent ici avec le circuit actuel (seulement pour les circuits sans mémoire ni compteur).
+
+---
+
+## 5. L’atelier de circuits
 
 Dans l’atelier, tu dessines tes propres circuits sous forme de logigramme (schéma fait de blocs et de liaisons).
 
@@ -243,7 +304,7 @@ Avec `Table de vérité`, le programme crée la table de ton circuit. C’est po
 
 ---
 
-## 5. Les exercices
+## 6. Les exercices
 
 Les exercices sont classés en cinq niveaux : portes de base, combinaisons, mémoires, compteurs, applications. Il y a 34 exercices au total.
 
@@ -294,7 +355,7 @@ Le programme calcule toujours lui-même la solution par simulation. **Aucune** d
 ### Construire un circuit (genre B) et trouver un défaut (genre F)
 
 1. Clique sur `Ouvrir dans l’atelier`. Tu arrives dans l’atelier, avec une bande colorée en haut : `Exercice … – titre`.
-2. Pour **B**, seuls les entrées et les sorties sont donnés (tu ne peux ni les modifier ni les supprimer). La barre ne propose que les blocs permis par l’exercice. Dessine le circuit comme à la section 4.
+2. Pour **B**, seuls les entrées et les sorties sont donnés (tu ne peux ni les modifier ni les supprimer). La barre ne propose que les blocs permis par l’exercice. Dessine le circuit comme à la section 5.
 3. Pour **F**, un circuit complet est chargé, avec **exactement une porte fausse**. Trouve la porte et remplace-la : supprime la porte, place la bonne, retrace les liaisons. Essaie le circuit en simulation.
 4. Clique sur `Contrôle` dans la bande. Le programme compare ton circuit au circuit de référence :
    - Pour les circuits sans mémoire, **toutes** les combinaisons des entrées sont testées. Un message dit par exemple : *Pour A = 1, B = 0, il faut Q = 1 ; ton circuit donne 0.*
@@ -307,11 +368,11 @@ Dans l’atelier, passe à `▶ Simuler` et essaie ton circuit toi-même **avant
 
 ### Démonstration (genre D)
 
-Pour `Explorer : ET, OU, NON`, tu ouvres le circuit dans l’atelier et tu l’essaies. Pour l’exercice libre `5.4`, tu reçois un circuit de départ (un moteur avec auto-maintien) que tu complètes ou que tu remplaces par quelque chose de nouveau. Il n’y a pas de corrigé. À la fin, tu exportes un compte rendu (section 6).
+Pour `Explorer : ET, OU, NON`, tu ouvres le circuit dans l’atelier et tu l’essaies. Pour l’exercice libre `5.4`, tu reçois un circuit de départ (un moteur avec auto-maintien) que tu complètes ou que tu remplaces par quelque chose de nouveau. Il n’y a pas de corrigé. À la fin, tu exportes un compte rendu (section 7).
 
 ---
 
-## 6. L’export
+## 7. L’export
 
 Dans la zone **Export**, tu crées des fichiers.
 
@@ -335,11 +396,11 @@ Dans la zone **Export**, tu crées des fichiers.
 
 5. Sous **Fichiers créés**, tu vois le nom du fichier. Les noms contiennent le genre, le titre et la date, par exemple `protocol_demi-additionneur_2026-12-12.pdf`.
 
-Le navigateur télécharge les fichiers CSV, TikZ, JSON, SVG et PNG (le plus souvent dans le dossier « Téléchargements »). Les fichiers PDF sont créés par la boîte de dialogue d’impression (section 7).
+Le navigateur télécharge les fichiers CSV, TikZ, JSON, SVG et PNG (le plus souvent dans le dossier « Téléchargements »). Les fichiers PDF sont créés par la boîte de dialogue d’impression (section 8).
 
 ---
 
-## 7. Imprimer et créer un PDF
+## 8. Imprimer et créer un PDF
 
 ### Une seule page
 
@@ -360,7 +421,7 @@ Pour les exercices de genre Z et W, `Mon résultat (PDF)` montre tes réponses a
 
 ---
 
-## 8. Quand quelque chose ne marche pas
+## 9. Quand quelque chose ne marche pas
 
 | Problème | Solution |
 |---|---|
@@ -374,12 +435,14 @@ Pour les exercices de genre Z et W, `Mon résultat (PDF)` montre tes réponses a
 
 ---
 
-## 9. Petit lexique
+## 10. Petit lexique
 
 | Terme | Signification |
 |---|---|
 | Niveau | La valeur d’un signal : 0 (ou L pour *Low*) ou 1 (ou H pour *High*). |
 | Pas k | Un moment de la simulation, numéroté à partir de 0. |
+| Forme normale (FND) | Forme normale disjonctive : un terme ET par ligne de la table où la sortie vaut 1, tous reliés par OU. |
+| Code Gray | Ordre des lignes dans lequel une seule entrée change d’une ligne à l’autre. |
 | Front | Changement d’un signal de 0 à 1 (montant) ou de 1 à 0 (descendant). |
 | Horloge | Entrée qui passe d’elle-même, régulièrement, entre 0 et 1. |
 | Bouton-poussoir | Entrée qui ne change de niveau que tant que tu appuies dessus (une impulsion d’un pas). |

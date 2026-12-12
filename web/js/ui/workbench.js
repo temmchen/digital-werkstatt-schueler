@@ -31,11 +31,12 @@ export class Workbench {
       tableTitle: h('h2'),
       table: h('div', { class: 'table-scroll' }),
       sim: h('div'),
+      toLogic: h('button', { onclick: () => { if (this.app.logic.showCircuit(this.sim.circuit)) this.app.selectTab('logic'); } }, app.t('logic.runTable')),
     };
     root.replaceChildren(h('div', { class: 'workbench' },
       h('div', { class: 'panel' }, h('h2', {}, app.t('workbench.block')), this.ui.type, this.ui.params, h('hr'), this.ui.inputTypes),
       h('div', { class: 'panel' }, h('h2', {}, app.t('workbench.symbol')), h('div', { class: 'symbol-box' }, this.ui.svg), this.ui.equation),
-      h('div', { class: 'panel' }, this.ui.tableTitle, this.ui.table),
+      h('div', { class: 'panel' }, this.ui.tableTitle, this.ui.table, this.ui.toLogic),
       h('div', { class: 'panel sim-panel' }, h('h2', {}, app.t('diagram.title')), this.ui.sim)));
     this.sim.build(this.ui.sim);
     this.refreshStatic();
@@ -111,6 +112,7 @@ export class Workbench {
     let head;
     let rows;
     this.kind = def.category;
+    this.ui.toLogic.hidden = def.category !== 'gate';
     if (def.category === 'gate') {
       const tt = truthTable(this.sim.circuit);
       head = [...tt.inputNames, ...tt.outputNames];

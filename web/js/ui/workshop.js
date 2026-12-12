@@ -69,7 +69,7 @@ export class Workshop {
     ui.actions = [
       action('move', () => this.armMove()), action('delete', () => this.deleteSelected()),
       action('undo', () => this.undo()), action('redo', () => this.redo()),
-      action('check', () => this.check()), action('truthTable', () => this.showTruthTable()),
+      action('check', () => this.check()), action('truthTable', () => this.showTruthTable()), action('toLogic', () => this.toLogic()),
       action('new', () => this.newCircuit()), action('load', () => ui.file.click()), action('save', () => this.saveDownload()),
     ];
     ui.examples = h('select', { 'aria-label': t('workshop.examples'), onchange: (e) => this.loadExample(e.target) },
@@ -298,6 +298,13 @@ export class Workshop {
     if (this.geo?.failed.some(Boolean)) messages.push(t('workshop.msgUnrouted'));
     if (simulate(c, {}, 2).unstable.some(Boolean)) messages.push(t('diagram.unstable'));
     return this.showMessages(messages.length ? messages : [t('workshop.msgOk')]);
+  }
+
+  // the circuit as a switching function: table run, equations (combinational circuits only)
+  toLogic() {
+    if (!this.app.logic.showCircuit(this.circuit)) { this.showMessages([this.app.t('workshop.msgNoTable')]); return false; }
+    this.app.selectTab('logic');
+    return true;
   }
 
   showTruthTable() {

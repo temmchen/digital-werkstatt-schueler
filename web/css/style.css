@@ -163,3 +163,23 @@ dialog menu { display: flex; justify-content: flex-end; padding: 0; }
   .workbench, .workshop, .exercises, .export { grid-template-columns: 1fr; }
   .canvas { height: 50vh; }
 }
+
+/* switching function */
+.logic { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .7fr) minmax(0, 1.3fr); gap: .6em; align-items: start; }
+.logic .logic-run { grid-column: 1 / -1; }
+.logic-input { width: 100%; min-height: 3.2em; font: 1.15em/1.4 Menlo, Consolas, monospace; border: 1px solid #9a9a9a; border-radius: 5px; padding: .3em .5em; resize: vertical; }
+.logic .op { min-width: 2.3em; font-weight: bold; font-size: 1.1em; }
+.logic-tt { max-height: 26em; }
+.logic .tt td.out { font-weight: bold; color: var(--accent); }
+.logic .tt tr.done td { background: #faf2f7; }
+.logic .tt th input { width: 3.2em; text-align: center; font-weight: bold; }
+.logic .ttcell { min-height: 1.7em; min-width: 2.4em; padding: 0 .4em; font-weight: bold; }
+.logic .ttcell.v1 { background: #ffe9a8; }
+.logic .ttcell.vx { color: #777; }
+.logic-lines { margin-top: .4em; text-align: left; }
+.logic-lines td, .logic-lines th { font-family: Menlo, Consolas, monospace; font-size: .95em; }
+.logic .logic-schematic .ex-schematic { height: 19em; }
+.logic-row { margin: .3em 0; min-height: 1.4em; }
+.logic-row strong { color: var(--accent); }
+@media (max-width: 1100px) { .logic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .logic .logic-schematic { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .logic { grid-template-columns: minmax(0, 1fr); } }

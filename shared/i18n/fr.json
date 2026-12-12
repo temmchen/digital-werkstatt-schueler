@@ -103,6 +103,7 @@
   },
   "tab": {
     "workbench": "Établi",
+    "logic": "Fonction logique",
     "workshop": "Atelier de circuits",
     "exercises": "Exercices",
     "export": "Export"
@@ -112,7 +113,8 @@
     "workshop": "Ici, tu construis tes propres circuits sous forme de logigramme.\n\n1. Choisis un bloc dans la barre, puis clique sur un emplacement libre.\n2. Relier : clique d’abord sur une sortie (à droite du bloc), puis sur une entrée (à gauche).\n3. Clique sur un élément : ses propriétés apparaissent à droite.\n4. Déplacer : clique sur l’élément, choisis « Déplacer », puis clique sur le nouvel emplacement.\n5. « Simuler » passe en simulation. Tu commandes alors les entrées directement dans le logigramme ou sous le chronogramme.\n\n« Vérifier » signale les entrées non reliées et les blocs inutilisés. Le circuit est sauvegardé en continu.",
     "exercises": "Choisis à gauche le niveau et l’exercice.\n\nZ – tracer le chronogramme : clique dans la moitié supérieure d’une ligne pour 1, dans la moitié inférieure pour 0. Pour un compteur, clique sur la case et saisis la valeur.\nW – compléter la table de vérité.\nB – construire le circuit dans l’atelier.\nF – trouver et corriger l’erreur d’un circuit.\nD – démonstration à essayer.\n\n« Contrôle » marque les pas faux et affiche les points. Les indices s’affichent un par un. Rien n’est enregistré à ton sujet.",
     "export": "Ici, tu crées des fichiers à partir de l’atelier, de l’établi ou de l’exercice choisi.\n\nCompte rendu : logigramme, liste des blocs, table de vérité et chronogramme.\nFiche de travail et corrigé : les tracés des sorties sont vides ou complétés.\nChronogramme en PDF ou PNG, données brutes en CSV (tableau à séparateurs), TikZ pour LaTeX.\n\nLes fichiers se trouvent dans le dossier indiqué. Dans MATLAB Online, tu les vois à gauche dans la liste des fichiers ; un clic droit › Télécharger les copie sur ton appareil.",
-    "exportWeb": "Ici, tu crées des fichiers à partir de l’atelier, de l’établi ou de l’exercice choisi.\n\nCompte rendu : logigramme, liste des blocs, table de vérité et chronogramme.\nFiche de travail et corrigé : les tracés des sorties sont vides ou complétés.\nChronogramme en SVG ou PNG, données brutes en CSV (tableau à séparateurs), TikZ pour LaTeX.\n\nLe navigateur télécharge les fichiers SVG, PNG, CSV, TikZ et JSON. Le compte rendu, la fiche et le corrigé ouvrent la boîte de dialogue d’impression : choisis « Enregistrer au format PDF » ou ton imprimante, et le format A4."
+    "exportWeb": "Ici, tu crées des fichiers à partir de l’atelier, de l’établi ou de l’exercice choisi.\n\nCompte rendu : logigramme, liste des blocs, table de vérité et chronogramme.\nFiche de travail et corrigé : les tracés des sorties sont vides ou complétés.\nChronogramme en SVG ou PNG, données brutes en CSV (tableau à séparateurs), TikZ pour LaTeX.\n\nLe navigateur télécharge les fichiers SVG, PNG, CSV, TikZ et JSON. Le compte rendu, la fiche et le corrigé ouvrent la boîte de dialogue d’impression : choisis « Enregistrer au format PDF » ou ton imprimante, et le format A4.",
+    "logic": "Ici, tu saisis une fonction logique – sous forme d’équation ou de table de vérité. Le programme en tire le circuit, la table de vérité, la forme normale (FND), l’équation simplifiée et le chronogramme.\n\nÉquation : p. ex. Q = A ∧ ¬B ∨ C. Au lieu de ∧ ∨ ¬, tu peux écrire & | ! ou * + ' (A' signifie ¬A). Plusieurs sorties : une équation par ligne.\nTable de vérité : clique sur les valeurs des sorties (0 → 1 → ×). × signifie indifférent et aide à simplifier.\n\nParcourir la table : avec ▶ Lecture, le programme parcourt la table ligne par ligne. Le logigramme, la table et le chronogramme montrent la même ligne. ⚡ marque les lignes où une sortie change. Avec l’ordre « code Gray », une seule entrée change à la fois – tu vois exactement quelle entrée fait basculer la sortie."
   },
   "sim": {
     "mode": "Mode",
@@ -197,7 +199,8 @@
     "msgUnusedInput": "L’entrée {1} n’est pas utilisée.",
     "msgUnrouted": "Une liaison n’a pas pu être tracée proprement. Écarte un peu les blocs.",
     "msgOk": "Rien à signaler : toutes les entrées sont reliées, tous les blocs sont utilisés.",
-    "msgNoTable": "Une table de vérité n’existe que pour les circuits sans mémoire ni compteur, avec 6 entrées au maximum."
+    "msgNoTable": "Une table de vérité n’existe que pour les circuits sans mémoire ni compteur, avec 6 entrées au maximum.",
+    "toLogic": "Comme fonction logique"
   },
   "exercise": {
     "level1": "Niveau 1 – Portes de base",
@@ -250,5 +253,57 @@
     "csv": "Données brutes (CSV)",
     "tikz": "Chronogramme (TikZ)",
     "circuitJson": "Circuit (JSON)"
+  },
+  "logic": {
+    "modeEquation": "Équation",
+    "modeTable": "Table de vérité",
+    "input": "Saisie",
+    "syntax": "p. ex. Q = A ∧ ¬B ∨ C · aussi & | ! + * ' · plusieurs sorties : une ligne par équation",
+    "op_not": "NON (aussi ! ~ / ou A')",
+    "op_and": "ET (aussi & *)",
+    "op_or": "OU (aussi | +)",
+    "op_xor": "OU exclusif (aussi ^)",
+    "op_lpar": "Parenthèse ouvrante",
+    "op_rpar": "Parenthèse fermante",
+    "kind": "Circuit à partir de",
+    "kindMin": "l’équation simplifiée",
+    "kindDnf": "la forme normale (FND)",
+    "generate": "Créer le circuit",
+    "openWorkshop": "Ouvrir dans l’atelier",
+    "runTable": "Parcourir la table",
+    "nInputs": "Entrées",
+    "nOutputs": "Sorties",
+    "name": "Nom",
+    "clearTable": "Toutes les sorties à 0",
+    "cellTip": "Clic : 0 → 1 → × (indifférent) → 0",
+    "tableHint": "Clique sur les valeurs de la colonne de sortie : 0 → 1 → × (× = indifférent, peut valoir 0 ou 1). Tu peux changer les noms dans l’en-tête du tableau.",
+    "given": "saisie",
+    "fromCircuit": "d’après le circuit",
+    "dnf": "forme normale (FND)",
+    "min": "simplifiée",
+    "run": "Parcourir la table",
+    "first": "Première ligne",
+    "back": "Ligne précédente",
+    "forward": "Ligne suivante",
+    "last": "Dernière ligne",
+    "play": "Lecture",
+    "pause": "Pause",
+    "speed": "Vitesse",
+    "order": "Ordre",
+    "orderBinary": "comptage binaire",
+    "orderGray": "code Gray (une seule entrée change à la fois)",
+    "rowText": "Pas {1} sur {2} : {3} → {4}",
+    "changedIn": " · modifié : {1}",
+    "changedOut": " · la sortie change : {1}",
+    "unchangedOut": " · la sortie ne change pas",
+    "atPos": "(position {1})",
+    "errEmpty": "Saisis une équation, par exemple Q = A ∧ B.",
+    "errChar": "Le caractère « {1} » n’est pas autorisé.",
+    "errToken": "« {1} » est mal placé. Manque-t-il un opérateur (∧, ∨) ou un nom ?",
+    "errParen": "Une parenthèse n’est pas fermée.",
+    "errEnd": "L’équation est incomplète.",
+    "errInputs": "{1} entrées au maximum sont permises ({2} trouvées).",
+    "errName": "Le nom « {1} » apparaît deux fois (une sortie et une entrée doivent avoir des noms différents).",
+    "errBadName": "« {1} » n’est pas un nom valide. Un nom commence par une lettre, p. ex. A, S1, Start."
   }
 }

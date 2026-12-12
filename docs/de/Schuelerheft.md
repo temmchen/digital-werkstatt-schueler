@@ -2,19 +2,20 @@
 
 Mit der Digital-Werkstatt untersuchst du Schaltungen der Digitaltechnik: UND, ODER, NICHT, das RS-Flipflop (Speicherbaustein mit den Eingängen S = Setzen und R = Rücksetzen) und Zähler. Du siehst sofort, wie sich die Ausgänge im Zeitablauf verhalten, und du kannst Aufgaben lösen und selbst kontrollieren.
 
-Dieses Heft beschreibt zuerst die Grundlagen (Start, Zeitablaufdiagramm) und danach Schritt für Schritt die vier Bereiche des Programms.
+Dieses Heft beschreibt zuerst die Grundlagen (Start, Zeitablaufdiagramm) und danach Schritt für Schritt die fünf Bereiche des Programms.
 
 ## Inhalt
 
 1. [Erste Schritte](#1-erste-schritte)
 2. [Das Zeitablaufdiagramm lesen](#2-das-zeitablaufdiagramm-lesen)
 3. [Die Werkbank](#3-die-werkbank)
-4. [Die Schaltungs-Werkstatt](#4-die-schaltungs-werkstatt)
-5. [Die Übungen](#5-die-übungen)
-6. [Der Export](#6-der-export)
-7. [Drucken und PDF](#7-drucken-und-pdf)
-8. [Wenn etwas nicht klappt](#8-wenn-etwas-nicht-klappt)
-9. [Kleines Wörterbuch](#9-kleines-wörterbuch)
+4. [Die Schaltfunktion](#4-die-schaltfunktion)
+5. [Die Schaltungs-Werkstatt](#5-die-schaltungs-werkstatt)
+6. [Die Übungen](#6-die-übungen)
+7. [Der Export](#7-der-export)
+8. [Drucken und PDF](#8-drucken-und-pdf)
+9. [Wenn etwas nicht klappt](#9-wenn-etwas-nicht-klappt)
+10. [Kleines Wörterbuch](#10-kleines-wörterbuch)
 
 ---
 
@@ -40,13 +41,14 @@ Oben im Fenster stehen der Name des Programms und diese Bedienelemente:
 | Hilfe | Zeigt einen kurzen Hilfetext zum Bereich, in dem du gerade bist. |
 | Zahl rechts | Die Versionsnummer des Programms. |
 
-### Die vier Bereiche
+### Die fünf Bereiche
 
 Unter der Kopfzeile wählst du den Bereich mit einem Klick auf den Reiter:
 
 | Reiter | Wofür |
 |---|---|
 | **Werkbank** | Einen einzelnen Baustein ausprobieren. |
+| **Schaltfunktion** | Aus einer Gleichung oder Wahrheitstabelle die Schaltung erzeugen und die Tabelle Zeile für Zeile durchlaufen. |
 | **Schaltungs-Werkstatt** | Eigene Schaltungen zeichnen und simulieren. |
 | **Übungen** | 34 Aufgaben in 5 Stufen lösen und kontrollieren. |
 | **Export** | Protokoll, Arbeitsblatt, Lösung und Diagramm als Datei erzeugen. |
@@ -175,7 +177,66 @@ Mit `Neu beginnen` löschst du den bisherigen Verlauf und setzt alle Speicher zu
 
 ---
 
-## 4. Die Schaltungs-Werkstatt
+## 4. Die Schaltfunktion
+
+Hier gehst du den umgekehrten Weg: Du gibst eine **Gleichung** oder eine **Wahrheitstabelle** vor, und das Programm baut daraus die Schaltung. Danach läuft es Zeile für Zeile durch die Wahrheitstabelle. So siehst du, bei welcher Eingangskombination sich ein Ausgang ändert.
+
+### Eine Gleichung eingeben
+
+Wähle oben `Gleichung` und schreibe zum Beispiel
+
+```
+Q = A ∧ ¬B ∨ C
+```
+
+Die Zeichen findest du auf den Knöpfen unter dem Eingabefeld. Du kannst sie auch mit der Tastatur schreiben:
+
+| Verknüpfung | Zeichen | auch erlaubt |
+|---|---|---|
+| NICHT | `¬A` | `!A`, `/A`, `~A`, `A'`, `NICHT A` |
+| UND | `A ∧ B` | `A & B`, `A * B`, `A UND B` |
+| ODER | `A ∨ B` | `A \| B`, `A + B`, `A ODER B` |
+| XOR (exklusives ODER) | `A ⊕ B` | `A ^ B`, `A XOR B` |
+
+NICHT bindet am stärksten, dann UND, dann XOR, zuletzt ODER. `A ∧ ¬B ∨ C` heißt also `(A ∧ ¬B) ∨ C`. Klammern darfst du immer setzen. Für mehrere Ausgänge schreibst du eine Gleichung je Zeile (oder trennst sie mit `;`). Höchstens 6 Eingänge.
+
+Klicke auf `Schaltung erzeugen`. Ein Tippfehler wird rot gemeldet, mit der Stelle, an der er steht.
+
+### Eine Wahrheitstabelle vorgeben
+
+Wähle oben `Wahrheitstabelle`. Stelle die Zahl der Eingänge (1 bis 5) und Ausgänge (1 bis 3) ein. Im Feld `Name` stehen die Namen, zum Beispiel `A B C | Q`: links vom Strich die Eingänge, rechts die Ausgänge.
+
+Klicke in die Ausgangsspalten, um einen Wert einzutragen: `0`, `1` oder `×`. Das Kreuz heißt *beliebig*: Diese Zeile kommt nie vor, das Programm darf den Wert wählen, der die Gleichung am kürzesten macht.
+
+Bei `Schaltung aus` wählst du:
+
+- **vereinfachter Gleichung:** die kürzeste Gleichung aus UND-Termen, die mit ODER verknüpft sind;
+- **Normalform (DNF):** die disjunktive Normalform – je Zeile mit Ausgang 1 ein UND-Term mit allen Eingängen. Sie ist lang, aber man liest sie direkt aus der Tabelle ab.
+
+### Was du siehst
+
+| Teil | Inhalt |
+|---|---|
+| Gleichungen | Je Ausgang die eingegebene Gleichung, die Normalform (DNF) und die vereinfachte Gleichung. |
+| Wahrheitstabelle | Alle Zeilen, die Ausgänge farbig. |
+| Schaltplan | Die erzeugte Schaltung mit UND, ODER und NICHT. Leitungen mit Pegel 1 sind dick und farbig. |
+| Zeitablaufdiagramm | Wächst mit jeder Zeile um einen Schritt k. |
+
+### Die Tabelle durchlaufen
+
+Mit `▶ Abspielen` geht das Programm von selbst durch alle Zeilen. Mit `◀` und `▶` gehst du eine Zeile zurück oder vor, `⏮` und `⏭` springen an den Anfang oder ans Ende.
+
+- Die aktuelle Zeile ist hervorgehoben, die schon besuchten Zeilen sind leicht gefärbt.
+- Über dem Diagramm steht in Worten, welche Eingänge sich geändert haben und welcher Ausgang umschaltet.
+- `⚡` neben der Zeile heißt: Hier hat sich ein Ausgang geändert.
+- `Tempo` stellt ein, wie schnell es weitergeht.
+- `Reihenfolge`: **binär zählen** geht die Zeilen von oben nach unten durch. Beim **Gray-Code** ändert sich von Zeile zu Zeile nur ein einziger Eingang. So erkennst du genau, welcher Eingang den Ausgang umschaltet.
+
+`In der Werkstatt öffnen` übernimmt die Schaltung in die Schaltungs-Werkstatt. Umgekehrt bringt dich `Als Schaltfunktion` in der Werkstatt und `Tabelle durchlaufen` in der Werkbank mit der aktuellen Schaltung hierher (nur für Schaltungen ohne Speicher und Zähler).
+
+---
+
+## 5. Die Schaltungs-Werkstatt
 
 In der Werkstatt zeichnest du eigene Schaltungen als Funktionsplan (Plan aus Bausteinen und Leitungen).
 
@@ -243,7 +304,7 @@ Mit `Wahrheitstabelle` erzeugt das Programm die Tabelle deiner Schaltung. Das ge
 
 ---
 
-## 5. Die Übungen
+## 6. Die Übungen
 
 Die Übungen sind in fünf Stufen geordnet: Grundglieder, Verknüpfungen, Speicher, Zähler, Anwendungen. Insgesamt sind es 34 Aufgaben.
 
@@ -294,7 +355,7 @@ Die Lösung berechnet das Programm immer selbst durch Simulation. Es werden **ke
 ### Schaltung bauen (Typ B) und Fehler finden (Typ F)
 
 1. Klicke auf `In der Werkstatt öffnen`. Du landest in der Werkstatt mit einem farbigen Balken oben: `Übung … – Titel`.
-2. Bei **B** sind nur die Eingänge und Ausgänge vorgegeben (du kannst sie nicht ändern oder löschen). Die Leiste bietet nur die Bausteine an, die die Aufgabe erlaubt. Zeichne die Schaltung wie in Abschnitt 4.
+2. Bei **B** sind nur die Eingänge und Ausgänge vorgegeben (du kannst sie nicht ändern oder löschen). Die Leiste bietet nur die Bausteine an, die die Aufgabe erlaubt. Zeichne die Schaltung wie in Abschnitt 5.
 3. Bei **F** ist eine fertige Schaltung mit **genau einem falschen Gatter** geladen. Finde das Gatter und ersetze es: Gatter löschen, das richtige setzen, Leitungen neu ziehen. Probiere die Schaltung in der Simulation aus.
 4. Klicke im Balken auf `Kontrolle`. Das Programm vergleicht deine Schaltung mit der Musterschaltung:
    - Bei Schaltungen ohne Speicher werden **alle** Kombinationen der Eingänge geprüft. Eine Meldung lautet zum Beispiel *Bei A = 1, B = 0 muss Q = 1 sein, deine Schaltung liefert 0.*
@@ -307,11 +368,11 @@ Schalte in der Werkstatt auf `▶ Simulieren` und probiere deine Schaltung selbs
 
 ### Vorführung (Typ D)
 
-Bei `Erkunden: UND, ODER, NICHT` öffnest du die Schaltung in der Werkstatt und probierst sie aus. Bei der freien Aufgabe `5.4` bekommst du eine Startschaltung (Motor mit Selbsthaltung), die du erweiterst oder durch etwas Neues ersetzt. Dort gibt es keine Musterlösung. Am Ende exportierst du ein Protokoll (Abschnitt 6).
+Bei `Erkunden: UND, ODER, NICHT` öffnest du die Schaltung in der Werkstatt und probierst sie aus. Bei der freien Aufgabe `5.4` bekommst du eine Startschaltung (Motor mit Selbsthaltung), die du erweiterst oder durch etwas Neues ersetzt. Dort gibt es keine Musterlösung. Am Ende exportierst du ein Protokoll (Abschnitt 7).
 
 ---
 
-## 6. Der Export
+## 7. Der Export
 
 Im Bereich **Export** erzeugst du Dateien.
 
@@ -335,11 +396,11 @@ Im Bereich **Export** erzeugst du Dateien.
 
 5. Unter **Erzeugte Dateien** steht, wie die Datei heißt. Die Dateinamen enthalten die Art, den Titel und das Datum, zum Beispiel `protocol_halbaddierer_2026-12-12.pdf`.
 
-Der Browser lädt CSV-, TikZ-, JSON-, SVG- und PNG-Dateien herunter (meist in den Ordner „Downloads“). Die PDF-Dateien entstehen über den Druckdialog (Abschnitt 7).
+Der Browser lädt CSV-, TikZ-, JSON-, SVG- und PNG-Dateien herunter (meist in den Ordner „Downloads“). Die PDF-Dateien entstehen über den Druckdialog (Abschnitt 8).
 
 ---
 
-## 7. Drucken und PDF
+## 8. Drucken und PDF
 
 ### Eine Seite
 
@@ -360,7 +421,7 @@ Bei den Übungen vom Typ Z und W zeigt `Mein Ergebnis (PDF)` deine Eintragungen 
 
 ---
 
-## 8. Wenn etwas nicht klappt
+## 9. Wenn etwas nicht klappt
 
 | Problem | Lösung |
 |---|---|
@@ -374,12 +435,14 @@ Bei den Übungen vom Typ Z und W zeigt `Mein Ergebnis (PDF)` deine Eintragungen 
 
 ---
 
-## 9. Kleines Wörterbuch
+## 10. Kleines Wörterbuch
 
 | Begriff | Bedeutung |
 |---|---|
 | Pegel | Der Wert eines Signals: 0 (auch L für *Low*) oder 1 (auch H für *High*). |
 | Schritt k | Ein Zeitabschnitt der Simulation, nummeriert ab 0. |
+| Normalform (DNF) | Disjunktive Normalform: je Tabellenzeile mit Ausgang 1 ein UND-Term, alle mit ODER verknüpft. |
+| Gray-Code | Reihenfolge der Zeilen, bei der sich von Zeile zu Zeile nur ein Eingang ändert. |
 | Flanke | Wechsel eines Signals von 0 auf 1 (steigend) oder von 1 auf 0 (fallend). |
 | Taktgeber | Eingang, der von selbst regelmäßig zwischen 0 und 1 wechselt. |
 | Taster | Eingang, der nur so lange seinen Pegel ändert, wie du ihn drückst. |
