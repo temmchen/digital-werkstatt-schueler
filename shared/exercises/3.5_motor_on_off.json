@@ -1,0 +1,60 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "3.5",
+  "level": 3,
+  "type": "B",
+  "title": { "de": "Motor ein und aus mit Motorschutz", "fr": "Marche et arrêt d’un moteur avec protection" },
+  "text": {
+    "de": "Ein Motor wird mit drei Bedienelementen gesteuert. S1 (EIN) ist ein Schließer-Taster und setzt den Speicher. S0 (AUS) und der Motorschutz F1 sind Öffner-Taster: Sie liefern im Ruhezustand 1 und beim Betätigen oder bei einem Drahtbruch 0. Sie setzen den Speicher zurück: R = ¬S0 ∨ ¬F1. Baue die Schaltung mit einem rücksetzdominanten RS-Flipflop. Q ist das Motorschütz K1.",
+    "fr": "Un moteur est commandé par trois éléments. S1 (MARCHE) est un bouton-poussoir à fermeture (NO) et met la mémoire à 1. S0 (ARRÊT) et la protection moteur F1 sont des contacts à ouverture (NF) : ils donnent 1 au repos et 0 quand on les actionne ou en cas de rupture de fil. Ils remettent la mémoire à 0 : R = ¬S0 ∨ ¬F1. Construis le logigramme avec une bascule RS à priorité de remise à zéro. Q est le contacteur moteur K1."
+  },
+  "hints": {
+    "de": [
+      "Der RS-Flipflop ist der Speicher. S1 geht an den Eingang S.",
+      "S0 und F1 liefern im Ruhezustand 1. Zum Ausschalten braucht R aber eine 1. Kehre die beiden Signale mit NICHT-Gattern um.",
+      "Beide umgekehrten Signale gehen in ein ODER-Gatter, dessen Ausgang an R führt. Stelle das Flipflop auf „rücksetzdominant“."
+    ],
+    "fr": [
+      "La bascule RS est la mémoire. S1 va à l’entrée S.",
+      "S0 et F1 donnent 1 au repos. Pour arrêter, R a pourtant besoin d’un 1. Inverse les deux signaux avec des portes NON.",
+      "Les deux signaux inversés vont dans une porte OU dont la sortie va à R. Règle la bascule sur « à priorité de remise à zéro »."
+    ]
+  },
+  "practice": {
+    "de": "So sind Motorsteuerungen aufgebaut: Alle Aus-Bedingungen liegen als Öffner in Reihe. Reißt ein Draht, ist das Signal 0 und der Motor geht aus (drahtbruchsicher). Und „Aus“ gewinnt immer gegen „Ein“.",
+    "fr": "Voici comment sont faites les commandes de moteur : toutes les conditions d’arrêt sont des contacts à ouverture en série. Si un fil se rompt, le signal vaut 0 et le moteur s’arrête (sécurité en cas de rupture de fil). Et « arrêt » l’emporte toujours sur « marche »."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Motor mit Motorschutz", "fr": "Moteur avec protection" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 2 },
+      { "id": "I2", "name": "S0", "type": "pushbutton_nc", "x": 0, "y": 5 },
+      { "id": "I3", "name": "F1", "type": "pushbutton_nc", "x": 0, "y": 9 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "K1", "x": 26, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "not", "x": 7, "y": 4 },
+      { "id": "B2", "type": "not", "x": 7, "y": 8 },
+      { "id": "B3", "type": "or", "x": 13, "y": 6 },
+      { "id": "B4", "type": "rs", "priority": "reset", "x": 19, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B1.1" },
+      { "from": "I3", "to": "B2.1" },
+      { "from": "I1", "to": "B4.S" },
+      { "from": "B1", "to": "B3.1" },
+      { "from": "B2", "to": "B3.2" },
+      { "from": "B3", "to": "B4.R" },
+      { "from": "B4.Q", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "0100010000", "I2": "1111111011", "I3": "1111111111" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not", "rs" ],
+    "test": { "I1": "01000100010011000", "I2": "11101111111001101", "I3": "11111110111111111" }
+  }
+}

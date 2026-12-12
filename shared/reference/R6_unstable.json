@@ -1,0 +1,16 @@
+{
+  "id": "R6",
+  "title": { "de": "Rückgekoppeltes NICHT-Glied", "fr": "Porte NON rebouclée" },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "inputs":  [ { "id": "I1", "name": "A", "type": "switch" } ],
+    "outputs": [ { "id": "Q1", "name": "Q" } ],
+    "blocks":  [ { "id": "B1", "type": "not", "x": 5, "y": 1 } ],
+    "wires":   [ { "from": "B1", "to": "B1.1" }, { "from": "B1", "to": "Q1" } ]
+  },
+  "stimulus": { "I1": "0101" },
+  "expect": {
+    "signals": { "Q1": "0000" },
+    "unstable": "1111"
+  }
+}

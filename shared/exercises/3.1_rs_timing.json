@@ -1,0 +1,52 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "3.1",
+  "level": 3,
+  "type": "Z",
+  "title": { "de": "RS-Flipflop: Zeitablaufdiagramm", "fr": "Bascule RS : chronogramme" },
+  "text": {
+    "de": "Ein RS-Flipflop ist ein Speicherbaustein mit den Eingängen S (setzen) und R (rücksetzen). Zeichne die Verläufe von Q und ¬Q. S = 1 setzt Q auf 1, R = 1 setzt Q auf 0. Sind beide Eingänge 0, behält das Flipflop seinen Zustand. In dieser Übung sind S und R nie gleichzeitig 1.",
+    "fr": "Une bascule RS est un élément de mémoire avec les entrées S (mise à 1) et R (remise à 0). Trace les chronogrammes de Q et ¬Q. S = 1 met Q à 1, R = 1 remet Q à 0. Si les deux entrées valent 0, la bascule garde son état. Dans cet exercice, S et R ne valent jamais 1 en même temps."
+  },
+  "hints": {
+    "de": [
+      "Ohne Signal an S und R bleibt Q so, wie es war.",
+      "Ein Impuls an S setzt Q auf 1, ein Impuls an R setzt Q auf 0. Q bleibt danach auf diesem Wert.",
+      "¬Q ist in jedem Schritt das Gegenteil von Q."
+    ],
+    "fr": [
+      "Sans signal sur S et R, Q reste comme il était.",
+      "Une impulsion sur S met Q à 1, une impulsion sur R met Q à 0. Q garde ensuite cette valeur.",
+      "¬Q est à chaque pas le contraire de Q."
+    ]
+  },
+  "practice": {
+    "de": "Ein RS-Flipflop merkt sich ein kurzes Signal, zum Beispiel einen Tastendruck. Es ist die kleinste Speicherzelle der Digitaltechnik und steckt in Registern und Speichern.",
+    "fr": "Une bascule RS mémorise un signal bref, par exemple une pression sur un bouton. C’est la plus petite cellule de mémoire de la technique numérique et elle se trouve dans les registres et les mémoires."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "RS-Flipflop", "fr": "Bascule RS" },
+    "inputs": [
+      { "id": "I1", "name": "S", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "R", "type": "switch", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 14, "y": 2 },
+      { "id": "Q2", "name": "¬Q", "x": 14, "y": 4 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "rs", "priority": "reset", "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.S" },
+      { "from": "I2", "to": "B1.R" },
+      { "from": "B1.Q", "to": "Q1" },
+      { "from": "B1.NQ", "to": "Q2" }
+    ]
+  },
+  "stimulus": { "I1": "0100010000", "I2": "0001000010" },
+  "task": {
+    "draw": [ "Q1", "Q2" ]
+  }
+}

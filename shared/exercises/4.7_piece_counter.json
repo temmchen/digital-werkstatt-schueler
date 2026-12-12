@@ -1,0 +1,55 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "4.7",
+  "level": 4,
+  "type": "B",
+  "title": { "de": "Stückzähler mit Kartonanzeige", "fr": "Compteur de pièces avec indication de carton" },
+  "text": {
+    "de": "Eine Lichtschranke B1 zählt die Teile, die in einen Karton fallen. Sobald 8 Teile gezählt sind, ist der Karton voll und die Meldeleuchte H1 leuchtet. Mit dem Taster S1 (Schließer) wird quittiert: Der Zähler geht auf 0 und die Leuchte erlischt. Baue die Schaltung mit einem 4-Bit-Vorwärtszähler. Der Ausgang Q3 des Zählers ist beim Zählerstand 8 das erste Mal 1.",
+    "fr": "Une barrière lumineuse B1 compte les pièces qui tombent dans un carton. Dès que 8 pièces sont comptées, le carton est plein et le voyant H1 s’allume. Le bouton-poussoir S1 (à fermeture) sert à acquitter : le compteur retourne à 0 et le voyant s’éteint. Construis le logigramme avec un compteur 4 bits. La sortie Q3 du compteur vaut 1 pour la première fois à la valeur 8."
+  },
+  "hints": {
+    "de": [
+      "Jedes Teil unterbricht die Lichtschranke kurz. Der Zähler zählt die steigenden Flanken von B1.",
+      "Binär ist 8 gleich 1000. Nur bei 8 bis 15 ist Q3 gleich 1. Q3 zeigt also „mindestens 8 Teile“ – solange es nicht mehr als 15 sind: Beim 16. Teil springt der 4-Bit-Zähler auf 0.",
+      "B1 geht an C, S1 an R, und Q3 führt zur Leuchte H1. Mehr brauchst du nicht."
+    ],
+    "fr": [
+      "Chaque pièce interrompt brièvement la barrière lumineuse. Le compteur compte les fronts montants de B1.",
+      "En binaire, 8 vaut 1000. Q3 vaut 1 seulement pour les valeurs 8 à 15. Q3 indique donc « au moins 8 pièces » – tant qu’il n’y en a pas plus de 15 : à la 16e pièce, le compteur 4 bits repasse à 0.",
+      "B1 va à C, S1 à R et Q3 mène au voyant H1. Il ne te faut rien d’autre."
+    ]
+  },
+  "practice": {
+    "de": "Stückzähler arbeiten in Verpackungsanlagen, an Förderbändern und bei der Qualitätskontrolle. Ein Sensor zählt die Teile, bei einem Sollwert meldet die Steuerung „voll“ und wartet auf die Quittierung.",
+    "fr": "Les compteurs de pièces sont utilisés dans les lignes d’emballage, sur les convoyeurs et dans le contrôle qualité. Un capteur compte les pièces, à la valeur de consigne la commande signale « plein » et attend l’acquittement."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Stückzähler", "fr": "Compteur de pièces" },
+    "inputs": [
+      { "id": "I1", "name": "B1", "type": "pushbutton_no", "x": 0, "y": 2 },
+      { "id": "I2", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 3 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "H1", "x": 14, "y": 5 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "counter_up", "bits": 4, "edge": "rising", "start": 0, "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.C" },
+      { "from": "I2", "to": "B1.R" },
+      { "from": "B1.Q3", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "010101010101010100000000", "I2": "000000000000000000100000" },
+  "task": {
+    "build": true,
+    "blocks": [ "counter_up", "and", "or", "not" ],
+    "test": {
+      "I1": "0101010101010101000101010101010101010000",
+      "I2": "0000000000000000010000000000000000000100"
+    }
+  }
+}

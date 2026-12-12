@@ -1,0 +1,51 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "1.7",
+  "level": 1,
+  "type": "B",
+  "title": { "de": "Türklingel für zwei Türen", "fr": "Sonnette pour deux portes" },
+  "text": {
+    "de": "Ein Haus hat eine Vordertür mit dem Klingeltaster S1 und eine Hintertür mit dem Klingeltaster S2. Die Klingel Q soll läuten, wenn mindestens ein Taster gedrückt ist: Q = S1 ∨ S2. Baue die Schaltung.",
+    "fr": "Une maison a une porte d’entrée avec le bouton-poussoir S1 et une porte arrière avec le bouton-poussoir S2. La sonnette Q doit sonner quand au moins un bouton est enfoncé : Q = S1 ∨ S2. Construis le logigramme."
+  },
+  "hints": {
+    "de": [
+      "Du brauchst nur ein einziges Gatter.",
+      "Es genügt, dass einer der beiden Taster gedrückt ist. Welches Gatter passt?",
+      "Setze ein ODER-Gatter, verbinde S1 und S2 mit den Eingängen und den Ausgang mit Q."
+    ],
+    "fr": [
+      "Il te faut une seule porte logique.",
+      "Il suffit qu’un des deux boutons soit enfoncé. Quelle porte convient ?",
+      "Place une porte OU, relie S1 et S2 aux entrées et la sortie à Q."
+    ]
+  },
+  "practice": {
+    "de": "Jede Anlage mit mehreren Meldern, die dasselbe auslösen, nutzt ein ODER: Klingeln, Brandmeldeanlagen, Notruftaster im Aufzug.",
+    "fr": "Toute installation avec plusieurs détecteurs qui déclenchent la même action utilise un OU : sonnettes, détection incendie, boutons d’appel d’urgence dans un ascenseur."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Türklingel", "fr": "Sonnette" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 2 },
+      { "id": "I2", "name": "S2", "type": "pushbutton_no", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 14, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "or", "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00110000", "I2": "00001100" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not" ]
+  }
+}

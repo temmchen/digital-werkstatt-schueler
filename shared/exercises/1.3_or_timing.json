@@ -1,0 +1,50 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "1.3",
+  "level": 1,
+  "type": "Z",
+  "title": { "de": "ODER-Gatter: Zeitablaufdiagramm", "fr": "Porte OU : chronogramme" },
+  "text": {
+    "de": "Ein ODER-Gatter hat die Eingänge A und B. Zeichne den Verlauf des Ausgangs Q. Q ist 1, wenn mindestens einer der beiden Eingänge 1 ist. Nur wenn beide 0 sind, ist Q = 0.",
+    "fr": "Une porte OU a les entrées A et B. Trace le chronogramme de la sortie Q. Q vaut 1 si au moins une des deux entrées vaut 1. Q = 0 seulement si les deux valent 0."
+  },
+  "hints": {
+    "de": [
+      "Gehe von links nach rechts und lies in jeder Spalte A und B ab.",
+      "Sobald A oder B 1 ist, ist Q = 1.",
+      "Suche die Schritte, in denen A und B beide 0 sind. Nur dort ist Q = 0."
+    ],
+    "fr": [
+      "Va de gauche à droite et lis A et B dans chaque colonne.",
+      "Dès que A ou B vaut 1, Q = 1.",
+      "Cherche les pas où A et B valent tous deux 0. Q = 0 seulement là."
+    ]
+  },
+  "practice": {
+    "de": "Alarmanlage und Türklingel: Es genügt ein einziges Signal (Tür ODER Fenster, vordere ODER hintere Klingel), damit die Anlage reagiert.",
+    "fr": "Alarme et sonnette : un seul signal suffit (porte OU fenêtre, sonnette avant OU arrière) pour que l’installation réagisse."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "ODER-Gatter: Zeitablaufdiagramm", "fr": "Porte OU : chronogramme" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 14, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "or", "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00110110", "I2": "01011100" },
+  "task": {
+    "draw": [ "Q1" ]
+  }
+}

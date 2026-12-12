@@ -1,0 +1,55 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "1.1",
+  "level": 1,
+  "type": "D",
+  "title": { "de": "Erkunden: UND, ODER, NICHT", "fr": "Explorer : ET, OU, NON" },
+  "text": {
+    "de": "Schalte A und B um und beobachte die drei Ausgänge. Q1 ist 1, wenn A UND B 1 sind. Q2 ist 1, wenn A ODER B 1 ist (oder beide). Q3 kehrt A um (NICHT). Probiere alle vier Kombinationen von A und B aus. Welches Gatter liefert bei A = 1 und B = 0 eine 1?",
+    "fr": "Actionne A et B et observe les trois sorties. Q1 vaut 1 quand A ET B valent 1. Q2 vaut 1 quand A OU B vaut 1 (ou les deux). Q3 inverse A (NON). Essaie les quatre combinaisons de A et B. Quelle porte logique donne un 1 pour A = 1 et B = 0 ?"
+  },
+  "hints": {
+    "de": [
+      "Ein Gatter verknüpft Eingangspegel zu einem Ausgangspegel. Pegel High bedeutet 1, Pegel Low bedeutet 0.",
+      "Schreibe dir die vier Kombinationen von A und B auf und notiere, welche Ausgänge dabei 1 sind."
+    ],
+    "fr": [
+      "Une porte logique combine des niveaux d’entrée en un niveau de sortie. Niveau haut = 1, niveau bas = 0.",
+      "Note les quatre combinaisons de A et B et indique quelles sorties valent 1."
+    ]
+  },
+  "practice": {
+    "de": "UND: Ein Aufzug fährt nur, wenn die Tür geschlossen UND eine Etage gewählt ist. ODER: Ein Alarm meldet, wenn Tür ODER Fenster ODER Bewegungsmelder anspricht. NICHT: Die Lampe „Tür offen“ leuchtet, wenn der Türkontakt NICHT geschlossen ist.",
+    "fr": "ET : un ascenseur ne démarre que si la porte est fermée ET qu’un étage est choisi. OU : une alarme se déclenche si la porte OU la fenêtre OU le détecteur de mouvement réagit. NON : la lampe « porte ouverte » s’allume quand le contact de porte n’est PAS fermé."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Erkunden: UND, ODER, NICHT", "fr": "Explorer : ET, OU, NON" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q1", "x": 14, "y": 2 },
+      { "id": "Q2", "name": "Q2", "x": 14, "y": 6 },
+      { "id": "Q3", "name": "Q3", "x": 14, "y": 10 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 7, "y": 1 },
+      { "id": "B2", "type": "or", "x": 7, "y": 5 },
+      { "id": "B3", "type": "not", "x": 7, "y": 9 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B3.1" },
+      { "from": "I1", "to": "B2.1" },
+      { "from": "I2", "to": "B2.2" },
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "Q1" },
+      { "from": "B2", "to": "Q2" },
+      { "from": "B3", "to": "Q3" }
+    ]
+  },
+  "stimulus": { "I1": "00110011", "I2": "01010101" },
+  "task": {}
+}

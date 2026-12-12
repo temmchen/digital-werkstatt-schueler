@@ -1,0 +1,9 @@
+{
+  "name": "digital-werkstatt-web",
+  "private": true,
+  "type": "module",
+  "description": "Web version of the Digital-Werkstatt (no build step, no dependencies).",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

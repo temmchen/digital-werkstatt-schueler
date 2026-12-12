@@ -1,0 +1,57 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "4.3",
+  "level": 4,
+  "type": "Z",
+  "title": { "de": "Zähler mit Rücksetzen", "fr": "Compteur avec remise à zéro" },
+  "text": {
+    "de": "Ein 4-Bit-Vorwärtszähler zählt die steigenden Flanken von C. Der Eingang R setzt den Zähler auf 0, solange R = 1 ist, und hat Vorrang vor dem Takt. Mitten im Zählen kommt ein Rücksetzimpuls. Zeichne die Verläufe von Q0 bis Q3 und trage den Zählerstand ein. Achte darauf, ob eine Taktflanke während des Rücksetzens mitgezählt wird.",
+    "fr": "Un compteur 4 bits compte les fronts montants de C. L’entrée R met le compteur à 0 tant que R = 1 et a priorité sur l’horloge. Une impulsion de remise à zéro arrive en plein comptage. Trace les chronogrammes de Q0 à Q3 et note la valeur du compteur. Observe si un front d’horloge est compté pendant la remise à zéro."
+  },
+  "hints": {
+    "de": [
+      "Solange R = 1 ist, bleibt der Zähler auf 0, egal was der Takt macht.",
+      "Eine Taktflanke, die während R = 1 auftritt, wird nicht gezählt.",
+      "Nach dem Ende von R zählt der Zähler bei der nächsten steigenden Flanke von 0 auf 1."
+    ],
+    "fr": [
+      "Tant que R = 1, le compteur reste à 0, quoi que fasse l’horloge.",
+      "Un front d’horloge qui arrive pendant R = 1 n’est pas compté.",
+      "Après la fin de R, le compteur passe de 0 à 1 au front montant suivant."
+    ]
+  },
+  "practice": {
+    "de": "Jeder Zähler braucht ein Rücksetzen: beim Start der Anlage, beim Wechsel eines Kartons oder nach einer Störung. Die Rücksetz-Eingänge haben deshalb Vorrang vor dem Zählen.",
+    "fr": "Tout compteur a besoin d’une remise à zéro : au démarrage de l’installation, au changement de carton ou après un défaut. Les entrées de remise à zéro ont donc priorité sur le comptage."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Zähler mit Rücksetzen", "fr": "Compteur avec remise à zéro" },
+    "inputs": [
+      { "id": "I1", "name": "C", "type": "clock", "period": 2, "high": 1, "x": 0, "y": 2 },
+      { "id": "I2", "name": "R", "type": "pushbutton_no", "x": 0, "y": 3 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q0", "x": 14, "y": 2 },
+      { "id": "Q2", "name": "Q1", "x": 14, "y": 3 },
+      { "id": "Q3", "name": "Q2", "x": 14, "y": 4 },
+      { "id": "Q4", "name": "Q3", "x": 14, "y": 5 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "counter_up", "bits": 4, "edge": "rising", "start": 0, "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.C" },
+      { "from": "I2", "to": "B1.R" },
+      { "from": "B1.Q0", "to": "Q1" },
+      { "from": "B1.Q1", "to": "Q2" },
+      { "from": "B1.Q2", "to": "Q3" },
+      { "from": "B1.Q3", "to": "Q4" }
+    ]
+  },
+  "stimulus": { "I1": "0101010101010101010101010101", "I2": "0000000000000000110000000000" },
+  "task": {
+    "draw": [ "Q1", "Q2", "Q3", "Q4" ],
+    "counters": [ "B1" ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "3.2",
+  "level": 3,
+  "type": "Z",
+  "title": { "de": "RS-Flipflop: Vorrang vergleichen", "fr": "Bascule RS : comparer les priorités" },
+  "text": {
+    "de": "Zwei RS-Flipflops erhalten dieselben Signale S und R. Das obere ist rücksetzdominant, das untere setzdominant. Zeichne die Verläufe von Q1 und Q2. Achte besonders auf die Schritte, in denen S und R gleichzeitig 1 sind.",
+    "fr": "Deux bascules RS reçoivent les mêmes signaux S et R. Celle du haut est à priorité de remise à zéro, celle du bas à priorité de mise à un. Trace les chronogrammes de Q1 et Q2. Observe surtout les pas où S et R valent 1 en même temps."
+  },
+  "hints": {
+    "de": [ "Ein Flipflop speichert: Ohne Signal an S und R bleibt Q, wie es war.",
+            "S = 1 setzt Q auf 1, R = 1 setzt Q auf 0.",
+            "Bei S = R = 1 gewinnt beim rücksetzdominanten Flipflop R (Q = 0), beim setzdominanten S (Q = 1)." ],
+    "fr": [ "Une bascule mémorise : sans signal sur S et R, Q garde son état.",
+            "S = 1 met Q à 1, R = 1 remet Q à 0.",
+            "Si S = R = 1, c’est R qui l’emporte pour la bascule à priorité de remise à zéro (Q = 0) et S pour la bascule à priorité de mise à un (Q = 1)." ]
+  },
+  "practice": {
+    "de": "Bei Maschinen muss „Aus“ immer gewinnen: Motorsteuerungen sind deshalb rücksetzdominant. Eine Störmeldung, die nicht verloren gehen darf, wird setzdominant gespeichert.",
+    "fr": "Sur une machine, l’arrêt doit toujours l’emporter : les commandes de moteur sont donc à priorité de remise à zéro. Un défaut qui ne doit pas se perdre est mémorisé à priorité de mise à un."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "RS-Flipflop: Vorrang vergleichen", "fr": "Bascule RS : comparer les priorités" },
+    "inputs":  [ { "id": "I1", "name": "S", "type": "switch", "x": 0, "y": 2 },
+                 { "id": "I2", "name": "R", "type": "switch", "x": 0, "y": 8 } ],
+    "outputs": [ { "id": "Q1", "name": "Q1", "x": 14, "y": 2 },
+                 { "id": "Q2", "name": "Q2", "x": 14, "y": 7 } ],
+    "blocks":  [ { "id": "B1", "type": "rs", "priority": "reset", "x": 7, "y": 1 },
+                 { "id": "B2", "type": "rs", "priority": "set",   "x": 7, "y": 6 } ],
+    "wires":   [ { "from": "I1", "to": "B1.S" }, { "from": "I2", "to": "B1.R" },
+                 { "from": "I1", "to": "B2.S" }, { "from": "I2", "to": "B2.R" },
+                 { "from": "B1.Q", "to": "Q1" }, { "from": "B2.Q", "to": "Q2" } ]
+  },
+  "stimulus": { "I1": "0100011000", "I2": "0001001010" },
+  "task": { "draw": [ "Q1", "Q2" ] }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "1.6",
+  "level": 1,
+  "type": "B",
+  "title": { "de": "Zweihandbedienung einer Presse", "fr": "Commande bimanuelle d’une presse" },
+  "text": {
+    "de": "Eine Presse darf nur fahren, wenn der Bediener beide Taster S1 und S2 gleichzeitig drückt. So sind seine Hände sicher außerhalb der Gefahrenzone. Baue die Schaltung mit der Schaltfunktion Q = S1 ∧ S2. Q ist das Schütz (Leistungsschalter) der Presse.",
+    "fr": "Une presse ne doit démarrer que si l’opérateur appuie en même temps sur les deux boutons-poussoirs S1 et S2. Ses mains sont ainsi hors de la zone dangereuse. Construis le logigramme avec l’équation logique Q = S1 ∧ S2. Q est le contacteur de la presse."
+  },
+  "hints": {
+    "de": [
+      "Du brauchst nur ein einziges Gatter.",
+      "Q ist nur 1, wenn S1 UND S2 gedrückt sind. Welches Gatter passt?",
+      "Setze ein UND-Gatter, verbinde S1 und S2 mit den beiden Eingängen und den Ausgang mit Q."
+    ],
+    "fr": [
+      "Il te faut une seule porte logique.",
+      "Q vaut 1 seulement si S1 ET S2 sont enfoncés. Quelle porte convient ?",
+      "Place une porte ET, relie S1 et S2 aux deux entrées et la sortie à Q."
+    ]
+  },
+  "practice": {
+    "de": "Die Zweihandbedienung ist an Pressen, Stanzen und Papierschneidern vorgeschrieben. Der Bediener kann nicht mit einer Hand in die Maschine greifen, während die andere den Hub auslöst.",
+    "fr": "La commande bimanuelle est obligatoire sur les presses, poinçonneuses et massicots. L’opérateur ne peut pas passer une main dans la machine pendant que l’autre déclenche le mouvement."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Zweihandbedienung", "fr": "Commande bimanuelle" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 2 },
+      { "id": "I2", "name": "S2", "type": "pushbutton_no", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 14, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00111100", "I2": "00011110" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not" ]
+  }
+}

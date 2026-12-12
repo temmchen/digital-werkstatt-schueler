@@ -1,0 +1,57 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "3.4",
+  "level": 3,
+  "type": "B",
+  "title": { "de": "Selbsthaltung aus Gattern", "fr": "Auto-maintien à partir de portes" },
+  "text": {
+    "de": "Eine Selbsthaltung lässt sich ohne Flipflop-Baustein bauen. Der Taster S1 (EIN, Schließer) schaltet Q ein, der Taster S0 (AUS, Schließer) schaltet Q aus. Q hält sich selbst über eine Rückführung: Q = (S1 ∨ Q) ∧ ¬S0. Das ist die rücksetzdominante Variante: Solange S0 gedrückt ist, bleibt Q = 0, auch wenn S1 gedrückt ist. Baue die Schaltung aus UND-, ODER- und NICHT-Gattern. Zusatzfrage: Ändere die Schaltung zu Q = S1 ∨ (Q ∧ ¬S0) (setzdominant). Teste beide Varianten bei gleichzeitig gedrückten Tastern und beschreibe den Unterschied.",
+    "fr": "On peut construire un auto-maintien sans bascule. Le bouton-poussoir S1 (MARCHE, à fermeture) met Q à 1, le bouton-poussoir S0 (ARRÊT, à fermeture) met Q à 0. Q se maintient lui-même par une rétroaction : Q = (S1 ∨ Q) ∧ ¬S0. C’est la variante à priorité de remise à zéro : tant que S0 est enfoncé, Q reste à 0, même si S1 est enfoncé. Construis le logigramme avec des portes ET, OU et NON. Question supplémentaire : modifie le circuit en Q = S1 ∨ (Q ∧ ¬S0) (à priorité de mise à un). Teste les deux variantes avec les deux boutons enfoncés en même temps et décris la différence."
+  },
+  "hints": {
+    "de": [
+      "Die Rückführung bedeutet: Der Ausgang Q geht zurück an einen Eingang des ODER-Gatters. So hält sich Q selbst.",
+      "Du brauchst ein ODER-Gatter (S1 und Q), ein NICHT-Gatter (für S0) und ein UND-Gatter.",
+      "Der Ausgang des UND-Gatters ist Q. Er geht zum Ausgang und zugleich zurück in das ODER-Gatter."
+    ],
+    "fr": [
+      "La rétroaction signifie que la sortie Q retourne à une entrée de la porte OU. Q se maintient ainsi lui-même.",
+      "Il te faut une porte OU (S1 et Q), une porte NON (pour S0) et une porte ET.",
+      "La sortie de la porte ET est Q. Elle va à la sortie et en même temps retourne dans la porte OU."
+    ]
+  },
+  "practice": {
+    "de": "Die Selbsthaltung ist die klassische Schützschaltung in der Industrie: Das Schütz hält sich über seinen eigenen Hilfskontakt. Wird der Aus-Taster betätigt, fällt es ab. Das Programm einer speicherprogrammierbaren Steuerung (SPS) enthält dieselbe Struktur.",
+    "fr": "L’auto-maintien est le montage classique à contacteur dans l’industrie : le contacteur se maintient par son propre contact auxiliaire. Quand on actionne le bouton d’arrêt, il retombe. Le programme d’un automate programmable industriel (API) contient la même structure."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Selbsthaltung aus Gattern", "fr": "Auto-maintien à partir de portes" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 4 },
+      { "id": "I2", "name": "S0", "type": "pushbutton_no", "x": 0, "y": 7 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 20, "y": 4 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "or", "x": 7, "y": 1 },
+      { "id": "B2", "type": "not", "x": 7, "y": 6 },
+      { "id": "B3", "type": "and", "x": 13, "y": 3 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.2" },
+      { "from": "I2", "to": "B2.1" },
+      { "from": "B3", "to": "B1.1" },
+      { "from": "B1", "to": "B3.1" },
+      { "from": "B2", "to": "B3.2" },
+      { "from": "B3", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "01000", "I2": "00010" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not" ],
+    "test": { "I1": "0100011100100", "I2": "0001001001110" }
+  }
+}

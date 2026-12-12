@@ -1,0 +1,59 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.1",
+  "level": 2,
+  "type": "Z",
+  "title": { "de": "NAND und NOR aus Grundgattern", "fr": "NON-ET et NON-OU à partir de portes de base" },
+  "text": {
+    "de": "NAND steht für „NICHT-UND“, NOR für „NICHT-ODER“. Die Schaltung baut beide aus Grundgattern auf: Q1 = ¬(A ∧ B) und Q2 = ¬(A ∨ B). Zeichne die Verläufe von Q1 und Q2.",
+    "fr": "NAND est l’abréviation anglaise de « NON-ET », NOR de « NON-OU ». Le logigramme construit les deux à partir de portes de base : Q1 = ¬(A ∧ B) et Q2 = ¬(A ∨ B). Trace les chronogrammes de Q1 et Q2."
+  },
+  "hints": {
+    "de": [
+      "Bestimme zuerst den Pegel am Ausgang des UND- bzw. ODER-Gatters. Das NICHT-Gatter kehrt ihn danach um.",
+      "Q1 ist das Gegenteil von A ∧ B, Q2 das Gegenteil von A ∨ B.",
+      "Q1 ist nur dann 0, wenn A und B beide 1 sind. Q2 ist nur dann 1, wenn A und B beide 0 sind."
+    ],
+    "fr": [
+      "Détermine d’abord le niveau à la sortie de la porte ET ou OU. La porte NON l’inverse ensuite.",
+      "Q1 est le contraire de A ∧ B, Q2 le contraire de A ∨ B.",
+      "Q1 vaut 0 seulement si A et B valent tous deux 1. Q2 vaut 1 seulement si A et B valent tous deux 0."
+    ]
+  },
+  "practice": {
+    "de": "NAND und NOR sind „universelle“ Gatter: Man kann jede Schaltung allein aus NAND-Gattern bauen. In integrierten Schaltungen wie dem 74HC00 (vier NAND-Gatter) werden sie deshalb am häufigsten eingesetzt.",
+    "fr": "Les portes NON-ET (NAND) et NON-OU (NOR) sont « universelles » : on peut construire n’importe quel circuit avec des portes NON-ET seules. Dans les circuits intégrés comme le 74HC00 (quatre portes NON-ET), ce sont donc elles que l’on utilise le plus souvent."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "NAND und NOR aus Grundgattern", "fr": "NON-ET et NON-OU à partir de portes de base" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q1", "x": 20, "y": 2 },
+      { "id": "Q2", "name": "Q2", "x": 20, "y": 7 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 7, "y": 1 },
+      { "id": "B2", "type": "or", "x": 7, "y": 6 },
+      { "id": "B3", "type": "not", "x": 13, "y": 1 },
+      { "id": "B4", "type": "not", "x": 13, "y": 6 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B2.1" },
+      { "from": "I2", "to": "B2.2" },
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "B3.1" },
+      { "from": "B2", "to": "B4.1" },
+      { "from": "B3", "to": "Q1" },
+      { "from": "B4", "to": "Q2" }
+    ]
+  },
+  "stimulus": { "I1": "00110110", "I2": "01011100" },
+  "task": {
+    "draw": [ "Q1", "Q2" ]
+  }
+}

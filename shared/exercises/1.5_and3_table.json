@@ -1,0 +1,50 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "1.5",
+  "level": 1,
+  "type": "W",
+  "title": { "de": "UND mit drei Eingängen: Wahrheitstabelle", "fr": "ET à trois entrées : table de vérité" },
+  "text": {
+    "de": "Ein UND-Gatter hat die drei Eingänge A, B und C. Fülle die Wahrheitstabelle aus: Trage für jede der acht Kombinationen den Ausgang Q ein.",
+    "fr": "Une porte ET a trois entrées A, B et C. Remplis la table de vérité : note la sortie Q pour chacune des huit combinaisons."
+  },
+  "hints": {
+    "de": [
+      "Eine Wahrheitstabelle listet alle Kombinationen der Eingänge auf. Bei drei Eingängen sind das 2 · 2 · 2 = 8 Zeilen.",
+      "Beim UND-Gatter ist Q nur dann 1, wenn alle Eingänge 1 sind.",
+      "Nur eine einzige Zeile hat Q = 1: A = 1, B = 1 und C = 1."
+    ],
+    "fr": [
+      "Une table de vérité énumère toutes les combinaisons des entrées. Avec trois entrées, il y a 2 · 2 · 2 = 8 lignes.",
+      "Pour une porte ET, Q = 1 seulement si toutes les entrées valent 1.",
+      "Une seule ligne a Q = 1 : A = 1, B = 1 et C = 1."
+    ]
+  },
+  "practice": {
+    "de": "Eine Maschine startet nur, wenn die Schutztür geschlossen ist, der Not-Halt nicht betätigt ist und der Druck stimmt. Drei Bedingungen, ein UND-Gatter.",
+    "fr": "Une machine ne démarre que si la porte de protection est fermée, l’arrêt d’urgence n’est pas actionné et la pression est correcte. Trois conditions, une porte ET."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "UND mit drei Eingängen", "fr": "ET à trois entrées" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 4 },
+      { "id": "I3", "name": "C", "type": "switch", "x": 0, "y": 6 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 14, "y": 3 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "inputs": 3, "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I3", "to": "B1.3" },
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00001111", "I2": "00110011", "I3": "01010101" },
+  "task": { "table": true }
+}

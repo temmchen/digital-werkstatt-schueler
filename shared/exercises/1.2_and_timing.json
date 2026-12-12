@@ -1,0 +1,50 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "1.2",
+  "level": 1,
+  "type": "Z",
+  "title": { "de": "UND-Gatter: Zeitablaufdiagramm", "fr": "Porte ET : chronogramme" },
+  "text": {
+    "de": "Ein UND-Gatter hat die Eingänge A und B. Zeichne den Verlauf des Ausgangs Q. Das Zeitablaufdiagramm zeigt die Pegel (High = 1, Low = 0) Schritt für Schritt. Q ist nur dann 1, wenn A und B gleichzeitig 1 sind.",
+    "fr": "Une porte ET a les entrées A et B. Trace le chronogramme de la sortie Q. Le chronogramme montre les niveaux (haut = 1, bas = 0) pas à pas. Q vaut 1 seulement quand A et B valent 1 en même temps."
+  },
+  "hints": {
+    "de": [
+      "Gehe von links nach rechts und lies in jeder Spalte A und B ab.",
+      "Q = 1 nur dann, wenn beide Eingänge 1 sind. In allen anderen Schritten ist Q = 0.",
+      "Suche zuerst die Schritte, in denen A = 1 ist. Prüfe dort, ob auch B = 1 ist."
+    ],
+    "fr": [
+      "Va de gauche à droite et lis A et B dans chaque colonne.",
+      "Q = 1 seulement si les deux entrées valent 1. Dans tous les autres pas, Q = 0.",
+      "Cherche d’abord les pas où A = 1. Vérifie si B = 1 aussi."
+    ]
+  },
+  "practice": {
+    "de": "Zweihandbedienung an Pressen und Stanzen: Die Maschine fährt nur, wenn beide Taster gleichzeitig gedrückt sind. Auch jeder Sicherheitskreis (Schutztür zu UND Druck vorhanden) arbeitet nach diesem Prinzip.",
+    "fr": "Commande bimanuelle sur les presses : la machine ne démarre que si les deux boutons-poussoirs sont enfoncés en même temps. Tout circuit de sécurité (porte fermée ET pression présente) fonctionne selon ce principe."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "UND-Gatter: Zeitablaufdiagramm", "fr": "Porte ET : chronogramme" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 14, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00110110", "I2": "01011100" },
+  "task": {
+    "draw": [ "Q1" ]
+  }
+}

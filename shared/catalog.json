@@ -1,0 +1,385 @@
+{
+  "exercises": [
+    {
+      "id": "1.1",
+      "level": 1,
+      "type": "D",
+      "title": {
+        "de": "Erkunden: UND, ODER, NICHT",
+        "fr": "Explorer : ET, OU, NON"
+      },
+      "file": "1.1_explore_basic_gates.json"
+    },
+    {
+      "id": "1.2",
+      "level": 1,
+      "type": "Z",
+      "title": {
+        "de": "UND-Gatter: Zeitablaufdiagramm",
+        "fr": "Porte ET : chronogramme"
+      },
+      "file": "1.2_and_timing.json"
+    },
+    {
+      "id": "1.3",
+      "level": 1,
+      "type": "Z",
+      "title": {
+        "de": "ODER-Gatter: Zeitablaufdiagramm",
+        "fr": "Porte OU : chronogramme"
+      },
+      "file": "1.3_or_timing.json"
+    },
+    {
+      "id": "1.4",
+      "level": 1,
+      "type": "Z",
+      "title": {
+        "de": "NICHT-Gatter: Zeitablaufdiagramm",
+        "fr": "Porte NON : chronogramme"
+      },
+      "file": "1.4_not_timing.json"
+    },
+    {
+      "id": "1.5",
+      "level": 1,
+      "type": "W",
+      "title": {
+        "de": "UND mit drei Eingängen: Wahrheitstabelle",
+        "fr": "ET à trois entrées : table de vérité"
+      },
+      "file": "1.5_and3_table.json"
+    },
+    {
+      "id": "1.6",
+      "level": 1,
+      "type": "B",
+      "title": {
+        "de": "Zweihandbedienung einer Presse",
+        "fr": "Commande bimanuelle d’une presse"
+      },
+      "file": "1.6_two_hand_control.json"
+    },
+    {
+      "id": "1.7",
+      "level": 1,
+      "type": "B",
+      "title": {
+        "de": "Türklingel für zwei Türen",
+        "fr": "Sonnette pour deux portes"
+      },
+      "file": "1.7_door_bell.json"
+    },
+    {
+      "id": "2.1",
+      "level": 2,
+      "type": "Z",
+      "title": {
+        "de": "NAND und NOR aus Grundgattern",
+        "fr": "NON-ET et NON-OU à partir de portes de base"
+      },
+      "file": "2.1_nand_nor.json"
+    },
+    {
+      "id": "2.2",
+      "level": 2,
+      "type": "Z",
+      "title": {
+        "de": "Schaltfunktion Q = (A ∧ B) ∨ ¬C",
+        "fr": "Équation logique Q = (A ∧ B) ∨ ¬C"
+      },
+      "file": "2.2_and_or_not.json"
+    },
+    {
+      "id": "2.3",
+      "level": 2,
+      "type": "B",
+      "title": {
+        "de": "Exklusiv-ODER: Wechselschaltung im Treppenhaus",
+        "fr": "OU exclusif : va-et-vient dans la cage d’escalier"
+      },
+      "file": "2.3_xor_staircase.json"
+    },
+    {
+      "id": "2.4",
+      "level": 2,
+      "type": "Z",
+      "title": {
+        "de": "De Morgan: zwei Seiten einer Regel",
+        "fr": "De Morgan : les deux membres d’une règle"
+      },
+      "file": "2.4_de_morgan.json"
+    },
+    {
+      "id": "2.5",
+      "level": 2,
+      "type": "B",
+      "title": {
+        "de": "2-aus-3-Auswahl",
+        "fr": "Vote majoritaire 2 sur 3"
+      },
+      "file": "2.5_two_out_of_three.json"
+    },
+    {
+      "id": "2.6",
+      "level": 2,
+      "type": "B",
+      "title": {
+        "de": "Alarmanlage",
+        "fr": "Système d’alarme"
+      },
+      "file": "2.6_alarm_system.json"
+    },
+    {
+      "id": "2.7",
+      "level": 2,
+      "type": "B",
+      "title": {
+        "de": "Halbaddierer",
+        "fr": "Demi-additionneur"
+      },
+      "file": "2.7_half_adder.json"
+    },
+    {
+      "id": "2.8",
+      "level": 2,
+      "type": "F",
+      "title": {
+        "de": "Fehlersuche: die Schaltung passt nicht zur Tabelle",
+        "fr": "Recherche de défaut : le logigramme ne correspond pas à la table"
+      },
+      "file": "2.8_fault_finding.json"
+    },
+    {
+      "id": "3.1",
+      "level": 3,
+      "type": "Z",
+      "title": {
+        "de": "RS-Flipflop: Zeitablaufdiagramm",
+        "fr": "Bascule RS : chronogramme"
+      },
+      "file": "3.1_rs_timing.json"
+    },
+    {
+      "id": "3.2",
+      "level": 3,
+      "type": "Z",
+      "title": {
+        "de": "RS-Flipflop: Vorrang vergleichen",
+        "fr": "Bascule RS : comparer les priorités"
+      },
+      "file": "3.2_rs_priority.json"
+    },
+    {
+      "id": "3.3",
+      "level": 3,
+      "type": "B",
+      "title": {
+        "de": "RS-Flipflop aus zwei NOR-Gattern",
+        "fr": "Bascule RS à partir de deux portes NON-OU"
+      },
+      "file": "3.3_rs_from_nor.json"
+    },
+    {
+      "id": "3.4",
+      "level": 3,
+      "type": "B",
+      "title": {
+        "de": "Selbsthaltung aus Gattern",
+        "fr": "Auto-maintien à partir de portes"
+      },
+      "file": "3.4_latch_off_dominant.json"
+    },
+    {
+      "id": "3.5",
+      "level": 3,
+      "type": "B",
+      "title": {
+        "de": "Motor ein und aus mit Motorschutz",
+        "fr": "Marche et arrêt d’un moteur avec protection"
+      },
+      "file": "3.5_motor_on_off.json"
+    },
+    {
+      "id": "3.6",
+      "level": 3,
+      "type": "B",
+      "title": {
+        "de": "Wendeschützschaltung mit Verriegelung",
+        "fr": "Inversion de sens avec verrouillage"
+      },
+      "file": "3.6_reversing_contactor.json"
+    },
+    {
+      "id": "3.7",
+      "level": 3,
+      "type": "B",
+      "title": {
+        "de": "Störmeldung mit Quittierung",
+        "fr": "Signalisation de défaut avec acquittement"
+      },
+      "file": "3.7_fault_acknowledge.json"
+    },
+    {
+      "id": "4.1",
+      "level": 4,
+      "type": "Z",
+      "title": {
+        "de": "Vorwärtszähler 4 Bit als Frequenzteiler",
+        "fr": "Compteur 4 bits comme diviseur de fréquence"
+      },
+      "file": "4.1_counter_up.json"
+    },
+    {
+      "id": "4.2",
+      "level": 4,
+      "type": "Z",
+      "title": {
+        "de": "Rückwärtszähler 4 Bit",
+        "fr": "Décompteur 4 bits"
+      },
+      "file": "4.2_counter_down.json"
+    },
+    {
+      "id": "4.3",
+      "level": 4,
+      "type": "Z",
+      "title": {
+        "de": "Zähler mit Rücksetzen",
+        "fr": "Compteur avec remise à zéro"
+      },
+      "file": "4.3_counter_reset.json"
+    },
+    {
+      "id": "4.4",
+      "level": 4,
+      "type": "Z",
+      "title": {
+        "de": "Steigende und fallende Flanke",
+        "fr": "Front montant et front descendant"
+      },
+      "file": "4.4_edges_compare.json"
+    },
+    {
+      "id": "4.5",
+      "level": 4,
+      "type": "B",
+      "title": {
+        "de": "Dekadenzähler (modulo 10)",
+        "fr": "Compteur décimal (modulo 10)"
+      },
+      "file": "4.5_decade_counter.json"
+    },
+    {
+      "id": "4.6",
+      "level": 4,
+      "type": "B",
+      "title": {
+        "de": "Zähler modulo 6",
+        "fr": "Compteur modulo 6"
+      },
+      "file": "4.6_modulo6_counter.json"
+    },
+    {
+      "id": "4.7",
+      "level": 4,
+      "type": "B",
+      "title": {
+        "de": "Stückzähler mit Kartonanzeige",
+        "fr": "Compteur de pièces avec indication de carton"
+      },
+      "file": "4.7_piece_counter.json"
+    },
+    {
+      "id": "4.8",
+      "level": 4,
+      "type": "B",
+      "title": {
+        "de": "Ampel mit 2-Bit-Zähler",
+        "fr": "Feu tricolore avec compteur 2 bits"
+      },
+      "file": "4.8_traffic_light.json"
+    },
+    {
+      "id": "5.1",
+      "level": 5,
+      "type": "B",
+      "title": {
+        "de": "Förderband mit Stückzähler",
+        "fr": "Convoyeur avec compteur de pièces"
+      },
+      "file": "5.1_conveyor_counter.json"
+    },
+    {
+      "id": "5.2",
+      "level": 5,
+      "type": "B",
+      "title": {
+        "de": "Füllstandsregelung mit Pumpe",
+        "fr": "Régulation de niveau avec pompe"
+      },
+      "file": "5.2_filling_level.json"
+    },
+    {
+      "id": "5.3",
+      "level": 5,
+      "type": "B",
+      "title": {
+        "de": "Tor öffnen und schließen",
+        "fr": "Ouverture et fermeture d’un portail"
+      },
+      "file": "5.3_gate_control.json"
+    },
+    {
+      "id": "5.4",
+      "level": 5,
+      "type": "D",
+      "title": {
+        "de": "Freie Aufgabe mit Protokoll",
+        "fr": "Tâche libre avec compte rendu"
+      },
+      "file": "5.4_free_task.json"
+    }
+  ],
+  "examples": [
+    {
+      "file": "1_und_oder_nicht.json",
+      "title": {
+        "de": "Stufe 1: UND, ODER, NICHT",
+        "fr": "Niveau 1 : ET, OU, NON"
+      }
+    },
+    {
+      "file": "2_halbaddierer.json",
+      "title": {
+        "de": "Stufe 2: Halbaddierer",
+        "fr": "Niveau 2 : demi-additionneur"
+      }
+    },
+    {
+      "file": "3_selbsthaltung.json",
+      "title": {
+        "de": "Stufe 3: Selbsthaltung mit Gattern",
+        "fr": "Niveau 3 : auto-maintien avec portes"
+      }
+    },
+    {
+      "file": "4_zaehler_modulo10.json",
+      "title": {
+        "de": "Stufe 4: Zähler modulo 10",
+        "fr": "Niveau 4 : compteur modulo 10"
+      }
+    },
+    {
+      "file": "5_foerderband.json",
+      "title": {
+        "de": "Stufe 5: Förderband mit Stückzähler",
+        "fr": "Niveau 5 : convoyeur avec compteur de pièces"
+      }
+    }
+  ],
+  "languages": [
+    "de",
+    "fr"
+  ]
+}

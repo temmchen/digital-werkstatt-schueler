@@ -1,0 +1,61 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "4.8",
+  "level": 4,
+  "type": "B",
+  "title": { "de": "Ampel mit 2-Bit-Zähler", "fr": "Feu tricolore avec compteur 2 bits" },
+  "text": {
+    "de": "Eine Ampel läuft in vier Schritten: Rot, Rot-Gelb, Grün, Gelb. Ein 2-Bit-Zähler schaltet sie weiter. Die Lampen werden aus dem Zählerstand gebildet: H1 (Rot) = ¬Q1, H2 (Gelb) = Q0 und H3 (Grün) = Q1 ∧ ¬Q0. Baue die Schaltung. Der Takt C ist gegeben. Prüfe die vier Zählerstände 0 bis 3 in der Reihenfolge der Ampelphasen.",
+    "fr": "Un feu tricolore fonctionne en quatre phases : rouge, rouge-orange, vert, orange. Un compteur 2 bits le fait avancer. Les lampes se déduisent de la valeur du compteur : H1 (rouge) = ¬Q1, H2 (orange) = Q0 et H3 (vert) = Q1 ∧ ¬Q0. Construis le logigramme. L’horloge C est donnée. Vérifie les quatre valeurs 0 à 3 du compteur dans l’ordre des phases du feu."
+  },
+  "hints": {
+    "de": [
+      "Ein 2-Bit-Zähler hat vier Zustände: 0, 1, 2, 3. Das passt zu den vier Ampelphasen.",
+      "Rot ist an, solange Q1 = 0 ist. Gelb ist an, wenn Q0 = 1 ist. Das sind einfache Verbindungen oder ein NICHT-Gatter.",
+      "Grün braucht ein UND-Gatter mit Q1 und ¬Q0. Das ¬Q0 bildest du mit einem NICHT-Gatter."
+    ],
+    "fr": [
+      "Un compteur 2 bits a quatre états : 0, 1, 2, 3. Cela correspond aux quatre phases du feu.",
+      "Le rouge est allumé tant que Q1 = 0. L’orange est allumé quand Q0 = 1. Ce sont de simples liaisons ou une porte NON.",
+      "Le vert demande une porte ET avec Q1 et ¬Q0. Tu formes ¬Q0 avec une porte NON."
+    ]
+  },
+  "practice": {
+    "de": "Ampelsteuerungen laufen als Schrittkette, die ein Zähler weiterschaltet. Die Lampen werden aus dem Zählerstand dekodiert. Für längere Phasen teilt man den Takt vorher mit einem weiteren Zähler.",
+    "fr": "Les feux de signalisation fonctionnent comme une séquence d’étapes qu’un compteur fait avancer. Les lampes sont décodées à partir de la valeur du compteur. Pour des phases plus longues, on divise d’abord l’horloge avec un autre compteur."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Ampel", "fr": "Feu tricolore" },
+    "inputs": [
+      { "id": "I1", "name": "C", "type": "clock", "period": 2, "high": 1, "x": 0, "y": 2 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "H1", "x": 26, "y": 3 },
+      { "id": "Q2", "name": "H2", "x": 26, "y": 6 },
+      { "id": "Q3", "name": "H3", "x": 26, "y": 9 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "counter_up", "bits": 2, "edge": "rising", "start": 0, "x": 7, "y": 1 },
+      { "id": "B2", "type": "not", "x": 13, "y": 2 },
+      { "id": "B4", "type": "not", "x": 13, "y": 8 },
+      { "id": "B3", "type": "and", "x": 19, "y": 8 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.C" },
+      { "from": "B1.Q1", "to": "B2.1" },
+      { "from": "B1.Q0", "to": "B4.1" },
+      { "from": "B4", "to": "B3.1" },
+      { "from": "B1.Q1", "to": "B3.2" },
+      { "from": "B2", "to": "Q1" },
+      { "from": "B1.Q0", "to": "Q2" },
+      { "from": "B3", "to": "Q3" }
+    ]
+  },
+  "stimulus": { "I1": "0101010101010101" },
+  "task": {
+    "build": true,
+    "blocks": [ "counter_up", "and", "or", "not" ],
+    "test": { "I1": "010101010101010101010101" }
+  }
+}

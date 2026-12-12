@@ -1,0 +1,32 @@
+/* Printable documents (worksheet, solution, protocol). Loaded for all media so that
+   the page can be measured on screen and scaled to fit one A4 page before printing. */
+.doc { color: #000; background: #fff; font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.35; zoom: var(--doc-fit, 1); }
+.doc .doc-school { font-size: 9pt; color: #444; }
+.doc .doc-head { border-bottom: 1.2pt solid #8e1b6b; margin-bottom: 4mm; padding-bottom: 2mm; }
+.doc .doc-kind { font-size: 9pt; text-transform: uppercase; letter-spacing: .06em; color: #8e1b6b; }
+.doc h1 { font-size: 15pt; margin: 1mm 0 2mm; }
+.doc h2 { font-size: 11pt; color: #8e1b6b; margin: 5mm 0 2mm; break-after: avoid; }
+.doc p { margin: 0 0 2mm; }
+.doc .fields { width: 100%; border-collapse: collapse; font-size: 9pt; }
+.doc .fields td { border-bottom: .5pt solid #000; padding: 3mm 2mm 1mm 0; width: 25%; }
+.doc .fields span { color: #444; }
+/* graphics shrink with the document (zoom alone would only make the text smaller) */
+.doc .doc-figure svg { display: block; width: calc(100% * var(--doc-fit, 1)); max-height: calc(95mm * var(--doc-fit, 1)); margin: 0 auto; }
+.doc .doc-diagram { break-inside: avoid; }
+.doc .doc-diagram svg { display: block; width: calc(100% * var(--doc-fit, 1)); height: auto; margin: 0 auto; }
+.doc svg .input, .doc svg .output, .doc svg .probe { stroke: #000; fill: #000; }
+.doc svg .hatch-line { stroke: #000; }
+.doc svg .wrong { fill: none; stroke: #000; stroke-width: 1; }
+.doc svg .cursor { display: none; }
+.doc svg .wire.on { stroke: #000; stroke-width: 1.4; }
+.doc svg .tid, .doc svg .level, .doc svg .count { fill: #000; }
+.doc table.doc-tt, .doc table.doc-list { width: auto; border-collapse: collapse; margin: 1mm auto; font-size: 9pt; break-inside: avoid; }
+.doc .doc-tt th, .doc .doc-tt td, .doc .doc-list th, .doc .doc-list td { border: .5pt solid #000; padding: 1mm 3mm; text-align: center; }
+.doc .doc-list td { text-align: left; }
+.doc .doc-tt td.bad { background: none; text-decoration: line-through; font-weight: bold; }
+.doc .eq { font-weight: bold; }
+.doc .small { font-size: 8.5pt; font-style: italic; }
+.doc .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; align-items: start; }
+.doc .cols table { margin-left: 0; }
+.doc .lines { height: 30mm; background: repeating-linear-gradient(#fff 0 7.5mm, #999 7.5mm calc(7.5mm + .4pt)); }
+.doc .doc-foot { margin-top: 6mm; font-size: 8pt; color: #555; border-top: .4pt solid #999; padding-top: 1mm; }

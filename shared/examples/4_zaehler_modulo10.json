@@ -1,0 +1,65 @@
+{
+  "format": "digital-werkstatt/1",
+  "title": {
+    "de": "Stufe 4: Zähler modulo 10",
+    "fr": "Niveau 4 : compteur modulo 10"
+  },
+  "inputs": [
+    {
+      "id": "I1",
+      "name": "C",
+      "type": "clock",
+      "period": 2,
+      "high": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "Q1",
+      "name": "R"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "B1",
+      "type": "counter_up",
+      "bits": 4,
+      "edge": "rising",
+      "x": 5,
+      "y": 1
+    },
+    {
+      "id": "B2",
+      "type": "and",
+      "inputs": 2,
+      "x": 11,
+      "y": 2
+    }
+  ],
+  "wires": [
+    {
+      "from": "I1",
+      "to": "B1.C"
+    },
+    {
+      "from": "B2",
+      "to": "B1.R"
+    },
+    {
+      "from": "B1.Q1",
+      "to": "B2.1"
+    },
+    {
+      "from": "B1.Q3",
+      "to": "B2.2"
+    },
+    {
+      "from": "B2",
+      "to": "Q1"
+    }
+  ],
+  "probes": [],
+  "stimulus": {
+    "I1": "0101010101010101010101010"
+  }
+}

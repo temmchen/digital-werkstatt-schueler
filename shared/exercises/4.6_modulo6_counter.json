@@ -1,0 +1,59 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "4.6",
+  "level": 4,
+  "type": "B",
+  "title": { "de": "Zähler modulo 6", "fr": "Compteur modulo 6" },
+  "text": {
+    "de": "Ein Modulo-6-Zähler zählt von 0 bis 5 und springt dann wieder auf 0. Baue ihn aus einem 3-Bit-Vorwärtszähler und einem UND-Gatter: Beim Zählerstand 6 (110) setzt R = Q1 ∧ Q2 den Zähler auf 0 zurück. Das Taktsignal C ist gegeben. Die Ausgänge Q0 bis Q2 sollen den Zählerstand zeigen.",
+    "fr": "Un compteur modulo 6 compte de 0 à 5 puis revient à 0. Construis-le avec un compteur 3 bits et une porte ET : à la valeur 6 (110), R = Q1 ∧ Q2 remet le compteur à 0. L’horloge C est donnée. Les sorties Q0 à Q2 doivent montrer la valeur du compteur."
+  },
+  "hints": {
+    "de": [
+      "Ein 3-Bit-Zähler zählt bis 7. Du musst ihn bei 6 zurücksetzen.",
+      "6 ist binär 110: Q2 = 1 und Q1 = 1. Das ist die erste Zahl, bei der beide gleichzeitig 1 sind.",
+      "Q1 und Q2 gehen in ein UND-Gatter. Dessen Ausgang führt an R des Zählers."
+    ],
+    "fr": [
+      "Un compteur 3 bits compte jusqu’à 7. Tu dois le remettre à zéro à 6.",
+      "6 s’écrit 110 en binaire : Q2 = 1 et Q1 = 1. C’est le premier nombre où les deux valent 1 en même temps.",
+      "Q1 et Q2 vont dans une porte ET. Sa sortie va à R du compteur."
+    ]
+  },
+  "practice": {
+    "de": "Mit demselben Trick lässt sich jeder Teilerfaktor bauen. Ein Modulo-6-Zähler teilt die Frequenz durch 6. Zusammen mit einem Dekadenzähler entsteht daraus ein Sekunden- und Minutenzähler: Zehnersekunden zählen bis 6.",
+    "fr": "Avec la même astuce, on peut construire n’importe quel facteur de division. Un compteur modulo 6 divise la fréquence par 6. Avec un compteur décimal, il forme un compteur de secondes et de minutes : les dizaines de secondes comptent jusqu’à 6."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Zähler modulo 6", "fr": "Compteur modulo 6" },
+    "inputs": [
+      { "id": "I1", "name": "C", "type": "clock", "period": 2, "high": 1, "x": 0, "y": 2 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q0", "x": 20, "y": 2 },
+      { "id": "Q2", "name": "Q1", "x": 20, "y": 3 },
+      { "id": "Q3", "name": "Q2", "x": 20, "y": 4 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "counter_up", "bits": 3, "edge": "rising", "start": 0, "x": 7, "y": 1 },
+      { "id": "B2", "type": "and", "x": 13, "y": 7 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.C" },
+      { "from": "B2", "to": "B1.R" },
+      { "from": "B1.Q1", "to": "B2.1" },
+      { "from": "B1.Q2", "to": "B2.2" },
+      { "from": "B1.Q0", "to": "Q1" },
+      { "from": "B1.Q1", "to": "Q2" },
+      { "from": "B1.Q2", "to": "Q3" }
+    ]
+  },
+  "stimulus": { "I1": "010101010101010101010101" },
+  "task": {
+    "build": true,
+    "locked": ["modulo"],
+    "blocks": [ "counter_up", "and", "or", "not" ],
+    "test": { "I1": "0101010101010101010101010101010101010101" }
+  }
+}

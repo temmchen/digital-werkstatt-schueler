@@ -1,0 +1,19 @@
+{
+  "id": "R3",
+  "title": { "de": "Selbsthaltung mit Gattern", "fr": "Auto-maintien avec portes" },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "inputs":  [ { "id": "I1", "name": "S", "type": "switch" }, { "id": "I2", "name": "R", "type": "switch" } ],
+    "outputs": [ { "id": "Q1", "name": "Q" } ],
+    "blocks":  [ { "id": "B1", "type": "or",  "inputs": 2, "x": 4, "y": 1 },
+                 { "id": "B2", "type": "and", "inputs": 2, "negated": [2], "x": 9, "y": 1 } ],
+    "wires":   [ { "from": "I1", "to": "B1.1" }, { "from": "B2", "to": "B1.2" },
+                 { "from": "B1", "to": "B2.1" }, { "from": "I2", "to": "B2.2" },
+                 { "from": "B2", "to": "Q1" } ]
+  },
+  "stimulus": { "I1": "0100011000", "I2": "0001001010" },
+  "expect": {
+    "signals": { "Q1": "0110010000" },
+    "unstable": "0000000000"
+  }
+}

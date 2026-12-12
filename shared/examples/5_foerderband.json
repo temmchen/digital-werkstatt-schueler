@@ -1,0 +1,126 @@
+{
+  "format": "digital-werkstatt/1",
+  "title": {
+    "de": "Stufe 5: Förderband mit Stückzähler",
+    "fr": "Niveau 5 : convoyeur avec compteur de pièces"
+  },
+  "inputs": [
+    {
+      "id": "I1",
+      "name": "S1",
+      "type": "pushbutton_no",
+      "x": 0,
+      "y": 7
+    },
+    {
+      "id": "I2",
+      "name": "S0",
+      "type": "pushbutton_nc",
+      "x": 0,
+      "y": 11
+    },
+    {
+      "id": "I3",
+      "name": "B1",
+      "type": "pushbutton_no",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "I4",
+      "name": "S2",
+      "type": "pushbutton_no",
+      "x": 0,
+      "y": 3
+    }
+  ],
+  "outputs": [
+    {
+      "id": "Q1",
+      "name": "K1",
+      "x": 26,
+      "y": 7
+    },
+    {
+      "id": "Q2",
+      "name": "H1",
+      "x": 26,
+      "y": 5
+    }
+  ],
+  "blocks": [
+    {
+      "id": "B1",
+      "type": "counter_up",
+      "bits": 4,
+      "edge": "rising",
+      "start": 0,
+      "x": 7,
+      "y": 1
+    },
+    {
+      "id": "B2",
+      "type": "not",
+      "x": 7,
+      "y": 10
+    },
+    {
+      "id": "B3",
+      "type": "or",
+      "x": 13,
+      "y": 9
+    },
+    {
+      "id": "B4",
+      "type": "rs",
+      "priority": "reset",
+      "x": 19,
+      "y": 6
+    }
+  ],
+  "wires": [
+    {
+      "from": "I2",
+      "to": "B2.1"
+    },
+    {
+      "from": "I3",
+      "to": "B1.C"
+    },
+    {
+      "from": "I4",
+      "to": "B1.R"
+    },
+    {
+      "from": "I1",
+      "to": "B4.S"
+    },
+    {
+      "from": "B1.Q3",
+      "to": "B3.1"
+    },
+    {
+      "from": "B2",
+      "to": "B3.2"
+    },
+    {
+      "from": "B3",
+      "to": "B4.R"
+    },
+    {
+      "from": "B4.Q",
+      "to": "Q1"
+    },
+    {
+      "from": "B1.Q3",
+      "to": "Q2"
+    }
+  ],
+  "probes": [],
+  "stimulus": {
+    "I1": "010000000000000000000000",
+    "I2": "111111111111111111111111",
+    "I3": "000101010000000000000000",
+    "I4": "000000000000000000000000"
+  }
+}

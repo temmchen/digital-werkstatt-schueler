@@ -1,0 +1,61 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "3.3",
+  "level": 3,
+  "type": "B",
+  "title": { "de": "RS-Flipflop aus zwei NOR-Gattern", "fr": "Bascule RS à partir de deux portes NON-OU" },
+  "text": {
+    "de": "Ein RS-Flipflop lässt sich aus zwei NOR-Gattern bauen. NOR heißt „NICHT-ODER“: ein ODER-Gatter mit nachgeschaltetem NICHT-Gatter. Jedes NOR-Gatter bekommt einen Eingang (R oder S) und den Ausgang des anderen Gatters: Q = ¬(R ∨ ¬Q) und ¬Q = ¬(S ∨ Q). Baue die Schaltung nur aus UND-, ODER- und NICHT-Gattern. Teste Setzen, Halten und Rücksetzen. Was geschieht bei S = R = 1 (verbotener Zustand)? Und was, wenn du danach nur einen der beiden Eingänge loslässt?",
+    "fr": "Une bascule RS peut se construire avec deux portes NON-OU (NOR en anglais). Une porte NON-OU est une porte OU suivie d’une porte NON. Chaque porte NON-OU reçoit une entrée (R ou S) et la sortie de l’autre porte : Q = ¬(R ∨ ¬Q) et ¬Q = ¬(S ∨ Q). Construis le logigramme avec des portes ET, OU et NON seulement. Teste la mise à 1, le maintien et la remise à 0. Que se passe-t-il pour S = R = 1 (état interdit) ? Et si tu relâches ensuite une seule des deux entrées ?"
+  },
+  "hints": {
+    "de": [
+      "Baue zwei ODER-Gatter, hinter jedem ein NICHT-Gatter.",
+      "Der Ausgang des oberen NICHT-Gatters (Q) geht in das untere ODER-Gatter, der Ausgang des unteren (¬Q) in das obere. R gehört oben, S unten.",
+      "Bei S = R = 1 sind Q und ¬Q beide 0. Lässt du nur einen Eingang los, gewinnt der andere. Lass nie beide gleichzeitig los. Auch beim Start (alle Signale 0, S = R = 0) schwingt die Schaltung im Schritt k = 0 kurz – das zeigt die Schraffur „instabil“. Darum beginnen die Verläufe mit S = 1."
+    ],
+    "fr": [
+      "Construis deux portes OU, chacune suivie d’une porte NON.",
+      "La sortie de la porte NON du haut (Q) va dans la porte OU du bas, celle du bas (¬Q) dans la porte OU du haut. R va en haut, S en bas.",
+      "Pour S = R = 1, Q et ¬Q valent tous deux 0. Si tu relâches une seule entrée, l’autre l’emporte. Ne relâche jamais les deux en même temps. Au démarrage aussi (tous les signaux à 0, S = R = 0), le circuit oscille brièvement au pas k = 0 – les hachures « instable » le montrent. C’est pourquoi les chronogrammes commencent avec S = 1."
+    ]
+  },
+  "practice": {
+    "de": "Jedes Flipflop ist intern aus Gattern mit Rückführung aufgebaut. Der Zustand S = R = 1 ist verboten, weil Q und ¬Q dann nicht mehr gegensätzlich sind. Beim gleichzeitigen Loslassen wäre der Ausgang zufällig. Deshalb gibt es dominante Flipflops (siehe Übung 3.2).",
+    "fr": "Toute bascule est construite en interne avec des portes bouclées par une rétroaction. L’état S = R = 1 est interdit, car Q et ¬Q ne sont alors plus opposés. En relâchant les deux en même temps, la sortie serait aléatoire. C’est pourquoi il existe des bascules à priorité (voir exercice 3.2)."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "RS-Flipflop aus NOR-Gattern", "fr": "Bascule RS à portes NON-OU" },
+    "inputs": [
+      { "id": "I1", "name": "S", "type": "switch", "x": 0, "y": 8 },
+      { "id": "I2", "name": "R", "type": "switch", "x": 0, "y": 2 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 20, "y": 2 },
+      { "id": "Q2", "name": "¬Q", "x": 20, "y": 8 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "or", "x": 7, "y": 1 },
+      { "id": "B3", "type": "or", "x": 7, "y": 7 },
+      { "id": "B2", "type": "not", "x": 13, "y": 1 },
+      { "id": "B4", "type": "not", "x": 13, "y": 7 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B1.1" },
+      { "from": "I1", "to": "B3.1" },
+      { "from": "B4", "to": "B1.2" },
+      { "from": "B2", "to": "B3.2" },
+      { "from": "B1", "to": "B2.1" },
+      { "from": "B3", "to": "B4.1" },
+      { "from": "B2", "to": "Q1" },
+      { "from": "B4", "to": "Q2" }
+    ]
+  },
+  "stimulus": { "I1": "10001110", "I2": "00100100" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not" ],
+    "test": { "I1": "100011100100", "I2": "001001001110" }
+  }
+}

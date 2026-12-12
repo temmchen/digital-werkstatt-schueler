@@ -1,0 +1,62 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.5",
+  "level": 2,
+  "type": "B",
+  "title": { "de": "2-aus-3-Auswahl", "fr": "Vote majoritaire 2 sur 3" },
+  "text": {
+    "de": "Drei Sensoren A, B und C messen dieselbe Größe. Der Ausgang Q soll 1 sein, wenn mindestens zwei der drei Sensoren 1 melden: Q = (A ∧ B) ∨ (A ∧ C) ∨ (B ∧ C). Baue die Schaltung. Ein ODER-Gatter darf bis zu vier Eingänge haben.",
+    "fr": "Trois capteurs A, B et C mesurent la même grandeur. La sortie Q doit valoir 1 si au moins deux des trois capteurs indiquent 1 : Q = (A ∧ B) ∨ (A ∧ C) ∨ (B ∧ C). Construis le logigramme. Une porte OU peut avoir jusqu’à quatre entrées."
+  },
+  "hints": {
+    "de": [
+      "Du brauchst drei UND-Gatter (je eines für ein Paar) und ein ODER-Gatter mit drei Eingängen.",
+      "Die UND-Gatter bilden die Paare A ∧ B, A ∧ C und B ∧ C. Das ODER-Gatter fasst sie zusammen.",
+      "Kontrolle: A = 1, B = 1, C = 0 ergibt Q = 1. Nur ein Sensor auf 1 ergibt Q = 0."
+    ],
+    "fr": [
+      "Il te faut trois portes ET (une par paire) et une porte OU à trois entrées.",
+      "Les portes ET forment les paires A ∧ B, A ∧ C et B ∧ C. La porte OU les réunit.",
+      "Contrôle : A = 1, B = 1, C = 0 donne Q = 1. Un seul capteur à 1 donne Q = 0."
+    ]
+  },
+  "practice": {
+    "de": "In sicherheitskritischen Anlagen (Flugzeug, Bahn, Kraftwerk) misst man wichtige Größen dreifach. Fällt ein Sensor aus oder liefert einen falschen Wert, entscheidet die Mehrheit. Man nennt das „2-aus-3“ (2oo3).",
+    "fr": "Dans les installations critiques pour la sécurité (avion, chemin de fer, centrale électrique), on mesure les grandeurs importantes en triple. Si un capteur tombe en panne ou donne une valeur fausse, la majorité décide. On parle de « 2 sur 3 » (2oo3)."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "2-aus-3-Auswahl", "fr": "Vote majoritaire 2 sur 3" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 5 },
+      { "id": "I3", "name": "C", "type": "switch", "x": 0, "y": 9 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 20, "y": 6 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 7, "y": 1 },
+      { "id": "B2", "type": "and", "x": 7, "y": 5 },
+      { "id": "B3", "type": "and", "x": 7, "y": 9 },
+      { "id": "B4", "type": "or", "inputs": 3, "x": 13, "y": 5 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B3.1" },
+      { "from": "I1", "to": "B2.1" },
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I3", "to": "B2.2" },
+      { "from": "I3", "to": "B3.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "B4.1" },
+      { "from": "B2", "to": "B4.2" },
+      { "from": "B3", "to": "B4.3" },
+      { "from": "B4", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00001111", "I2": "00110011", "I3": "01010101" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not" ]
+  }
+}

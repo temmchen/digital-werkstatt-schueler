@@ -1,0 +1,57 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.6",
+  "level": 2,
+  "type": "B",
+  "title": { "de": "Alarmanlage", "fr": "Système d’alarme" },
+  "text": {
+    "de": "Eine Alarmanlage hat den Schlüsselschalter S1 („scharf“) und drei Melder: den Türkontakt B1, den Fensterkontakt B2 und den Bewegungsmelder B3. Die Sirene H1 soll nur heulen, wenn die Anlage scharf ist und mindestens ein Melder anspricht: H1 = S1 ∧ (B1 ∨ B2 ∨ B3). Baue die Schaltung.",
+    "fr": "Un système d’alarme a l’interrupteur à clé S1 (« armé ») et trois détecteurs : le contact de porte B1, le contact de fenêtre B2 et le détecteur de mouvement B3. La sirène H1 ne doit sonner que si le système est armé et qu’au moins un détecteur réagit : H1 = S1 ∧ (B1 ∨ B2 ∨ B3). Construis le logigramme."
+  },
+  "hints": {
+    "de": [
+      "Zuerst fasst du die drei Melder zusammen. Welches Gatter braucht ein „mindestens einer“?",
+      "Ein ODER-Gatter mit drei Eingängen sammelt die Melder. Danach kommt eine Bedingung dazu: „scharf“.",
+      "Das Ergebnis des ODER-Gatters und S1 gehen in ein UND-Gatter. Dessen Ausgang führt zu H1."
+    ],
+    "fr": [
+      "Regroupe d’abord les trois détecteurs. Quelle porte exprime « au moins un » ?",
+      "Une porte OU à trois entrées rassemble les détecteurs. Une condition s’y ajoute ensuite : « armé ».",
+      "Le résultat de la porte OU et S1 vont dans une porte ET. Sa sortie va vers H1."
+    ]
+  },
+  "practice": {
+    "de": "So arbeiten Alarmanlagen im Haus und im Betrieb: Die Melder sind ODER-verknüpft, die Freigabe „scharf“ wirkt als UND davor. Nur bei scharfer Anlage lösen die Melder die Sirene aus.",
+    "fr": "Voici comment fonctionnent les alarmes dans les maisons et les entreprises : les détecteurs sont reliés par OU et l’autorisation « armé » agit par un ET placé en amont. Seul un système armé laisse les détecteurs déclencher la sirène."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Alarmanlage", "fr": "Système d’alarme" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B1", "type": "switch", "x": 0, "y": 5 },
+      { "id": "I3", "name": "B2", "type": "switch", "x": 0, "y": 7 },
+      { "id": "I4", "name": "B3", "type": "switch", "x": 0, "y": 9 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "H1", "x": 20, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "or", "inputs": 3, "x": 7, "y": 4 },
+      { "id": "B2", "type": "and", "x": 13, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I4", "to": "B1.3" },
+      { "from": "I3", "to": "B1.2" },
+      { "from": "I1", "to": "B2.1" },
+      { "from": "I2", "to": "B1.1" },
+      { "from": "B1", "to": "B2.2" },
+      { "from": "B2", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00011111", "I2": "01001000", "I3": "00000100", "I4": "00000010" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not" ]
+  }
+}

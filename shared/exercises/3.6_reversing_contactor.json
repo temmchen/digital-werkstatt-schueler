@@ -1,0 +1,66 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "3.6",
+  "level": 3,
+  "type": "B",
+  "title": { "de": "Wendeschützschaltung mit Verriegelung", "fr": "Inversion de sens avec verrouillage" },
+  "text": {
+    "de": "Ein Motor kann rechts (K1) oder links (K2) laufen. S1 (rechts) und S2 (links) sind Schließer-Taster, S0 (STOPP) ist ein Öffner-Taster. Beide Schütze dürfen nie gleichzeitig anziehen, sonst entsteht ein Kurzschluss. Deshalb gilt die Verriegelung: Setzen rechts = S1 ∧ ¬K2, Setzen links = S2 ∧ ¬K1. STOPP setzt beide Speicher zurück: R = ¬S0. Baue die Schaltung mit zwei rücksetzdominanten RS-Flipflops. Drücke nie beide Richtungstaster im selben Schritt.",
+    "fr": "Un moteur peut tourner à droite (K1) ou à gauche (K2). S1 (droite) et S2 (gauche) sont des boutons-poussoirs à fermeture (NO), S0 (ARRÊT) est un bouton-poussoir à ouverture (NF). Les deux contacteurs ne doivent jamais s’enclencher en même temps, sinon il y a court-circuit. D’où le verrouillage : mise à 1 droite = S1 ∧ ¬K2, mise à 1 gauche = S2 ∧ ¬K1. ARRÊT remet les deux mémoires à 0 : R = ¬S0. Construis le logigramme avec deux bascules RS à priorité de remise à zéro. N’appuie jamais sur les deux boutons de direction au même pas."
+  },
+  "hints": {
+    "de": [
+      "Du brauchst je Drehrichtung ein RS-Flipflop und je ein UND-Gatter für die Verriegelung.",
+      "Der Ausgang ¬Q des Flipflops der Gegenrichtung sperrt: S1 und ¬Q des linken Flipflops gehen in ein UND-Gatter, dessen Ausgang an S des rechten Flipflops führt.",
+      "Mit einem NICHT-Gatter wird S0 zu ¬S0. Dieses Signal geht an beide R-Eingänge. Spiegle dann den Aufbau für die andere Richtung."
+    ],
+    "fr": [
+      "Il te faut une bascule RS par sens de rotation et une porte ET par verrouillage.",
+      "La sortie ¬Q de la bascule du sens opposé verrouille : S1 et ¬Q de la bascule de gauche vont dans une porte ET dont la sortie va à S de la bascule de droite.",
+      "Une porte NON transforme S0 en ¬S0. Ce signal va aux deux entrées R. Reproduis ensuite le montage pour l’autre sens."
+    ]
+  },
+  "practice": {
+    "de": "Wendeschützschaltungen steuern Drehstrommotoren in Rechts- und Linkslauf, zum Beispiel bei Toren, Kränen und Aufzügen. Würden beide Schütze zugleich schließen, entstünde ein Kurzschluss zwischen zwei Phasen. Deshalb verriegeln sich die Schütze gegenseitig.",
+    "fr": "Les montages inverseurs de sens commandent des moteurs triphasés en rotation à droite et à gauche, par exemple pour des portails, des grues et des ascenseurs. Si les deux contacteurs se fermaient en même temps, il y aurait un court-circuit entre deux phases. Les contacteurs se verrouillent donc mutuellement."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Wendeschütz mit Verriegelung", "fr": "Inversion de sens avec verrouillage" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 2 },
+      { "id": "I2", "name": "S2", "type": "pushbutton_no", "x": 0, "y": 7 },
+      { "id": "I3", "name": "S0", "type": "pushbutton_nc", "x": 0, "y": 12 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "K1", "x": 20, "y": 2 },
+      { "id": "Q2", "name": "K2", "x": 20, "y": 7 }
+    ],
+    "blocks": [
+      { "id": "B4", "type": "and", "x": 7, "y": 1 },
+      { "id": "B5", "type": "and", "x": 7, "y": 6 },
+      { "id": "B1", "type": "not", "x": 7, "y": 11 },
+      { "id": "B2", "type": "rs", "priority": "reset", "x": 13, "y": 1 },
+      { "id": "B3", "type": "rs", "priority": "reset", "x": 13, "y": 6 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B4.1" },
+      { "from": "I2", "to": "B5.1" },
+      { "from": "I3", "to": "B1.1" },
+      { "from": "B3.NQ", "to": "B4.2" },
+      { "from": "B2.NQ", "to": "B5.2" },
+      { "from": "B1", "to": "B2.R" },
+      { "from": "B1", "to": "B3.R" },
+      { "from": "B4", "to": "B2.S" },
+      { "from": "B5", "to": "B3.S" },
+      { "from": "B2.Q", "to": "Q1" },
+      { "from": "B3.Q", "to": "Q2" }
+    ]
+  },
+  "stimulus": { "I1": "0100000", "I2": "0000100", "I3": "1111011" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not", "rs" ],
+    "test": { "I1": "0100000001000100", "I2": "0001000100000000", "I3": "1111101111101101" }
+  }
+}

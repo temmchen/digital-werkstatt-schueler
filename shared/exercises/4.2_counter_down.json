@@ -1,0 +1,55 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "4.2",
+  "level": 4,
+  "type": "Z",
+  "title": { "de": "Rückwärtszähler 4 Bit", "fr": "Décompteur 4 bits" },
+  "text": {
+    "de": "Ein 4-Bit-Rückwärtszähler zählt bei jeder steigenden Flanke des Taktes C um 1 herunter. Er startet bei 15. Zeichne die Verläufe von Q0 bis Q3 und trage den Zählerstand ein. Was passiert nach dem Zählerstand 0?",
+    "fr": "Un décompteur 4 bits décompte de 1 à chaque front montant de l’horloge C. Il démarre à 15. Trace les chronogrammes de Q0 à Q3 et note la valeur du compteur. Que se passe-t-il après la valeur 0 ?"
+  },
+  "hints": {
+    "de": [
+      "Der Zähler ändert sich nur bei einer steigenden Flanke von C (Wechsel von 0 auf 1). Zu Beginn steht er auf 15.",
+      "Bei jeder Flanke wird 1 abgezogen: 15, 14, 13, … Schreibe den Zählerstand als Dualzahl Q3 Q2 Q1 Q0.",
+      "Nach 0 (0000) springt der Zähler wieder auf 15 (1111). Q0 wechselt weiterhin bei jeder Flanke."
+    ],
+    "fr": [
+      "Le compteur ne change qu’à un front montant de C (passage de 0 à 1). Au début, il est à 15.",
+      "À chaque front, on retire 1 : 15, 14, 13, … Écris la valeur du compteur en binaire Q3 Q2 Q1 Q0.",
+      "Après 0 (0000), le compteur repasse à 15 (1111). Q0 change toujours à chaque front."
+    ]
+  },
+  "practice": {
+    "de": "Rückwärtszähler zeigen eine verbleibende Menge an: freie Parkplätze, Restzeit eines Timers, verbleibende Teile im Magazin. Bei Null löst die Schaltung etwas aus, zum Beispiel „Magazin leer“.",
+    "fr": "Les décompteurs indiquent une quantité restante : places de parking libres, temps restant d’une minuterie, pièces restantes dans un magasin. À zéro, le circuit déclenche une action, par exemple « magasin vide »."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Rückwärtszähler 4 Bit", "fr": "Décompteur 4 bits" },
+    "inputs": [
+      { "id": "I1", "name": "C", "type": "clock", "period": 2, "high": 1, "x": 0, "y": 2 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q0", "x": 14, "y": 2 },
+      { "id": "Q2", "name": "Q1", "x": 14, "y": 3 },
+      { "id": "Q3", "name": "Q2", "x": 14, "y": 4 },
+      { "id": "Q4", "name": "Q3", "x": 14, "y": 5 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "counter_down", "bits": 4, "edge": "rising", "start": 15, "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.C" },
+      { "from": "B1.Q0", "to": "Q1" },
+      { "from": "B1.Q1", "to": "Q2" },
+      { "from": "B1.Q2", "to": "Q3" },
+      { "from": "B1.Q3", "to": "Q4" }
+    ]
+  },
+  "stimulus": { "I1": "0101010101010101010101010101010101" },
+  "task": {
+    "draw": [ "Q1", "Q2", "Q3", "Q4" ],
+    "counters": [ "B1" ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "R5",
+  "title": { "de": "Dezimalzähler (Modulo 10) mit Rücksetzlogik", "fr": "Compteur décimal (modulo 10) avec logique de remise à 0" },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "inputs":  [ { "id": "I1", "name": "C", "type": "clock", "period": 2, "high": 1 } ],
+    "outputs": [ { "id": "Q1", "name": "R" } ],
+    "blocks":  [ { "id": "B1", "type": "counter_up", "bits": 4, "edge": "rising", "x": 5, "y": 1 },
+                 { "id": "B2", "type": "and", "inputs": 2, "x": 11, "y": 2 } ],
+    "wires":   [ { "from": "I1", "to": "B1.C" }, { "from": "B2", "to": "B1.R" },
+                 { "from": "B1.Q1", "to": "B2.1" }, { "from": "B1.Q3", "to": "B2.2" }, { "from": "B2", "to": "Q1" } ]
+  },
+  "stimulus": { "I1": "0101010101010101010101010" },
+  "expect": {
+    "counters": { "B1": [0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,0,0,1,1,2,2] },
+    "signals": { "Q1": "0000000000000000000000000" },
+    "unstable": "0000000000000000000000000"
+  }
+}

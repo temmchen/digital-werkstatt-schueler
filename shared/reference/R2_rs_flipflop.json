@@ -1,0 +1,19 @@
+{
+  "id": "R2",
+  "title": { "de": "RS-Flipflop, Vorrang", "fr": "Bascule RS, priorité" },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "inputs":  [ { "id": "I1", "name": "S", "type": "switch" }, { "id": "I2", "name": "R", "type": "switch" } ],
+    "outputs": [ { "id": "Q1", "name": "Q rücksetzdominant" }, { "id": "Q2", "name": "Q setzdominant" } ],
+    "blocks":  [ { "id": "B1", "type": "rs", "priority": "reset", "x": 5, "y": 1 },
+                 { "id": "B2", "type": "rs", "priority": "set",   "x": 5, "y": 5 } ],
+    "wires":   [ { "from": "I1", "to": "B1.S" }, { "from": "I2", "to": "B1.R" },
+                 { "from": "I1", "to": "B2.S" }, { "from": "I2", "to": "B2.R" },
+                 { "from": "B1.Q", "to": "Q1" }, { "from": "B2.Q", "to": "Q2" } ]
+  },
+  "stimulus": { "I1": "0100011000", "I2": "0001001010" },
+  "expect": {
+    "signals": { "Q1": "0110010000", "Q2": "0110011100", "B1.NQ": "1001101111" },
+    "unstable": "0000000000"
+  }
+}

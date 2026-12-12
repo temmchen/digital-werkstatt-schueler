@@ -1,0 +1,21 @@
+{
+  "id": "R1",
+  "title": { "de": "Grundgatter", "fr": "Portes de base" },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "inputs":  [ { "id": "I1", "name": "A", "type": "switch" }, { "id": "I2", "name": "B", "type": "switch" } ],
+    "outputs": [ { "id": "Q1", "name": "UND" }, { "id": "Q2", "name": "ODER" }, { "id": "Q3", "name": "NICHT A" } ],
+    "blocks":  [ { "id": "B1", "type": "and", "inputs": 2, "x": 5, "y": 1 },
+                 { "id": "B2", "type": "or",  "inputs": 2, "x": 5, "y": 5 },
+                 { "id": "B3", "type": "not", "x": 5, "y": 9 } ],
+    "wires":   [ { "from": "I1", "to": "B1.1" }, { "from": "I2", "to": "B1.2" },
+                 { "from": "I1", "to": "B2.1" }, { "from": "I2", "to": "B2.2" },
+                 { "from": "I1", "to": "B3.1" },
+                 { "from": "B1", "to": "Q1" }, { "from": "B2", "to": "Q2" }, { "from": "B3", "to": "Q3" } ]
+  },
+  "stimulus": { "I1": "00110110", "I2": "01011100" },
+  "expect": {
+    "signals": { "Q1": "00010100", "Q2": "01111110", "Q3": "11001001" },
+    "unstable": "00000000"
+  }
+}

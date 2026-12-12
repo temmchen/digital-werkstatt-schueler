@@ -1,0 +1,54 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "5.2",
+  "level": 5,
+  "type": "B",
+  "title": { "de": "Füllstandsregelung mit Pumpe", "fr": "Régulation de niveau avec pompe" },
+  "text": {
+    "de": "Ein Behälter wird mit einer Pumpe M1 gefüllt. Der Sensor B1 (unterer Füllstand) meldet 1, solange die Flüssigkeit ihn bedeckt. Der Sensor B2 (oberer Füllstand) meldet 1, wenn die Flüssigkeit oben angekommen ist. Die Pumpe soll einschalten, wenn B1 frei ist (S = ¬B1), und ausschalten, wenn B2 erreicht ist (R = B2). Dazwischen behält sie ihren Zustand. Baue die Schaltung mit einem RS-Flipflop. Welche Priorität ist sinnvoll, falls ein Sensorfehler B1 = 0 und B2 = 1 gleichzeitig meldet?",
+    "fr": "Un réservoir est rempli par une pompe M1. Le capteur B1 (niveau bas) indique 1 tant que le liquide le recouvre. Le capteur B2 (niveau haut) indique 1 quand le liquide est arrivé en haut. La pompe doit démarrer quand B1 est découvert (S = ¬B1) et s’arrêter quand B2 est atteint (R = B2). Entre les deux, elle garde son état. Construis le logigramme avec une bascule RS. Quelle priorité est judicieuse si un défaut de capteur signale B1 = 0 et B2 = 1 en même temps ?"
+  },
+  "hints": {
+    "de": [
+      "Die Pumpe braucht einen Speicher, denn sie läuft zwischen den beiden Sensoren weiter. Das macht ein RS-Flipflop.",
+      "B1 meldet 1, wenn die Flüssigkeit da ist. Einschalten sollst du aber, wenn sie fehlt. Kehre B1 mit einem NICHT-Gatter um.",
+      "¬B1 geht an S, B2 geht an R. Bei einem Sensorfehler (S = R = 1) soll die Pumpe aus bleiben: Wähle „rücksetzdominant“."
+    ],
+    "fr": [
+      "La pompe a besoin d’une mémoire, car elle continue de tourner entre les deux capteurs. C’est le travail d’une bascule RS.",
+      "B1 indique 1 quand le liquide est présent. Or il faut enclencher quand il est absent. Inverse B1 avec une porte NON.",
+      "¬B1 va à S, B2 va à R. En cas de défaut de capteur (S = R = 1), la pompe doit rester arrêtée : choisis « à priorité de remise à zéro »."
+    ]
+  },
+  "practice": {
+    "de": "Diese Zweipunktregelung steckt in Wasserwerken, Heizöltanks und Waschmaschinen. Weil der Einschaltpunkt unter dem Ausschaltpunkt liegt, schaltet die Pumpe nicht ständig an und aus, sondern nur nach einem merklichen Füllstandsunterschied.",
+    "fr": "Cette régulation à deux points se retrouve dans les stations de pompage, les cuves de mazout et les machines à laver. Comme le point d’enclenchement est plus bas que le point de coupure, la pompe ne démarre et ne s’arrête pas en permanence, mais seulement après une différence de niveau notable."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Füllstandsregelung", "fr": "Régulation de niveau" },
+    "inputs": [
+      { "id": "I1", "name": "B1", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B2", "type": "switch", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "M1", "x": 20, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "not", "x": 7, "y": 1 },
+      { "id": "B2", "type": "rs", "priority": "reset", "x": 13, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.1" },
+      { "from": "I2", "to": "B2.R" },
+      { "from": "B1", "to": "B2.S" },
+      { "from": "B2.Q", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "01110110", "I2": "00100011" },
+  "task": {
+    "build": true,
+    "blocks": [ "counter_up", "and", "or", "not", "rs" ],
+    "test": { "I1": "011101100111", "I2": "001000110010" }
+  }
+}

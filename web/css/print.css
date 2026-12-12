@@ -1,0 +1,6 @@
+/* Printing: only the prepared document is printed, on one A4 page (portrait).
+   The text area is 177 mm x 265 mm; printdoc.js scales the document to fit it. */
+@page { size: A4 portrait; margin: 16mm 15mm 16mm 18mm; }
+html, body { display: block; background: #fff; margin: 0; }
+.app-header, .tabs, main, dialog { display: none !important; }
+.print-area { display: block !important; width: 177mm; }

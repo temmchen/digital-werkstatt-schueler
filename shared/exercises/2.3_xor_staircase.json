@@ -1,0 +1,61 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.3",
+  "level": 2,
+  "type": "B",
+  "title": { "de": "Exklusiv-ODER: Wechselschaltung im Treppenhaus", "fr": "OU exclusif : va-et-vient dans la cage d’escalier" },
+  "text": {
+    "de": "Im Treppenhaus soll das Licht Q von zwei Wechselschaltern A (unten) und B (oben) bedient werden. Jeder Schalter kehrt den Zustand des Lichts um. Q ist also 1, wenn A und B verschieden sind: Q = (A ∧ ¬B) ∨ (¬A ∧ B). Baue die Schaltung aus UND-, ODER- und NICHT-Gattern und prüfe alle vier Kombinationen.",
+    "fr": "Dans la cage d’escalier, la lumière Q doit être commandée par deux interrupteurs va-et-vient A (en bas) et B (en haut). Chaque interrupteur inverse l’état de la lumière. Q vaut donc 1 quand A et B sont différents : Q = (A ∧ ¬B) ∨ (¬A ∧ B). Construis le logigramme avec des portes ET, OU et NON et vérifie les quatre combinaisons."
+  },
+  "hints": {
+    "de": [
+      "Du brauchst zwei UND-Gatter, ein ODER-Gatter und zwei NICHT-Gatter.",
+      "Das erste UND-Gatter bekommt A und ¬B, das zweite ¬A und B. Das ODER-Gatter fasst beide Ergebnisse zusammen.",
+      "Kontrolle: Bei A = 1 und B = 0 muss Q = 1 sein, bei A = 1 und B = 1 muss Q = 0 sein."
+    ],
+    "fr": [
+      "Il te faut deux portes ET, une porte OU et deux portes NON.",
+      "La première porte ET reçoit A et ¬B, la deuxième ¬A et B. La porte OU réunit les deux résultats.",
+      "Contrôle : pour A = 1 et B = 0, il faut Q = 1 ; pour A = 1 et B = 1, il faut Q = 0."
+    ]
+  },
+  "practice": {
+    "de": "Die Wechselschaltung im Haus macht genau das: Von zwei Stellen aus lässt sich dasselbe Licht ein- und ausschalten. Das Exklusiv-ODER (XOR) steckt auch im Addierer (siehe Übung 2.7) und in der Paritätsprüfung bei der Datenübertragung.",
+    "fr": "Le montage va-et-vient dans une maison fait exactement cela : on peut allumer et éteindre la même lumière depuis deux endroits. Le OU exclusif (XOR) se trouve aussi dans l’additionneur (voir exercice 2.7) et dans le contrôle de parité des transmissions de données."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Exklusiv-ODER (XOR)", "fr": "OU exclusif (XOR)" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 4 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 8 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 26, "y": 6 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 13, "y": 3 },
+      { "id": "B2", "type": "and", "x": 13, "y": 7 },
+      { "id": "B3", "type": "not", "x": 7, "y": 11 },
+      { "id": "B4", "type": "not", "x": 7, "y": 1 },
+      { "id": "B5", "type": "or", "x": 19, "y": 5 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B3.1" },
+      { "from": "I2", "to": "B4.1" },
+      { "from": "I2", "to": "B2.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B4", "to": "B1.2" },
+      { "from": "B3", "to": "B2.1" },
+      { "from": "B1", "to": "B5.1" },
+      { "from": "B2", "to": "B5.2" },
+      { "from": "B5", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00110011", "I2": "01010101" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not" ]
+  }
+}

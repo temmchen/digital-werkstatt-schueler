@@ -1,0 +1,48 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "5.4",
+  "level": 5,
+  "type": "D",
+  "title": { "de": "Freie Aufgabe mit Protokoll", "fr": "Tâche libre avec compte rendu" },
+  "text": {
+    "de": "Hier gibt es keine Musterlösung. Du bekommst eine kleine Startschaltung: einen Motor mit Selbsthaltung (S1 = EIN, S0 = AUS). Erweitere sie oder baue etwas Neues. Vorschläge: (a) Ein Garagentor, das bei einer unterbrochenen Lichtschranke stoppt. (b) Eine Ampel für Fußgänger mit Anforderungstaster. (c) Ein Parkplatz-Zähler mit Meldung „voll“. (d) Eine Lüftung, die nach dem Ausschalten des Lichts noch einige Takte nachläuft. Beschreibe zuerst in zwei Sätzen, was die Schaltung tun soll. Teste sie mit einem Zeitablaufdiagramm. Exportiere am Ende dein Protokoll mit Aufgabenstellung, Schaltplan, Zeitablaufdiagramm und Wahrheitstabelle, falls die Schaltung kombinatorisch ist.",
+    "fr": "Il n’y a pas de corrigé ici. Tu reçois un petit circuit de départ : un moteur avec auto-maintien (S1 = MARCHE, S0 = ARRÊT). Complète-le ou construis quelque chose de nouveau. Suggestions : (a) Un portail de garage qui s’arrête quand la barrière lumineuse est interrompue. (b) Un feu pour piétons avec bouton de demande. (c) Un compteur de places de parking avec message « complet ». (d) Une ventilation qui continue de tourner quelques périodes d’horloge après l’extinction de la lumière. Décris d’abord en deux phrases ce que le circuit doit faire. Teste-le avec un chronogramme. Exporte à la fin ton compte rendu avec énoncé, logigramme, chronogramme et table de vérité si le circuit est combinatoire."
+  },
+  "hints": {
+    "de": [
+      "Beginne klein: Was ist der Eingang, was der Ausgang, was soll dazwischen passieren?",
+      "Teste jede Erweiterung sofort mit dem Zeitablaufdiagramm, bevor du die nächste hinzufügst."
+    ],
+    "fr": [
+      "Commence petit : quelle est l’entrée, quelle est la sortie et que doit-il se passer entre les deux ?",
+      "Teste chaque extension tout de suite avec le chronogramme avant d’ajouter la suivante."
+    ]
+  },
+  "practice": {
+    "de": "Auch im Beruf beginnt jede Steuerung mit einer Idee, einer Skizze und vielen Tests. Wer sein Ergebnis dokumentiert, kann es später erklären, prüfen und ändern. Ein Protokoll gehört deshalb zu jeder Anlage.",
+    "fr": "Dans le monde professionnel aussi, chaque commande commence par une idée, un croquis et beaucoup de tests. Celui qui documente son résultat peut ensuite l’expliquer, le vérifier et le modifier. Un compte rendu fait donc partie de chaque installation."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Startschaltung: Motor mit Selbsthaltung", "fr": "Circuit de départ : moteur avec auto-maintien" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 2 },
+      { "id": "I2", "name": "S0", "type": "pushbutton_nc", "x": 0, "y": 5 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "K1", "x": 20, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "not", "x": 7, "y": 4 },
+      { "id": "B2", "type": "rs", "priority": "reset", "x": 13, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B1.1" },
+      { "from": "I1", "to": "B2.S" },
+      { "from": "B1", "to": "B2.R" },
+      { "from": "B2.Q", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "0100000000", "I2": "1111111011" },
+  "task": { "free": true }
+}

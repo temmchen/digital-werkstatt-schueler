@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital-Werkstatt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/doc.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='2' width='10' height='12' fill='white' stroke='%238e1b6b' stroke-width='1.6'/%3E%3Ctext x='8' y='11' font-size='8' text-anchor='middle' fill='%238e1b6b' font-family='Arial' font-weight='bold'%3E%26%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="app-title">Digital-Werkstatt</h1>
+    <span id="app-subtitle" class="subtitle"></span>
+    <span class="spacer"></span>
+    <span id="app-settings" class="settings"></span>
+  </header>
+  <nav id="tabs" class="tabs" role="tablist"></nav>
+  <main id="views">
+    <section id="view-workbench" class="view" role="tabpanel"></section>
+    <section id="view-workshop" class="view" role="tabpanel"></section>
+    <section id="view-exercises" class="view" role="tabpanel"></section>
+    <section id="view-export" class="view" role="tabpanel"></section>
+  </main>
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+  <dialog id="dialog"><form method="dialog"><h2 id="dialog-title"></h2><div id="dialog-text"></div><menu><button value="ok" class="strong">OK</button></menu></form></dialog>
+  <noscript>Die Digital-Werkstatt braucht JavaScript. · L’atelier numérique nécessite JavaScript.</noscript>
+  <script type="module" src="js/app.js" onerror="loadFailed()"></script>
+  <script>
+    // A part of the program could not be loaded (network interrupted): say so instead of an empty page.
+    function loadFailed() {
+      var v = document.getElementById('views');
+      v.innerHTML = '<p class="error">Die Digital-Werkstatt konnte nicht vollständig geladen werden. · L’atelier numérique n’a pas pu être chargé entièrement.</p>' +
+        '<p><button type="button" onclick="location.reload()">Neu laden · Recharger</button></p>';
+    }
+  </script>
+</body>
+</html>

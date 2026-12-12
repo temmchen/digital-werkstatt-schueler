@@ -1,0 +1,86 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "5.3",
+  "level": 5,
+  "type": "B",
+  "title": { "de": "Tor öffnen und schließen", "fr": "Ouverture et fermeture d’un portail" },
+  "text": {
+    "de": "Ein Tor wird von einem Motor bewegt. S1 öffnet (Schließer), S2 schließt (Schließer), S0 stoppt (Öffner). B1 ist der Endschalter „offen“, B2 der Endschalter „geschlossen“ (jeweils 1, wenn das Tor die Endlage erreicht hat). K1 öffnet das Tor, K2 schließt es. Die Richtungen verriegeln sich gegenseitig: K1 darf nur einschalten, wenn K2 aus ist und das Tor nicht schon ganz offen ist, K2 entsprechend. STOPP und der jeweilige Endschalter schalten den Motor aus. Baue die Schaltung mit zwei rücksetzdominanten RS-Flipflops. Drücke nie beide Richtungstaster im selben Schritt.",
+    "fr": "Un portail est déplacé par un moteur. S1 ouvre (bouton-poussoir à fermeture), S2 ferme (bouton-poussoir à fermeture), S0 arrête (bouton-poussoir à ouverture). B1 est le fin de course « ouvert », B2 le fin de course « fermé » (chacun vaut 1 quand le portail a atteint sa position finale). K1 ouvre le portail, K2 le ferme. Les deux sens se verrouillent mutuellement : K1 ne peut s’enclencher que si K2 est coupé et que le portail n’est pas déjà complètement ouvert, K2 de même. ARRÊT et le fin de course concerné coupent le moteur. Construis le logigramme avec deux bascules RS à priorité de remise à zéro. N’appuie jamais sur les deux boutons de direction au même pas."
+  },
+  "hints": {
+    "de": [
+      "Du brauchst zwei Flipflops (K1 und K2) wie bei der Wendeschützschaltung in Übung 3.6. Neu sind die Endschalter.",
+      "Setzen von K1: S1 ∧ ¬K2 ∧ ¬B1, also ein UND-Gatter mit drei Eingängen. Setzen von K2: S2 ∧ ¬K1 ∧ ¬B2. Für ¬K nimmst du den Ausgang ¬Q des anderen Flipflops.",
+      "Rücksetzen von K1: ¬S0 ∨ B1. Rücksetzen von K2: ¬S0 ∨ B2. Für die Umkehr genügt es, einen Eingang des Gatters als „negiert“ zu setzen, oder du nimmst NICHT-Gatter."
+    ],
+    "fr": [
+      "Il te faut deux bascules (K1 et K2) comme pour l’inverseur de sens de l’exercice 3.6. La nouveauté, ce sont les fins de course.",
+      "Mise à 1 de K1 : S1 ∧ ¬K2 ∧ ¬B1, donc une porte ET à trois entrées. Mise à 1 de K2 : S2 ∧ ¬K1 ∧ ¬B2. Pour ¬K, prends la sortie ¬Q de l’autre bascule.",
+      "Remise à 0 de K1 : ¬S0 ∨ B1. Remise à 0 de K2 : ¬S0 ∨ B2. Pour l’inversion, il suffit de marquer une entrée de la porte comme « inversée », ou d’utiliser des portes NON."
+    ]
+  },
+  "practice": {
+    "de": "Torantriebe, Rolltore und Jalousien arbeiten so: Zwei Richtungen mit gegenseitiger Verriegelung, Endschalter zum Abschalten und ein Stopp-Taster, der immer gewinnt. Die Schaltung vereint Speicher, Verriegelung und Rücksetz-Bedingungen.",
+    "fr": "Les motorisations de portails, portes sectionnelles et stores fonctionnent ainsi : deux sens avec verrouillage mutuel, des fins de course pour couper et un bouton d’arrêt qui l’emporte toujours. Le circuit combine mémoire, verrouillage et conditions de remise à zéro."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Tor mit Endschaltern", "fr": "Portail avec fins de course" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 2 },
+      { "id": "I2", "name": "S2", "type": "pushbutton_no", "x": 0, "y": 11 },
+      { "id": "I3", "name": "S0", "type": "pushbutton_nc", "x": 0, "y": 7 },
+      { "id": "I4", "name": "B1", "type": "switch", "x": 0, "y": 9 },
+      { "id": "I5", "name": "B2", "type": "switch", "x": 0, "y": 17 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "K1", "x": 20, "y": 3 },
+      { "id": "Q2", "name": "K2", "x": 20, "y": 12 }
+    ],
+    "blocks": [
+      { "id": "B3", "type": "and", "inputs": 3, "negated": [ 3 ], "x": 7, "y": 1 },
+      { "id": "B1", "type": "or", "negated": [ 1 ], "x": 7, "y": 6 },
+      { "id": "B4", "type": "and", "inputs": 3, "negated": [ 3 ], "x": 7, "y": 10 },
+      { "id": "B2", "type": "or", "negated": [ 1 ], "x": 7, "y": 15 },
+      { "id": "B5", "type": "rs", "priority": "reset", "x": 13, "y": 2 },
+      { "id": "B6", "type": "rs", "priority": "reset", "x": 13, "y": 11 }
+    ],
+    "wires": [
+      { "from": "I3", "to": "B2.1" },
+      { "from": "I4", "to": "B3.3" },
+      { "from": "I5", "to": "B4.3" },
+      { "from": "I4", "to": "B1.2" },
+      { "from": "I1", "to": "B3.1" },
+      { "from": "I3", "to": "B1.1" },
+      { "from": "I2", "to": "B4.1" },
+      { "from": "I5", "to": "B2.2" },
+      { "from": "B6.NQ", "to": "B3.2" },
+      { "from": "B5.NQ", "to": "B4.2" },
+      { "from": "B3", "to": "B5.S" },
+      { "from": "B1", "to": "B5.R" },
+      { "from": "B4", "to": "B6.S" },
+      { "from": "B2", "to": "B6.R" },
+      { "from": "B5.Q", "to": "Q1" },
+      { "from": "B6.Q", "to": "Q2" }
+    ]
+  },
+  "stimulus": {
+    "I1": "0100000000",
+    "I2": "0000000100",
+    "I3": "1111111111",
+    "I4": "0000011100",
+    "I5": "1100000000"
+  },
+  "task": {
+    "build": true,
+    "blocks": [ "counter_up", "and", "or", "not", "rs" ],
+    "test": {
+      "I1": "0100000000001000000100",
+      "I2": "0000100100000001000000",
+      "I3": "1111111111011111111101",
+      "I4": "0000001110000011000000",
+      "I5": "1110000000000000011111"
+    }
+  }
+}

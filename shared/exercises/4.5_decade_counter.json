@@ -1,0 +1,61 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "4.5",
+  "level": 4,
+  "type": "B",
+  "title": { "de": "Dekadenzähler (modulo 10)", "fr": "Compteur décimal (modulo 10)" },
+  "text": {
+    "de": "Ein Dekadenzähler zählt von 0 bis 9 und springt dann wieder auf 0, also modulo 10. Baue ihn aus einem 4-Bit-Vorwärtszähler und einem UND-Gatter: Sobald der Zählerstand 10 (1010) erreicht ist, setzt R = Q1 ∧ Q3 den Zähler auf 0 zurück. Das Taktsignal C ist gegeben. Die Ausgänge Q0 bis Q3 sollen den Zählerstand zeigen.",
+    "fr": "Un compteur décimal compte de 0 à 9 puis revient à 0, donc modulo 10. Construis-le avec un compteur 4 bits et une porte ET : dès que la valeur 10 (1010) est atteinte, R = Q1 ∧ Q3 remet le compteur à 0. L’horloge C est donnée. Les sorties Q0 à Q3 doivent montrer la valeur du compteur."
+  },
+  "hints": {
+    "de": [
+      "Ein 4-Bit-Zähler zählt bis 15. Du musst ihn bei 10 zurücksetzen.",
+      "10 ist binär 1010: Q3 = 1 und Q1 = 1. Das ist die erste Zahl, bei der beide gleichzeitig 1 sind.",
+      "Q1 und Q3 gehen in ein UND-Gatter. Dessen Ausgang führt an den Rücksetz-Eingang R des Zählers."
+    ],
+    "fr": [
+      "Un compteur 4 bits compte jusqu’à 15. Tu dois le remettre à zéro à 10.",
+      "10 s’écrit 1010 en binaire : Q3 = 1 et Q1 = 1. C’est le premier nombre où les deux valent 1 en même temps.",
+      "Q1 et Q3 vont dans une porte ET. Sa sortie va à l’entrée de remise à zéro R du compteur."
+    ]
+  },
+  "practice": {
+    "de": "Dekadenzähler zählen in unserem Zahlensystem: Einer, Zehner, Hunderter. Sie stecken in Zählern, Frequenzanzeigen und Digitaluhren. Auch andere Zählfolgen entstehen so, indem man den Zähler bei einem bestimmten Wert zurücksetzt.",
+    "fr": "Les compteurs décimaux comptent dans notre système de numération : unités, dizaines, centaines. On les trouve dans les compteurs, les fréquencemètres et les horloges numériques. D’autres séquences s’obtiennent de la même façon, en remettant le compteur à zéro à une valeur donnée."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Dekadenzähler", "fr": "Compteur décimal" },
+    "inputs": [
+      { "id": "I1", "name": "C", "type": "clock", "period": 2, "high": 1, "x": 0, "y": 2 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q0", "x": 20, "y": 2 },
+      { "id": "Q2", "name": "Q1", "x": 20, "y": 3 },
+      { "id": "Q3", "name": "Q2", "x": 20, "y": 4 },
+      { "id": "Q4", "name": "Q3", "x": 20, "y": 5 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "counter_up", "bits": 4, "edge": "rising", "start": 0, "x": 7, "y": 1 },
+      { "id": "B2", "type": "and", "x": 13, "y": 8 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.C" },
+      { "from": "B2", "to": "B1.R" },
+      { "from": "B1.Q1", "to": "B2.1" },
+      { "from": "B1.Q3", "to": "B2.2" },
+      { "from": "B1.Q0", "to": "Q1" },
+      { "from": "B1.Q1", "to": "Q2" },
+      { "from": "B1.Q2", "to": "Q3" },
+      { "from": "B1.Q3", "to": "Q4" }
+    ]
+  },
+  "stimulus": { "I1": "010101010101010101010101" },
+  "task": {
+    "build": true,
+    "locked": ["modulo"],
+    "blocks": [ "counter_up", "and", "or", "not" ],
+    "test": { "I1": "01010101010101010101010101010101010101010101" }
+  }
+}

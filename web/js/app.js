@@ -1,0 +1,163 @@
+// Digital-Werkstatt, web version: four areas like the MATLAB app (workbench,
+// circuit workshop, exercises, export). No build step, no network access
+// except the files of this repository. ?lang=fr selects French; #exercise=3.2
+// opens an exercise directly; #workshop etc. selects an area.
+import { Translator } from './i18n.js';
+import { h, select } from './ui/dom.js';
+import { Workbench } from './ui/workbench.js';
+import { Workshop } from './ui/workshop.js';
+import { Exercises } from './ui/exercises.js';
+import { ExportView } from './ui/export.js';
+
+const SHARED = new URL('../../shared/', import.meta.url).href.replace(/\/$/, '');
+const TABS = ['workbench', 'workshop', 'exercises', 'export'];
+const STORE = 'digital-werkstatt.settings';
+
+class App {
+  constructor() {
+    this.shared = SHARED;
+    // Browser storage may be blocked (private mode, school policy) or damaged:
+    // then the app starts with the default settings instead of an empty page.
+    let stored = {};
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORE) ?? '{}');
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) stored = parsed;
+    } catch { /* blocked or damaged: defaults */ }
+    this.settings = { language: '', levelNames: '01', meta: { school: '', class: '' }, ...stored };
+    if (!this.settings.meta || typeof this.settings.meta !== 'object') this.settings.meta = { school: '', class: '' };
+    if (!['01', 'LH'].includes(this.settings.levelNames)) this.settings.levelNames = '01';
+    this.levelNames = this.settings.levelNames;
+    this.presentation = false;
+    this.current = 'workbench';
+  }
+
+  async start() {
+    const params = new URLSearchParams(location.search);
+    this.catalog = await (await fetch(`${SHARED}/catalog.json`)).json();
+    this.version = (await (await fetch(`${SHARED}/version.json`)).json()).version;
+    this.config = await (await fetch(new URL('../../config/dw-config.json', import.meta.url))).json();
+    let lang = params.get('lang') || this.settings.language || 'de';
+    if (!this.catalog.languages.includes(lang)) lang = 'de';
+    this.translator = await Translator.load(SHARED, lang);
+    this.workbench = new Workbench(this);
+    this.workshop = new Workshop(this);
+    this.exercises = new Exercises(this);
+    this.exportView = new ExportView(this);
+    this.views = { workbench: this.workbench, workshop: this.workshop, exercises: this.exercises, export: this.exportView };
+    this.workshop.restoreAutosave();
+    this.buildAll();
+    window.addEventListener('hashchange', () => this.route());
+    let resizeTimer = null;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => this.views[this.current].resize?.(), 120); });
+    await this.route();
+  }
+
+  t(key, ...args) { return this.translator.t(key, ...args); }
+  pick(value) { return this.translator.pick(value); }
+  get language() { return this.translator.language; }
+
+  async route() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const m = hash.match(/^exercise=([\d.]+)$/);
+    const sheet = hash.match(/^(worksheet|solution)=([\d.]+)$/);
+    if (sheet) {
+      // direct link to a printable sheet: #worksheet=3.2 or #solution=3.2
+      await this.exercises.select(sheet[2]);
+      this.selectTab('exercises', false);
+      this.exercises.print(sheet[1]);
+    } else if (m) {
+      await this.exercises.select(m[1]);
+      this.selectTab('exercises', false);
+    } else if (TABS.includes(hash)) this.selectTab(hash, false);
+    else this.selectTab(this.current, false);
+  }
+
+  buildAll() {
+    document.documentElement.lang = this.language;
+    document.body.classList.toggle('presentation', this.presentation);
+    document.title = this.t('app.title');
+    document.getElementById('app-title').textContent = this.t('app.title');
+    document.getElementById('app-subtitle').textContent = this.t('app.subtitle');
+    const langs = this.catalog.languages.map((code) => [code, code === this.language ? this.t('language.name') : code.toUpperCase()]);
+    document.getElementById('app-settings').replaceChildren(
+      select(langs, this.language, (v) => this.setLanguage(v), { 'aria-label': this.t('app.language'), title: this.t('app.language') }),
+      select([['01', '0 / 1'], ['LH', 'L / H']], this.levelNames, (v) => this.setLevelNames(v), { 'aria-label': this.t('app.levels'), title: this.t('app.levels') }),
+      h('button', { 'aria-pressed': String(this.presentation), onclick: () => this.setPresentation(!this.presentation) }, this.t('app.presentation')),
+      h('button', { onclick: () => this.help() }, this.t('app.help')),
+      h('span', { class: 'version' }, this.version));
+    document.getElementById('tabs').replaceChildren(...TABS.map((name) => h('button', {
+      role: 'tab', id: `tab-${name}`, 'aria-selected': String(name === this.current), 'aria-controls': `view-${name}`,
+      onclick: () => this.selectTab(name),
+    }, this.t(`tab.${name}`))));
+    for (const name of TABS) this.views[name].build(document.getElementById(`view-${name}`));
+    this.showCurrent();
+  }
+
+  selectTab(name, updateHash = true) {
+    this.views[this.current]?.leave?.();
+    this.current = name;
+    this.showCurrent();
+    if (updateHash && location.hash !== `#${name}`) history.replaceState(null, '', `${location.pathname}${location.search}#${name}`);
+    this.views[name].enter?.();
+  }
+
+  showCurrent() {
+    for (const name of TABS) {
+      document.getElementById(`view-${name}`).hidden = name !== this.current;
+      document.getElementById(`tab-${name}`)?.setAttribute('aria-selected', String(name === this.current));
+    }
+    requestAnimationFrame(() => this.views[this.current].resize?.());
+  }
+
+  async setLanguage(code) {
+    this.translator = await Translator.load(SHARED, code);
+    this.settings.language = code;
+    this.save();
+    const url = new URL(location.href);
+    url.searchParams.set('lang', code);
+    history.replaceState(null, '', url);
+    this.buildAll();
+  }
+
+  setLevelNames(names) {
+    this.levelNames = names;
+    this.settings.levelNames = names;
+    this.save();
+    this.buildAll();
+  }
+
+  setPresentation(on) {
+    this.presentation = on;
+    this.buildAll();
+  }
+
+  setMeta(meta) {
+    // a student's name is never stored
+    this.settings.meta = { school: meta.school ?? '', class: meta.class ?? '' };
+    this.save();
+  }
+
+  save() {
+    try { localStorage.setItem(STORE, JSON.stringify(this.settings)); } catch { /* storage blocked: settings last for this visit */ }
+  }
+
+  help() {
+    // a "…Web" text replaces the shared one where the browser works differently (downloads, print dialog)
+    const web = `help.${this.current}Web`;
+    const key = this.t(web) !== `[${web}]` ? web : `help.${this.current}`;
+    this.alert(this.t(key), `${this.t('app.help')} – ${this.t(`tab.${this.current}`)}`);
+  }
+
+  alert(text, title = this.t('app.title')) {
+    document.getElementById('dialog-title').textContent = title;
+    document.getElementById('dialog-text').replaceChildren(...String(text).split('\n').map((line) => h('p', {}, line)));
+    document.getElementById('dialog').showModal();
+  }
+}
+
+const app = new App();
+window.digitalWerkstatt = app;      // for the browser console and the tests
+app.start().catch((err) => {
+  document.getElementById('views').replaceChildren(h('p', { class: 'error' }, String(err.message ?? err)));
+  throw err;
+});

@@ -1,0 +1,61 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.4",
+  "level": 2,
+  "type": "Z",
+  "title": { "de": "De Morgan: zwei Seiten einer Regel", "fr": "De Morgan : les deux membres d’une règle" },
+  "text": {
+    "de": "Die Regel von De Morgan lautet ¬(A ∧ B) = ¬A ∨ ¬B. Die Schaltung baut beide Seiten auf: Q1 = ¬(A ∧ B) und Q2 = ¬A ∨ ¬B. Zeichne beide Verläufe in dasselbe Diagramm. Was fällt dir auf?",
+    "fr": "La règle de De Morgan s’écrit ¬(A ∧ B) = ¬A ∨ ¬B. Le logigramme construit les deux membres : Q1 = ¬(A ∧ B) et Q2 = ¬A ∨ ¬B. Trace les deux chronogrammes dans le même diagramme. Que remarques-tu ?"
+  },
+  "hints": {
+    "de": [
+      "Berechne für jeden Schritt zuerst A ∧ B und kehre es um. Das ist Q1.",
+      "Für Q2 kehrst du A und B einzeln um und verknüpfst sie mit ODER.",
+      "Beide Verläufe sind in jedem Schritt gleich. Das ist die Aussage der Regel."
+    ],
+    "fr": [
+      "Pour chaque pas, calcule d’abord A ∧ B et inverse-le. C’est Q1.",
+      "Pour Q2, inverse A et B séparément puis combine-les avec une porte OU.",
+      "Les deux chronogrammes sont identiques à chaque pas. C’est ce que dit la règle."
+    ]
+  },
+  "practice": {
+    "de": "Mit De Morgan wandelt man UND in ODER um und umgekehrt. So lassen sich Schaltungen vereinfachen oder nur mit NAND-Gattern (NICHT-UND) aufbauen, und Bedingungen in Steuerungsprogrammen werden umgeformt.",
+    "fr": "Avec De Morgan, on transforme un ET en OU et inversement. On peut ainsi simplifier des circuits ou les construire seulement avec des portes NON-ET (NAND), et transformer des conditions dans les programmes de commande."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "De Morgan", "fr": "De Morgan" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 5 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q1", "x": 20, "y": 2 },
+      { "id": "Q2", "name": "Q2", "x": 20, "y": 9 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 7, "y": 1 },
+      { "id": "B2", "type": "not", "x": 13, "y": 1 },
+      { "id": "B3", "type": "not", "x": 7, "y": 8 },
+      { "id": "B4", "type": "not", "x": 7, "y": 11 },
+      { "id": "B5", "type": "or", "x": 13, "y": 9 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B3.1" },
+      { "from": "I2", "to": "B4.1" },
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "B2.1" },
+      { "from": "B2", "to": "Q1" },
+      { "from": "B3", "to": "B5.1" },
+      { "from": "B4", "to": "B5.2" },
+      { "from": "B5", "to": "Q2" }
+    ]
+  },
+  "stimulus": { "I1": "00110110", "I2": "01011100" },
+  "task": {
+    "draw": [ "Q1", "Q2" ]
+  }
+}

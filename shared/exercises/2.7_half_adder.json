@@ -1,0 +1,66 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.7",
+  "level": 2,
+  "type": "B",
+  "title": { "de": "Halbaddierer", "fr": "Demi-additionneur" },
+  "text": {
+    "de": "Ein Halbaddierer addiert zwei einzelne Bits A und B. Der Ausgang S ist die Summe (S = 1, wenn genau eines der beiden Bits 1 ist), der Ausgang C der Übertrag (C = 1, wenn beide 1 sind): S = (A ∧ ¬B) ∨ (¬A ∧ B) und C = A ∧ B. Baue die Schaltung. Prüfe: 1 + 1 ergibt S = 0 mit Übertrag C = 1, also die Dualzahl 10.",
+    "fr": "Un demi-additionneur additionne deux bits isolés A et B. La sortie S est la somme (S = 1 si exactement un des deux bits vaut 1), la sortie C la retenue (C = 1 si les deux valent 1) : S = (A ∧ ¬B) ∨ (¬A ∧ B) et C = A ∧ B. Construis le logigramme. Vérifie : 1 + 1 donne S = 0 avec retenue C = 1, donc le nombre binaire 10."
+  },
+  "hints": {
+    "de": [
+      "S ist dieselbe Funktion wie bei der Wechselschaltung (Übung 2.3). Der Übertrag C ist eine einfache UND-Verknüpfung.",
+      "Baue zuerst das Exklusiv-ODER für S. Danach brauchst du nur noch ein weiteres UND-Gatter für C.",
+      "A und B gehen an beide Teile der Schaltung. Kontrolle: A = 1, B = 1 ergibt S = 0 und C = 1."
+    ],
+    "fr": [
+      "S est la même fonction que pour le va-et-vient (exercice 2.3). La retenue C est un simple ET.",
+      "Construis d’abord le OU exclusif pour S. Il ne te faut ensuite qu’une porte ET de plus pour C.",
+      "A et B vont aux deux parties du circuit. Contrôle : A = 1, B = 1 donne S = 0 et C = 1."
+    ]
+  },
+  "practice": {
+    "de": "Der Halbaddierer ist der Grundbaustein jedes Rechenwerks. Zwei Halbaddierer und ein ODER-Gatter ergeben einen Volladdierer. Viele davon hintereinander addieren ganze Zahlen im Prozessor.",
+    "fr": "Le demi-additionneur est la brique de base de toute unité arithmétique et logique (UAL). Deux demi-additionneurs et une porte OU forment un additionneur complet. Beaucoup d’additionneurs complets en cascade additionnent des nombres entiers dans un processeur."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Halbaddierer", "fr": "Demi-additionneur" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 4 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 8 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "S", "x": 26, "y": 6 },
+      { "id": "Q2", "name": "C", "x": 26, "y": 16 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 13, "y": 3 },
+      { "id": "B2", "type": "and", "x": 13, "y": 7 },
+      { "id": "B3", "type": "not", "x": 7, "y": 11 },
+      { "id": "B4", "type": "not", "x": 7, "y": 1 },
+      { "id": "B5", "type": "or", "x": 19, "y": 5 },
+      { "id": "B6", "type": "and", "x": 7, "y": 15 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B6.1" },
+      { "from": "I2", "to": "B6.2" },
+      { "from": "I1", "to": "B3.1" },
+      { "from": "I2", "to": "B4.1" },
+      { "from": "I2", "to": "B2.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B4", "to": "B1.2" },
+      { "from": "B3", "to": "B2.1" },
+      { "from": "B1", "to": "B5.1" },
+      { "from": "B2", "to": "B5.2" },
+      { "from": "B5", "to": "Q1" },
+      { "from": "B6", "to": "Q2" }
+    ]
+  },
+  "stimulus": { "I1": "00110011", "I2": "01010101" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not" ]
+  }
+}

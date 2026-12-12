@@ -1,0 +1,46 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "1.4",
+  "level": 1,
+  "type": "Z",
+  "title": { "de": "NICHT-Gatter: Zeitablaufdiagramm", "fr": "Porte NON : chronogramme" },
+  "text": {
+    "de": "Ein NICHT-Gatter (Inverter) hat einen Eingang A. Zeichne den Verlauf des Ausgangs Q. Q ist immer das Gegenteil von A: Wenn A = 1 ist, ist Q = 0 und umgekehrt.",
+    "fr": "Une porte NON (inverseur) a une entrée A. Trace le chronogramme de la sortie Q. Q est toujours le contraire de A : si A = 1, alors Q = 0, et inversement."
+  },
+  "hints": {
+    "de": [
+      "Das NICHT-Gatter hat nur einen Eingang. Es kehrt den Pegel um.",
+      "Wo A = 1 ist, zeichnest du Q = 0, und wo A = 0 ist, zeichnest du Q = 1."
+    ],
+    "fr": [
+      "La porte NON n’a qu’une entrée. Elle inverse le niveau.",
+      "Là où A = 1, dessine Q = 0 ; là où A = 0, dessine Q = 1."
+    ]
+  },
+  "practice": {
+    "de": "Ein Öffner-Taster liefert im Ruhezustand 1. Ein NICHT-Gatter macht daraus ein Signal „Taster betätigt“. Auch eine Lampe „Tür offen“ nutzt diese Umkehr.",
+    "fr": "Un bouton-poussoir à ouverture (NF) donne 1 au repos. Une porte NON en fait un signal « bouton actionné ». La lampe « porte ouverte » utilise aussi cette inversion."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "NICHT-Gatter", "fr": "Porte NON" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 14, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "not", "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.1" },
+      { "from": "B1", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00110110" },
+  "task": {
+    "draw": [ "Q1" ]
+  }
+}

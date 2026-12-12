@@ -1,0 +1,74 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "5.1",
+  "level": 5,
+  "type": "B",
+  "title": { "de": "Förderband mit Stückzähler", "fr": "Convoyeur avec compteur de pièces" },
+  "text": {
+    "de": "Ein Förderband bringt Teile zu einem Karton. S1 (START, Schließer) schaltet das Band ein, S0 (STOPP, Öffner) schaltet es aus. Die Lichtschranke B1 zählt jedes Teil. Sind 8 Teile im Karton (Q3 des Zählers ist 1), leuchtet H1 „Karton voll“ und das Band bleibt stehen. Der Taster S2 (Schließer, „Karton gewechselt“) setzt den Zähler zurück. Danach kann das Band mit S1 wieder gestartet werden. Das Schütz des Bandmotors ist K1. Q1 = K1, Q2 = H1.",
+    "fr": "Un convoyeur amène des pièces vers un carton. S1 (MARCHE, bouton-poussoir à fermeture) enclenche le convoyeur, S0 (ARRÊT, bouton-poussoir à ouverture) l’arrête. La barrière lumineuse B1 compte chaque pièce. Quand 8 pièces sont dans le carton (Q3 du compteur vaut 1), H1 « carton plein » s’allume et le convoyeur s’arrête. Le bouton-poussoir S2 (à fermeture, « carton changé ») remet le compteur à zéro. Ensuite, on peut redémarrer le convoyeur avec S1. Le contacteur du moteur est K1. Q1 = K1, Q2 = H1."
+  },
+  "hints": {
+    "de": [
+      "Zerlege die Aufgabe in drei Teile: die Selbsthaltung für Start und Stopp, den Zähler und die Bedingung „Karton voll“.",
+      "Das Band wird ausgeschaltet, wenn S0 gedrückt wird (¬S0) oder der Karton voll ist (Q3). Beide gehen über ein ODER-Gatter an R des Flipflops.",
+      "S1 geht an S des rücksetzdominanten Flipflops. So startet das Band bei vollem Karton nicht. B1 geht an C und S2 an R des Zählers. Q3 führt zusätzlich zu H1."
+    ],
+    "fr": [
+      "Décompose la tâche en trois parties : l’auto-maintien pour marche et arrêt, le compteur et la condition « carton plein ».",
+      "Le convoyeur s’arrête quand S0 est actionné (¬S0) ou que le carton est plein (Q3). Les deux passent par une porte OU vers R de la bascule.",
+      "S1 va à S de la bascule à priorité de remise à zéro. Ainsi le convoyeur ne démarre pas quand le carton est plein. B1 va à C et S2 à R du compteur. Q3 va aussi à H1."
+    ]
+  },
+  "practice": {
+    "de": "So sind Verpackungsanlagen aufgebaut: Ein Zähler erfasst die Teile, ein Speicher steuert das Band, und die Bedingung „Karton voll“ greift in die Steuerung ein. Die Bausteine dieser Übung begegnen dir in jeder Anlage, nur größer.",
+    "fr": "Les lignes d’emballage sont construites ainsi : un compteur enregistre les pièces, une mémoire commande le convoyeur et la condition « carton plein » intervient dans la commande. Les éléments de cet exercice se retrouvent dans toute installation, en plus grand."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Förderband mit Stückzähler", "fr": "Convoyeur avec compteur de pièces" },
+    "inputs": [
+      { "id": "I1", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 7 },
+      { "id": "I2", "name": "S0", "type": "pushbutton_nc", "x": 0, "y": 11 },
+      { "id": "I3", "name": "B1", "type": "pushbutton_no", "x": 0, "y": 2 },
+      { "id": "I4", "name": "S2", "type": "pushbutton_no", "x": 0, "y": 3 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "K1", "x": 26, "y": 7 },
+      { "id": "Q2", "name": "H1", "x": 26, "y": 5 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "counter_up", "bits": 4, "edge": "rising", "start": 0, "x": 7, "y": 1 },
+      { "id": "B2", "type": "not", "x": 7, "y": 10 },
+      { "id": "B3", "type": "or", "x": 13, "y": 9 },
+      { "id": "B4", "type": "rs", "priority": "reset", "x": 19, "y": 6 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B2.1" },
+      { "from": "I3", "to": "B1.C" },
+      { "from": "I4", "to": "B1.R" },
+      { "from": "I1", "to": "B4.S" },
+      { "from": "B1.Q3", "to": "B3.1" },
+      { "from": "B2", "to": "B3.2" },
+      { "from": "B3", "to": "B4.R" },
+      { "from": "B4.Q", "to": "Q1" },
+      { "from": "B1.Q3", "to": "Q2" }
+    ]
+  },
+  "stimulus": {
+    "I1": "010000000000000000000010",
+    "I2": "111111111111111111111111",
+    "I3": "000101010101010101000000",
+    "I4": "000000000000000000001000"
+  },
+  "task": {
+    "build": true,
+    "blocks": [ "counter_up", "and", "or", "not", "rs" ],
+    "test": {
+      "I1": "0100000000000000000100010000000000000000",
+      "I2": "1111111111111111111111111111111110011111",
+      "I3": "0001010101010101010000000010101000000000",
+      "I4": "0000000000000000000001000000000000000000"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "3.7",
+  "level": 3,
+  "type": "B",
+  "title": { "de": "Störmeldung mit Quittierung", "fr": "Signalisation de défaut avec acquittement" },
+  "text": {
+    "de": "Eine Störung F1 soll die Meldeleuchte H1 einschalten. Die Leuchte bleibt an, auch wenn die Störung kurz danach wieder verschwindet. Sie geht erst aus, wenn der Quittiertaster S1 (Schließer) gedrückt wird und die Störung weg ist. Steht die Störung noch an, bleibt die Leuchte auch nach dem Quittieren an. Baue die Schaltung mit einem RS-Flipflop. Überlege, welche Priorität (setzdominant oder rücksetzdominant) dafür richtig ist.",
+    "fr": "Un défaut F1 doit allumer le voyant H1. Le voyant reste allumé même si le défaut disparaît peu après. Il ne s’éteint que lorsque le bouton-poussoir d’acquittement S1 (à fermeture) est enfoncé et que le défaut a disparu. Si le défaut persiste, le voyant reste allumé même après l’acquittement. Construis le logigramme avec une bascule RS. Réfléchis à la priorité correcte (à priorité de mise à un ou à priorité de remise à zéro)."
+  },
+  "hints": {
+    "de": [
+      "Die Störung muss gespeichert werden. Das macht ein RS-Flipflop.",
+      "F1 gehört an S, der Quittiertaster S1 an R. Was soll passieren, wenn beide gleichzeitig 1 sind?",
+      "Eine bestehende Störung darf sich nicht wegquittieren lassen. Also muss S gewinnen: Wähle „setzdominant“."
+    ],
+    "fr": [
+      "Le défaut doit être mémorisé. C’est le travail d’une bascule RS.",
+      "F1 va à S, le bouton d’acquittement S1 à R. Que doit-il se passer quand les deux valent 1 ?",
+      "Un défaut toujours présent ne doit pas pouvoir être effacé par l’acquittement. S doit donc l’emporter : choisis « à priorité de mise à un »."
+    ]
+  },
+  "practice": {
+    "de": "In Anlagen darf keine Störung verloren gehen, auch keine, die nur kurz auftritt. Deshalb wird sie gespeichert und erst nach dem Quittieren gelöscht. Eine neue Störung gewinnt immer: Der Speicher ist setzdominant.",
+    "fr": "Dans les installations, aucun défaut ne doit se perdre, même s’il n’apparaît que brièvement. Il est donc mémorisé et effacé seulement après l’acquittement. Un nouveau défaut l’emporte toujours : la mémoire est à priorité de mise à un."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Störmeldung mit Quittierung", "fr": "Signalisation de défaut avec acquittement" },
+    "inputs": [
+      { "id": "I1", "name": "F1", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "S1", "type": "pushbutton_no", "x": 0, "y": 4 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "H1", "x": 14, "y": 2 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "rs", "priority": "set", "x": 7, "y": 1 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.S" },
+      { "from": "I2", "to": "B1.R" },
+      { "from": "B1.Q", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "0100110", "I2": "0001010" },
+  "task": {
+    "build": true,
+    "blocks": [ "and", "or", "not", "rs" ],
+    "test": { "I1": "01000111001100", "I2": "00010010010110" }
+  }
+}

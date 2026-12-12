@@ -1,0 +1,57 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "2.2",
+  "level": 2,
+  "type": "Z",
+  "title": { "de": "Schaltfunktion Q = (A ∧ B) ∨ ¬C", "fr": "Équation logique Q = (A ∧ B) ∨ ¬C" },
+  "text": {
+    "de": "Die Schaltung setzt die Schaltfunktion Q = (A ∧ B) ∨ ¬C um. Zeichne zuerst den Verlauf von Q. Fülle danach die Wahrheitstabelle aus. Die Schritte 0 bis 7 des Diagramms durchlaufen alle acht Kombinationen von A, B und C.",
+    "fr": "Le logigramme réalise l’équation logique Q = (A ∧ B) ∨ ¬C. Trace d’abord le chronogramme de Q. Remplis ensuite la table de vérité. Les pas 0 à 7 du chronogramme parcourent les huit combinaisons de A, B et C."
+  },
+  "hints": {
+    "de": [
+      "Bestimme für jeden Schritt zuerst A ∧ B und dann ¬C. Q ist 1, wenn mindestens eines von beiden 1 ist.",
+      "¬C ist 1, wenn C = 0 ist. Dann ist Q immer 1, egal wie A und B stehen.",
+      "Q = 0 gibt es nur bei C = 1 und nicht gleichzeitig A = 1 und B = 1."
+    ],
+    "fr": [
+      "Pour chaque pas, détermine d’abord A ∧ B puis ¬C. Q vaut 1 si au moins l’un des deux vaut 1.",
+      "¬C vaut 1 quand C = 0. Alors Q vaut toujours 1, quels que soient A et B.",
+      "Q = 0 n’apparaît que pour C = 1 lorsque A et B ne valent pas 1 tous les deux."
+    ]
+  },
+  "practice": {
+    "de": "Eine Schaltfunktion beschreibt eine Verknüpfung genau. Aus ihr entsteht der Schaltplan, und aus dem Schaltplan lässt sich die Tabelle ablesen. Programme für speicherprogrammierbare Steuerungen (SPS, auf Französisch API) enthalten viele solcher Ausdrücke.",
+    "fr": "Une équation logique décrit précisément une opération logique. On en tire le logigramme, et du logigramme on lit la table. Les programmes d’automates programmables industriels (API, en allemand SPS) contiennent beaucoup d’expressions de ce genre."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Q = (A ∧ B) ∨ ¬C", "fr": "Q = (A ∧ B) ∨ ¬C" },
+    "inputs": [
+      { "id": "I1", "name": "A", "type": "switch", "x": 0, "y": 2 },
+      { "id": "I2", "name": "B", "type": "switch", "x": 0, "y": 4 },
+      { "id": "I3", "name": "C", "type": "switch", "x": 0, "y": 7 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q", "x": 20, "y": 4 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "and", "x": 7, "y": 1 },
+      { "id": "B2", "type": "not", "x": 7, "y": 6 },
+      { "id": "B3", "type": "or", "x": 13, "y": 3 }
+    ],
+    "wires": [
+      { "from": "I2", "to": "B1.2" },
+      { "from": "I1", "to": "B1.1" },
+      { "from": "I3", "to": "B2.1" },
+      { "from": "B1", "to": "B3.1" },
+      { "from": "B2", "to": "B3.2" },
+      { "from": "B3", "to": "Q1" }
+    ]
+  },
+  "stimulus": { "I1": "00001111", "I2": "00110011", "I3": "01010101" },
+  "task": {
+    "draw": [ "Q1" ],
+    "table": true
+  }
+}

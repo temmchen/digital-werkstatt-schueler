@@ -1,0 +1,57 @@
+{
+  "format": "digital-werkstatt-exercise/1",
+  "id": "4.4",
+  "level": 4,
+  "type": "Z",
+  "title": { "de": "Steigende und fallende Flanke", "fr": "Front montant et front descendant" },
+  "text": {
+    "de": "Zwei 2-Bit-Zähler erhalten denselben Takt C. Der obere zählt bei der steigenden Flanke, der untere bei der fallenden Flanke. Q0↑ und Q1↑ gehören zum oberen Zähler, Q0↓ und Q1↓ zum unteren. Zeichne alle vier Ausgänge und trage beide Zählerstände ein. Um wie viele Schritte sind die beiden Zähler gegeneinander verschoben?",
+    "fr": "Deux compteurs 2 bits reçoivent la même horloge C. Celui du haut compte au front montant, celui du bas au front descendant. Q0↑ et Q1↑ appartiennent au compteur du haut, Q0↓ et Q1↓ à celui du bas. Trace les quatre sorties et note les deux valeurs des compteurs. De combien de pas les deux compteurs sont-ils décalés ?"
+  },
+  "hints": {
+    "de": [
+      "Eine steigende Flanke ist der Wechsel von 0 auf 1, eine fallende der Wechsel von 1 auf 0. Markiere beide im Takt.",
+      "Der obere Zähler ändert sich nur an den steigenden Flanken, der untere nur an den fallenden.",
+      "Ein 2-Bit-Zähler zählt 0, 1, 2, 3 und beginnt dann wieder bei 0. Der untere Zähler folgt dem oberen um eine halbe Taktperiode."
+    ],
+    "fr": [
+      "Un front montant est le passage de 0 à 1, un front descendant le passage de 1 à 0. Marque les deux sur l’horloge.",
+      "Le compteur du haut ne change qu’aux fronts montants, celui du bas qu’aux fronts descendants.",
+      "Un compteur 2 bits compte 0, 1, 2, 3 puis recommence à 0. Le compteur du bas suit celui du haut d’une demi-période."
+    ]
+  },
+  "practice": {
+    "de": "Ob eine Schaltung auf der steigenden oder fallenden Flanke reagiert, entscheidet über ihr Zeitverhalten. Bei Sensoren und Datenleitungen muss man die richtige Flanke wählen, sonst liest man den Wert zu früh oder zu spät.",
+    "fr": "Le choix du front, montant ou descendant, détermine le comportement dans le temps d’un circuit. Pour les capteurs et les lignes de données, il faut choisir le bon front, sinon on lit la valeur trop tôt ou trop tard."
+  },
+  "circuit": {
+    "format": "digital-werkstatt/1",
+    "title": { "de": "Zwei Flankenarten", "fr": "Deux types de fronts" },
+    "inputs": [
+      { "id": "I1", "name": "C", "type": "clock", "period": 4, "high": 2, "x": 0, "y": 2 }
+    ],
+    "outputs": [
+      { "id": "Q1", "name": "Q0↑", "x": 14, "y": 2 },
+      { "id": "Q2", "name": "Q1↑", "x": 14, "y": 3 },
+      { "id": "Q3", "name": "Q0↓", "x": 14, "y": 8 },
+      { "id": "Q4", "name": "Q1↓", "x": 14, "y": 9 }
+    ],
+    "blocks": [
+      { "id": "B1", "type": "counter_up", "bits": 2, "edge": "rising", "start": 0, "x": 7, "y": 1 },
+      { "id": "B2", "type": "counter_up", "bits": 2, "edge": "falling", "start": 0, "x": 7, "y": 7 }
+    ],
+    "wires": [
+      { "from": "I1", "to": "B1.C" },
+      { "from": "I1", "to": "B2.C" },
+      { "from": "B1.Q0", "to": "Q1" },
+      { "from": "B1.Q1", "to": "Q2" },
+      { "from": "B2.Q0", "to": "Q3" },
+      { "from": "B2.Q1", "to": "Q4" }
+    ]
+  },
+  "stimulus": { "I1": "00110011001100110011" },
+  "task": {
+    "draw": [ "Q1", "Q2", "Q3", "Q4" ],
+    "counters": [ "B1", "B2" ]
+  }
+}
