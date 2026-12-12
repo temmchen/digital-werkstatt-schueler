@@ -136,7 +136,7 @@ In der Werkbank untersuchst du **einen** Baustein.
 
 ### Die Anzeigen
 
-- **Schaltzeichen** (Mitte): das Symbol des Bausteins nach IEC (*International Electrotechnical Commission*, internationale elektrotechnische Normung). In der Simulation siehst du darin die aktuellen Pegel. Darunter steht die Gleichung, zum Beispiel `Q = A ∧ B` (∧ bedeutet UND, ∨ bedeutet ODER, ¬ bedeutet NICHT).
+- **Schaltzeichen** (Mitte): das Symbol des Bausteins nach IEC (*International Electrotechnical Commission*, internationale elektrotechnische Normung). In der Simulation siehst du darin die aktuellen Pegel. Darunter steht die Gleichung, zum Beispiel `Q = A ∧ B` (∧ bedeutet UND, ∨ bedeutet ODER, ein Querstrich wie bei A̅ bedeutet NICHT).
 - **Tabelle** (rechts): bei Gattern die Wahrheitstabelle, beim RS-Flipflop die Zustandstabelle, beim Zähler die Zähltabelle. Ein Pfeil `◀` markiert die Zeile, die gerade gilt.
 - **Lampen** (in der Zeile über dem Diagramm, rechts neben den Eingängen): Für jeden Ausgang leuchtet eine Lampe gelb, wenn er 1 ist.
 - **Zeitablaufdiagramm** (unten): wächst bei jedem Schritt mit.
@@ -186,21 +186,21 @@ Hier gehst du den umgekehrten Weg: Du gibst eine **Gleichung** oder eine **Wahrh
 Wähle oben `Gleichung` und schreibe zum Beispiel
 
 ```
-Q = A ∧ ¬B ∨ C
+Q = A ∧ B̅ ∨ C
 ```
 
 Die Zeichen findest du auf den Knöpfen unter dem Eingabefeld. Du kannst sie auch mit der Tastatur schreiben:
 
 | Verknüpfung | Zeichen | auch erlaubt |
 |---|---|---|
-| NICHT | `¬A` | `!A`, `/A`, `~A`, `A'`, `NICHT A` |
+| NICHT | A̅ (Querstrich-Knopf) | `!A`, `¬A`, `~A`, `A'` – wird sofort zu A̅ |
 | UND | `A ∧ B` | `A & B`, `A * B`, `A UND B` |
 | ODER | `A ∨ B` | `A \| B`, `A + B`, `A ODER B` |
 | XOR (exklusives ODER) | `A ⊕ B` | `A ^ B`, `A XOR B` |
 
-NICHT bindet am stärksten, dann UND, dann XOR, zuletzt ODER. `A ∧ ¬B ∨ C` heißt also `(A ∧ ¬B) ∨ C`. Klammern darfst du immer setzen. Für mehrere Ausgänge schreibst du eine Gleichung je Zeile (oder trennst sie mit `;`). Höchstens 6 Eingänge.
+NICHT bindet am stärksten, dann UND, dann XOR, zuletzt ODER. A ∧ B̅ ∨ C heißt also (A ∧ B̅) ∨ C. Klammern darfst du immer setzen. Für mehrere Ausgänge schreibst du eine Gleichung je Zeile (oder trennst sie mit `;`). Höchstens 6 Eingänge.
 
-Unter dem Eingabefeld steht die Gleichung so, wie wir sie im Unterricht schreiben: **NICHT als Querstrich** über dem Buchstaben (B̄) oder über einer ganzen Klammer. Getippt wird NICHT als `¬` (oder `!`), im Programm erscheint es überall als Querstrich – in den Tabellen, im Schaltplan, im Zeitablaufdiagramm und auf den Arbeitsblättern. Auch kopierter Text mit Querstrich (zum Beispiel A̅) wird verstanden.
+NICHT schreibst du wie im Unterricht als **Querstrich** über dem Buchstaben (B̅) oder über einem ganzen Teil (A̅ ̅∨̅ ̅B̅). Schon im Eingabefeld: Tippe den Buchstaben und drücke den Knopf mit dem Querstrich. Für einen ganzen Teil markierst du ihn zuerst. Tippst du `!B` oder `!(A ∨ B)`, wird daraus sofort der Querstrich. Den Querstrich siehst du überall – in den Tabellen, im Schaltplan, im Zeitablaufdiagramm und auf den Arbeitsblättern.
 
 Klicke auf `Schaltung erzeugen`. Ein Tippfehler wird rot gemeldet, mit der Stelle, an der er steht.
 
@@ -352,7 +352,7 @@ Hier ist es umgekehrt wie bei Typ Z: Alle Verläufe sind vorgegeben, die Schaltu
 
 1. Lies das Diagramm Schritt für Schritt ab. Schreibe dir für jeden Schritt die Eingänge und den Ausgang auf – das ist eine Zeile der Wahrheitstabelle. Manche Übungen haben dafür eine Tabelle zum Ausfüllen.
 2. Nimm die Zeilen, in denen der Ausgang 1 ist, und stelle die Gleichung auf. Vereinfache sie, wenn du kannst.
-3. Schreibe die Gleichung in das Feld `Deine Gleichung`, zum Beispiel `Q = E ∧ ¬S`. Darunter siehst du sie mit Querstrich.
+3. Schreibe die Gleichung in das Feld `Deine Gleichung`, zum Beispiel Q = E ∧ S̅ (S tippen, dann Querstrich-Knopf).
 4. Klicke auf `Kontrolle`. Unter dem Ausgang erscheint die Spur **Q\***: So verläuft deine Gleichung. Schraffierte Schritte passen nicht zum Diagramm. Jeder passende Schritt gibt einen Punkt.
 
 Jede Gleichung, die in allen Schritten passt, ist richtig – sie muss nicht genau so aussehen wie die Lösung.

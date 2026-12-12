@@ -66,7 +66,7 @@ export function drawSchematic(svg, circuit, opt = {}) {
     const isCounter = e.def.category === 'counter';
     const isFlipflop = e.def.category === 'flipflop';
     parts.push(s('rect', { x: P(x), y: P(y), width: P(e.w), height: P(e.h), class: `block${sel(e.id)}` }),
-      s('text', { x: P(x), y: P(y - 0.15), class: 'tid', 'text-anchor': 'start', 'dominant-baseline': 'alphabetic' }, e.id));
+      s('text', { x: P(x), y: P(y - 0.15), class: 'tid', 'text-anchor': 'start', style: 'dominant-baseline:alphabetic' }, e.id));
     e.inPins.forEach((pin, j) => {
       const py = y + j + 1;
       const negated = e.neg[j] || (isCounter && j === 0 && e.p.edge === 'falling');

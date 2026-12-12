@@ -136,7 +136,7 @@ Dans l’établi, tu étudies **un seul** bloc.
 
 ### Les affichages
 
-- **Symbole** (au milieu) : le symbole du bloc selon la CEI (*Commission électrotechnique internationale*, organisme de normalisation). Pendant la simulation, tu y vois les niveaux actuels. En dessous se trouve l’équation, par exemple `Q = A ∧ B` (∧ signifie ET, ∨ signifie OU, ¬ signifie NON).
+- **Symbole** (au milieu) : le symbole du bloc selon la CEI (*Commission électrotechnique internationale*, organisme de normalisation). Pendant la simulation, tu y vois les niveaux actuels. En dessous se trouve l’équation, par exemple `Q = A ∧ B` (∧ signifie ET, ∨ signifie OU, une barre comme sur A̅ signifie NON).
 - **Table** (à droite) : pour les portes, la table de vérité ; pour la bascule RS, la table d’états ; pour le compteur, la table de comptage. Une flèche `◀` marque la ligne qui s’applique en ce moment.
 - **Lampes** (dans la rangée au-dessus du chronogramme, à droite des entrées) : une lampe par sortie, jaune quand la sortie vaut 1.
 - **Chronogramme** (en bas) : il s’allonge à chaque pas.
@@ -186,21 +186,21 @@ Ici, tu fais le chemin inverse : tu donnes une **équation** ou une **table de v
 Choisis `Équation` en haut et écris par exemple
 
 ```
-Q = A ∧ ¬B ∨ C
+Q = A ∧ B̅ ∨ C
 ```
 
 Les signes se trouvent sur les boutons sous le champ de saisie. Tu peux aussi les taper au clavier :
 
 | Opération | Signe | aussi permis |
 |---|---|---|
-| NON | `¬A` | `!A`, `/A`, `~A`, `A'`, `NON A` |
+| NON | A̅ (bouton barre) | `!A`, `¬A`, `~A`, `A'` – devient aussitôt A̅ |
 | ET | `A ∧ B` | `A & B`, `A * B`, `A ET B` |
 | OU | `A ∨ B` | `A \| B`, `A + B`, `A OU B` |
 | OU exclusif (XOR) | `A ⊕ B` | `A ^ B`, `A XOR B` |
 
-NON est prioritaire, puis ET, puis XOR, et OU en dernier. `A ∧ ¬B ∨ C` veut donc dire `(A ∧ ¬B) ∨ C`. Tu peux toujours mettre des parenthèses. Pour plusieurs sorties, tu écris une équation par ligne (ou tu les sépares par `;`). Au plus 6 entrées.
+NON est prioritaire, puis ET, puis XOR, et OU en dernier. A ∧ B̅ ∨ C veut donc dire (A ∧ B̅) ∨ C. Tu peux toujours mettre des parenthèses. Pour plusieurs sorties, tu écris une équation par ligne (ou tu les sépares par `;`). Au plus 6 entrées.
 
-Sous le champ de saisie, l’équation s’affiche comme nous l’écrivons en classe : **NON comme une barre** au-dessus de la lettre (B̄) ou au-dessus de toute une parenthèse. On tape NON comme `¬` (ou `!`) ; dans le programme, il apparaît partout comme une barre – dans les tables, le logigramme, le chronogramme et les fiches. Un texte copié avec une barre (par exemple A̅) est compris aussi.
+Tu écris NON comme en classe, avec une **barre** au-dessus de la lettre (B̅) ou d’une partie entière (A̅ ̅∨̅ ̅B̅). Déjà dans le champ de saisie : tape la lettre et appuie sur le bouton avec la barre. Pour une partie entière, marque-la d’abord. Si tu tapes `!B` ou `!(A ∨ B)`, la barre apparaît aussitôt. Tu vois la barre partout – dans les tables, le logigramme, le chronogramme et les fiches.
 
 Clique sur `Créer le circuit`. Une faute de frappe est signalée en rouge, avec l’endroit où elle se trouve.
 
@@ -352,7 +352,7 @@ C’est l’inverse du genre Z : tous les chronogrammes sont donnés, le circuit
 
 1. Lis le chronogramme pas à pas. Note pour chaque pas les entrées et la sortie – c’est une ligne de la table de vérité. Certains exercices ont une table à compléter pour cela.
 2. Prends les lignes où la sortie vaut 1 et établis l’équation. Simplifie-la si tu peux.
-3. Écris l’équation dans le champ `Ton équation`, par exemple `Q = E ∧ ¬S`. En dessous, tu la vois avec la barre.
+3. Écris l’équation dans le champ `Ton équation`, par exemple Q = E ∧ S̅ (tape S, puis le bouton barre).
 4. Clique sur `Contrôle`. Sous la sortie apparaît la trace **Q\*** : c’est le chronogramme de ton équation. Les pas hachurés ne correspondent pas au chronogramme. Chaque pas juste rapporte un point.
 
 Toute équation qui convient à tous les pas est juste – elle n’a pas besoin de ressembler exactement à la solution.

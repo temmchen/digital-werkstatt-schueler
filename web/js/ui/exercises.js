@@ -1,5 +1,6 @@
 // Area "Übungen": catalogue by level, task text, hints, automatic check (as +dw/+ui/Exercises.m).
 // The solution always comes from the simulator. Nothing about the student is stored.
+import { barInput, opButtons, withBars } from './barinput.js';
 import { simulate, signalString, counterValues } from '../core/sim.js';
 import { normalizeExercise, truthTable, checkTraces, checkTable, checkEquation, findSolutionText } from '../core/exercise.js';
 import { fromBars } from '../core/notation.js';
@@ -143,7 +144,7 @@ export class Exercises {
     for (const id of ex.task.counters) this.answer[id] = counterValues(this.solution, id);
     if (ex.task.table) this.tableAnswer = truthTable(ex.circuit).out.map((r) => r.slice());
     if (ex.task.find.length) {
-      this.findText = findSolutionText(ex, this.solution);
+      this.findText = withBars(findSolutionText(ex, this.solution));
       this.findChecked = null;
       if (this.findInput) this.findInput.value = this.findText;
       this.renderFind();
@@ -241,19 +242,11 @@ export class Exercises {
       this.findInput = h('textarea', {
         rows: Math.max(1, ex.task.find.length), spellcheck: 'false', class: 'logic-input', 'aria-label': t('exercise.findLabel'),
         placeholder: ex.task.find.map((id) => `${ex.circuit.outputs.find((o) => o.id === id).name} = …`).join('\n'),
-        oninput: (e) => { this.findText = e.target.value; this.findChecked = null; this.renderFind(); },
       });
       this.findInput.value = this.findText;
-      const ops = ['¬', '∧', '∨', '⊕', '(', ')'].map((op) => h('button', { class: 'op', onclick: () => {
-        const ta = this.findInput;
-        const a = ta.selectionStart ?? ta.value.length;
-        ta.value = ta.value.slice(0, a) + op + ta.value.slice(ta.selectionEnd ?? a);
-        ta.selectionStart = ta.selectionEnd = a + op.length;
-        this.findText = ta.value;
-        this.findChecked = null;
-        this.renderFind();
-        ta.focus();
-      } }, op));
+      const onFind = (v) => { this.findText = v; this.findChecked = null; this.renderFind(); };
+      barInput(this.findInput, onFind);
+      const ops = opButtons(this.findInput, onFind, t);
       this.findPreview = h('div', { class: 'logic-preview', 'aria-live': 'polite' });
       this.findMessage = h('p', { class: 'status', role: 'status' });
       parts.push(h('div', { class: 'find-box' }, h('strong', {}, t('exercise.findLabel')), h('span', { class: 'small' }, t('exercise.findHint')),

@@ -2,6 +2,7 @@
 // table is then run through step by step (animation) with schematic, table and
 // timing diagram side by side. Same area as +dw/+ui/LogicView.m.
 import { fromBars } from '../core/notation.js';
+import { barInput, opButtons, withBars } from './barinput.js';
 import { h, s, select } from './dom.js';
 import { drawSchematic, updateLevels } from './schematic.js';
 import { TimingDiagram } from './diagram.js';
@@ -11,7 +12,6 @@ import {
   fromEquations, fromTable, format, minimize, canonical, sumOfProducts, rowOrder, LogicError,
 } from '../core/logic.js';
 
-const OPERATORS = ['¬', '∧', '∨', '⊕', '(', ')'];
 const SPEEDS = [[2000, '0,5×'], [1000, '1×'], [500, '2×'], [250, '4×']];
 const EXAMPLE = 'Q = A ∧ ¬B ∨ C';
 
@@ -19,7 +19,7 @@ export class LogicView {
   constructor(app) {
     this.app = app;
     this.mode = 'equation';
-    this.text = EXAMPLE;
+    this.text = withBars(EXAMPLE);
     this.kind = 'min';
     this.order = 'binary';
     this.speed = 1000;
@@ -41,13 +41,12 @@ export class LogicView {
     ui.modeTable = h('button', { 'aria-pressed': String(this.mode === 'table'), onclick: () => this.setMode('table') }, t('logic.modeTable'));
     ui.text = h('textarea', {
       rows: 2, spellcheck: 'false', class: 'logic-input', 'aria-label': t('logic.modeEquation'),
-      oninput: (e) => { this.text = e.target.value; this.showPreview(); },
       onkeydown: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.generate(); } },
     });
     ui.text.value = this.text;
+    barInput(ui.text, (v) => { this.text = v; this.showPreview(); });
     ui.preview = h('div', { class: 'logic-preview', 'aria-live': 'polite' });
-    const opNames = ['not', 'and', 'or', 'xor', 'lpar', 'rpar'];
-    ui.ops = OPERATORS.map((op, i) => h('button', { class: 'op', title: t(`logic.op_${opNames[i]}`), onclick: () => this.insert(op) }, op));
+    ui.ops = opButtons(ui.text, (v) => { this.text = v; this.showPreview(); }, t);
     ui.eqBox = h('div', { class: 'logic-eq' },
       h('div', { class: 'toolbar' }, ui.text),
       ui.preview,
@@ -115,17 +114,6 @@ export class LogicView {
     if (!this.ui?.preview) return;
     const lines = fromBars(this.text ?? '').split(/[;\n]/).map((x) => x.trim()).filter(Boolean);
     this.ui.preview.textContent = lines.join('   ·   ');
-  }
-
-  insert(op) {
-    const ta = this.ui.text;
-    const a = ta.selectionStart ?? ta.value.length;
-    const b = ta.selectionEnd ?? a;
-    ta.value = ta.value.slice(0, a) + op + ta.value.slice(b);
-    ta.selectionStart = ta.selectionEnd = a + op.length;
-    this.text = ta.value;
-    this.showPreview();
-    ta.focus();
   }
 
   // ----- truth-table editor ---------------------------------------------------
@@ -363,8 +351,8 @@ export class LogicView {
   // direct link #logic=<equation>
   route(text) {
     this.mode = 'equation';
-    this.text = text;
-    if (this.ui) { this.ui.text.value = text; this.showPreview(); this.applyMode(); }
+    this.text = withBars(text);
+    if (this.ui) { this.ui.text.value = this.text; this.showPreview(); this.applyMode(); }
     this.generate();
   }
 }

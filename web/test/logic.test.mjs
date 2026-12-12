@@ -78,3 +78,18 @@ test('NOT with a bar: display and input', async () => {
   const b = parseEquations('Q = ¬¬A ∨ ¬B');
   assert.deepEqual(a.equations, b.equations);
 });
+
+test('NOT typed in the input becomes a bar', async () => {
+  const { toBars, barAt, fromBars } = await import('../js/core/notation.js');
+  const cases = { 'Q = A ∧ ¬B ∨ C': 'Q = A ∧ ¬(B) ∨ C', 'Q = !(A ∨ B)': 'Q = ¬(A∨B)', "Q = (A ∧ B')'": 'Q = ¬(A∧¬(B))', 'Q = ¬(¬A ∧ B)': 'Q = ¬(¬(A)∧B)' };
+  for (const [typed, parsed] of Object.entries(cases)) {
+    const r = toBars(typed);
+    assert.ok(!/[¬!']/.test(r.text), r.text);
+    assert.equal(fromBars(r.text), parsed);
+  }
+  assert.equal(fromBars(barAt('Q = A ∨ B', 9).text), 'Q = A ∨ ¬(B)');
+  assert.equal(fromBars(barAt('Q = A ∨ B', 4, 9).text), 'Q = ¬(A∨B)');
+  let x = toBars('¬S', 2);
+  x = toBars(`${x.text}1`, x.caret + 1, '1');
+  assert.equal(fromBars(x.text), '¬(S1)');
+});
