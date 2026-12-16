@@ -10,6 +10,7 @@ import { LiveSim } from './livesim.js';
 import { drawSchematic, updateLevels, svgPoint, hitTest, bodies } from './schematic.js';
 import { paramControls } from './params.js';
 import { h, s, download } from './dom.js';
+import { loadText } from '../load.js';
 
 const EXTENT = [-2.5, -1.5, 45.5, 23.5];
 const MAX_BLOCKS = 60;
@@ -456,7 +457,7 @@ export class Workshop {
     const file = sel.value;
     sel.value = '';
     if (!file) return;
-    const text = await (await fetch(`${this.app.shared}/examples/${file}`)).text();
+    const text = await loadText(`${this.app.shared}/examples/${file}`);
     this.loadCircuit(parseCircuit(text));
     this.autosave();
   }

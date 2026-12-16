@@ -2,7 +2,10 @@
 // switching function, circuit workshop, exercises, export). No build step, no network access
 // except the files of this repository. ?lang=fr selects French; #exercise=3.2
 // opens an exercise directly; #logic=Q = A ∧ B a switching function; #workshop etc. selects an area.
+// On the hosted pages the access gate (zugang/tor.js, switch "aktiv" in config/zugang.json) decides
+// first whether the app may start; locally, with file:// and in the stick edition everything is open.
 import { Translator } from './i18n.js';
+import { loadJson } from './load.js';
 import { h, select } from './ui/dom.js';
 import { Workbench } from './ui/workbench.js';
 import { Workshop } from './ui/workshop.js';
@@ -70,9 +73,9 @@ class App {
   async start() {
     this.watchNotation();
     const params = new URLSearchParams(location.search);
-    this.catalog = await (await fetch(`${SHARED}/catalog.json`)).json();
-    this.version = (await (await fetch(`${SHARED}/version.json`)).json()).version;
-    this.config = await (await fetch(new URL('../../config/dw-config.json', import.meta.url))).json();
+    this.catalog = await loadJson(`${SHARED}/catalog.json`);
+    this.version = (await loadJson(`${SHARED}/version.json`)).version;
+    this.config = await loadJson(new URL('../../config/dw-config.json', import.meta.url));
     let lang = params.get('lang') || this.settings.language || 'de';
     if (!this.catalog.languages.includes(lang)) lang = 'de';
     this.translator = await Translator.load(SHARED, lang);
@@ -198,9 +201,21 @@ class App {
   }
 }
 
+// Access gate (docs/ZUGANG.md): shows its own sign-in mask until access is granted. If the gate
+// itself cannot be loaded, the app opens (same rule as the other workshops of this service).
+async function checkAccess() {
+  try {
+    const { pruefeZugang } = await import('./zugang/tor.js');
+    return await pruefeZugang();
+  } catch (err) {
+    console.warn('Zugang nicht geladen – offen', err);
+    return { frei: true, name: '', art: 'offen' };
+  }
+}
+
 const app = new App();
 window.digitalWerkstatt = app;      // for the browser console and the tests
-app.start().catch((err) => {
+checkAccess().then((access) => { app.access = access; return app.start(); }).catch((err) => {
   document.getElementById('views').replaceChildren(h('p', { class: 'error' }, String(err.message ?? err)));
   throw err;
 });

@@ -8,6 +8,7 @@ import { TimingDiagram } from './diagram.js';
 import { scaffold } from './workshop.js';
 import { worksheetDoc, printDocument } from './printdoc.js';
 import { h, s, select } from './dom.js';
+import { loadJson } from '../load.js';
 import { drawSchematic } from './schematic.js';
 
 export class Exercises {
@@ -59,7 +60,7 @@ export class Exercises {
     if (!this.cache.has(id)) {
       const item = this.items.find((x) => x.id === id);
       if (!item) throw new Error(`Unknown exercise "${id}".`);
-      const raw = await (await fetch(`${this.app.shared}/exercises/${item.file}`)).json();
+      const raw = await loadJson(`${this.app.shared}/exercises/${item.file}`);
       this.cache.set(id, normalizeExercise(raw, item.file));
     }
     return this.cache.get(id);

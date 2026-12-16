@@ -27,7 +27,7 @@ Dieses Heft beschreibt zuerst die Grundlagen (Start, Zeitablaufdiagramm) und dan
 
 **<https://temmchen.github.io/digital-werkstatt-schueler/>**
 
-Du musst nichts installieren und brauchst kein Konto. Das Programm speichert nichts über dich; Einstellungen wie die Sprache bleiben nur in deinem Browser.
+Du musst nichts installieren. Beim ersten Öffnen meldest du dich mit dem Zugang an, den dir deine Lehrkraft gibt (Einladung per QR-Code oder Anmeldename und Passwort). Das Programm speichert nichts über dich; Einstellungen wie die Sprache bleiben nur in deinem Browser.
 
 ### Die Kopfzeile
 

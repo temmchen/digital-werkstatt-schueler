@@ -9,8 +9,8 @@
 |---|---|
 | **<https://temmchen.github.io/digital-werkstatt-schueler/>** | **<https://temmchen.github.io/digital-werkstatt-schueler/?lang=fr>** |
 
-Nichts installieren, kein Konto, keine Cookies, keine Werbung. Die Seite lädt nichts von fremden Servern.
-Rien à installer, pas de compte, pas de cookies, pas de publicité. La page ne charge rien depuis des serveurs tiers.
+Nur mit Zugang: Deine Lehrkraft gibt dir eine Einladung (QR-Code) oder Anmeldename und Passwort. Nichts installieren, keine Cookies, keine Werbung.
+Uniquement avec un accès : ton enseignant te donne une invitation (code QR) ou un identifiant et un mot de passe. Rien à installer, pas de cookies, pas de publicité.
 
 ![Die Schaltungs-Werkstatt](docs/img/werkstatt.png)
 
@@ -31,13 +31,8 @@ Rien à installer, pas de compte, pas de cookies, pas de publicité. La page ne 
 
 ## Ohne Internet · Sans internet
 
-Deutsch: Grüner Knopf **Code › Download ZIP**, entpacken, im entpackten Ordner ein Terminal öffnen und
-`python3 web/tools/serve.py` eingeben, dann <http://127.0.0.1:8742/web/> öffnen. Ein Doppelklick auf
-`web/index.html` genügt nicht: Der Browser blockiert dann das Nachladen der Programmteile.
-
-Français : bouton vert **Code › Download ZIP**, décompresser, ouvrir un terminal dans le dossier et taper
-`python3 web/tools/serve.py`, puis ouvrir <http://127.0.0.1:8742/web/?lang=fr>. Un double-clic sur
-`web/index.html` ne suffit pas : le navigateur bloque alors le chargement des modules.
+Für Schul-PCs ohne Internet gibt deine Lehrkraft eine Stick-Fassung aus (eine Datei, Doppelklick).
+Pour les PC de l’école sans internet, ton enseignant distribue une version sur clé USB (un fichier, double-clic).
 
 ## Hinweise · Remarques
 
@@ -45,8 +40,8 @@ Français : bouton vert **Code › Download ZIP**, décompresser, ouvrir un term
   Cette version ne contient que la version navigateur. La version complète avec l’application MATLAB et le manuel de l’enseignant : <https://github.com/temmchen/digital-werkstatt>.
 - Die Digital-Werkstatt ist kein Produkt von Siemens und steht in keiner Verbindung zu Siemens. Es werden keine Schülerdaten gespeichert; ein Name auf dem Ergebnisblatt erscheint nur im Ausdruck.
   L’atelier numérique n’est pas un produit Siemens et n’a aucun lien avec Siemens. Aucune donnée d’élève n’est enregistrée ; un nom sur la feuille de résultat n’apparaît qu’à l’impression.
-- Programmcode: MIT-Lizenz (`LICENSE`). Übungen und Anleitungen: CC BY-SA 4.0 (`LICENSE-CONTENT.md`).
-  Code : licence MIT. Exercices et guides : CC BY-SA 4.0.
+- Lizenz: Alle Rechte vorbehalten – Nutzung nur mit einem von Tom Bleyer erteilten Zugang (`LICENSE`). Der Quelltext ist einsehbar, darf aber ohne schriftliche Erlaubnis nicht genutzt, vervielfältigt, verändert oder weitergegeben werden. Stände bis Version 0.3.1 bleiben unter ihrer damaligen Lizenz (MIT bzw. CC BY-SA 4.0).
+  Licence : tous droits réservés – utilisation uniquement avec un accès accordé par Tom Bleyer (`LICENSE`). Le code source est consultable, mais ne peut être ni utilisé, ni reproduit, ni modifié, ni transmis sans autorisation écrite. Les versions jusqu’à 0.3.1 restent sous leur licence d’alors (MIT ou CC BY-SA 4.0).
 
 Diese Fassung wird aus <https://github.com/temmchen/digital-werkstatt> erzeugt; Änderungen bitte dort.
 Cette version est produite à partir de <https://github.com/temmchen/digital-werkstatt> ; merci d’y proposer les modifications.

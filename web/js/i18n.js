@@ -1,4 +1,6 @@
 // Texts from shared/i18n/<code>.json (same files and keys as MATLAB).
+import { loadJson } from './load.js';
+
 export class Translator {
   constructor(texts, language) {
     this.texts = texts;
@@ -6,9 +8,9 @@ export class Translator {
   }
 
   static async load(base, language) {
-    const response = await fetch(`${base}/i18n/${language}.json`);
-    if (!response.ok) throw new Error(`No language file for "${language}".`);
-    return new Translator(await response.json(), language);
+    let texts;
+    try { texts = await loadJson(`${base}/i18n/${language}.json`); } catch { throw new Error(`No language file for "${language}".`); }
+    return new Translator(texts, language);
   }
 
   t(key, ...args) {

@@ -27,7 +27,7 @@ Ouvre dans un navigateur récent (Safari, Chrome, Edge ou Firefox) l’adresse
 
 **<https://temmchen.github.io/digital-werkstatt-schueler/?lang=fr>**
 
-Tu n’as rien à installer et tu n’as pas besoin de compte. Le programme n’enregistre rien sur toi ; les réglages comme la langue restent seulement dans ton navigateur.
+Tu n’as rien à installer. À la première ouverture, tu te connectes avec l’accès que te donne ton enseignant (invitation par code QR ou identifiant et mot de passe). Le programme n’enregistre rien sur toi ; les réglages comme la langue restent seulement dans ton navigateur.
 
 ### La barre du haut
 

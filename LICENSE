@@ -1,21 +1,52 @@
-MIT License
+Digital-Werkstatt
+Copyright (c) 2026 Tom Bleyer. Alle Rechte vorbehalten. / Tous droits réservés.
 
-Copyright (c) 2026 Tom Bleyer
+DEUTSCH
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Dieses Repository (Programmcode, Übungen, Beispiele, Sprachdateien, Anleitungen, Bilder
+   und alle übrigen Dateien) ist urheberrechtlich geschützt. Alle Rechte liegen bei Tom Bleyer.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Der Quelltext ist öffentlich einsehbar. Das Einsehen ist keine Erlaubnis zur Nutzung.
+   Ohne vorherige schriftliche Erlaubnis von Tom Bleyer ist es nicht gestattet, die Software
+   oder ihre Inhalte zu nutzen, zu vervielfältigen, zu verändern, zu veröffentlichen, weiter-
+   zugeben oder Teile davon in andere Werke zu übernehmen.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Nutzung nur mit Zugang (Lizenz): Schülerinnen, Schüler und Lehrkräfte, denen Tom Bleyer
+   einen Zugang erteilt hat, dürfen die gehostete Seite bzw. die ihnen ausgegebene Fassung
+   (zum Beispiel die Stick-Fassung oder die MATLAB-App) im Unterricht und zum Lernen nutzen,
+   solange der Zugang gilt. Der Zugang ist persönlich bzw. auf die Klasse beschränkt und darf
+   nicht weitergegeben werden. Er kann jederzeit widerrufen werden.
+
+4. Stände, die früher unter der MIT-Lizenz bzw. CC BY-SA 4.0 veröffentlicht wurden (bis
+   einschließlich Version 0.3.1), bleiben unter ihrer damaligen Lizenz. Für alle späteren
+   Stände gilt allein diese Lizenz.
+
+5. Die Software wird ohne Gewähr bereitgestellt. Soweit gesetzlich zulässig, haftet
+   Tom Bleyer nicht für Schäden aus ihrer Nutzung.
+
+Die Digital-Werkstatt ist kein Produkt von Siemens und steht in keiner Verbindung zu Siemens.
+
+FRANÇAIS
+
+1. Ce dépôt (code, exercices, exemples, fichiers de langue, guides, images et tous les autres
+   fichiers) est protégé par le droit d’auteur. Tous les droits appartiennent à Tom Bleyer.
+
+2. Le code source est consultable publiquement. Le consulter ne donne aucun droit
+   d’utilisation. Sans l’autorisation écrite préalable de Tom Bleyer, il est interdit
+   d’utiliser, de reproduire, de modifier, de publier ou de transmettre le logiciel ou son
+   contenu, ou d’en reprendre des parties dans d’autres œuvres.
+
+3. Utilisation uniquement avec un accès (licence) : les élèves et les enseignants auxquels
+   Tom Bleyer a accordé un accès peuvent utiliser la page hébergée ou la version qui leur a
+   été remise (par exemple la version sur clé USB ou l’application MATLAB) en cours et pour
+   apprendre, tant que l’accès est valable. L’accès est personnel ou limité à la classe et ne
+   peut pas être transmis. Il peut être révoqué à tout moment.
+
+4. Les versions publiées auparavant sous licence MIT ou CC BY-SA 4.0 (jusqu’à la version
+   0.3.1 incluse) restent sous leur licence d’alors. Toutes les versions ultérieures relèvent
+   uniquement de la présente licence.
+
+5. Le logiciel est fourni sans garantie. Dans la mesure permise par la loi, Tom Bleyer
+   décline toute responsabilité pour les dommages résultant de son utilisation.
+
+L’atelier numérique (Digital-Werkstatt) n’est pas un produit Siemens et n’a aucun lien avec Siemens.

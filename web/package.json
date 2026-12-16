@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Web version of the Digital-Werkstatt (no build step, no dependencies).",
+  "license": "UNLICENSED",
   "scripts": {
     "test": "node --test test/*.test.mjs"
   }
