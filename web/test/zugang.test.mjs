@@ -77,7 +77,7 @@ test('gate: config/zugang.json is read from the repository root and ships switch
   assert.doesNotMatch(gelesen[0], /\/web\/config\//);
   assert.equal(k.server, 'https://werkbank-zugang.temmchen.workers.dev');
   assert.deepEqual(k.hosts, [HOST]);
-  assert.equal(k.aktiv, false, 'switch "aktiv" in config/zugang.json');
+  assert.equal(k.aktiv, true, 'gate switched on in config/zugang.json (service 1.4.0 knows "digital")');
 });
 
 test('gate: active on the hosted page without access → mask, software "digital" sent', async () => {
