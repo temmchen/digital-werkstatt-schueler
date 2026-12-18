@@ -201,21 +201,19 @@ class App {
   }
 }
 
-// Access gate (docs/ZUGANG.md): shows its own sign-in mask until access is granted. If the gate
-// itself cannot be loaded, the app opens (same rule as the other workshops of this service).
+// A gate or network failure must never open the hosted app.
 async function checkAccess() {
-  try {
-    const { pruefeZugang } = await import('./zugang/tor.js');
-    return await pruefeZugang();
-  } catch (err) {
-    console.warn('Zugang nicht geladen – offen', err);
-    return { frei: true, name: '', art: 'offen' };
-  }
+  const { pruefeZugang } = await import('./zugang/tor.js');
+  return pruefeZugang();
 }
 
 const app = new App();
 window.digitalWerkstatt = app;      // for the browser console and the tests
-checkAccess().then((access) => { app.access = access; return app.start(); }).catch((err) => {
+checkAccess().then((access) => {
+  if (!access.frei) return;
+  app.access = access;
+  return app.start();
+}).catch((err) => {
   document.getElementById('views').replaceChildren(h('p', { class: 'error' }, String(err.message ?? err)));
   throw err;
 });

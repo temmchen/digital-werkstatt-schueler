@@ -2,6 +2,17 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <script data-voltjournal>
+    // Einmalcode vor dem Laden der App aus der Adresszeile entfernen.
+    const voltJournalStart = (() => {
+      let code = null;
+      if (location.hash.startsWith('#vj=')) {
+        code = location.hash.slice(4);
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+      return () => { const wert = code; code = null; return wert; };
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Digital-Werkstatt</title>
   <link rel="stylesheet" href="css/style.css">

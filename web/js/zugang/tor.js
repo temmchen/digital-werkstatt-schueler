@@ -4,9 +4,11 @@
 // Liefert { frei, name, art } – art: 'lehrer' | 'schueler' | 'gast' | 'offen'.
 //
 // Ablauf (docs/ZUGANG.md):
+//   - Der Aufruf aus VoltJournal braucht eine gültige, online bestätigte Freigabe für diese Werkstatt.
+//     Das Tor liest dafür keine lokalen Lizenzen und überschreibt sie auch nicht.
 //   - Stick-Fassung (globalThis.__DIGITAL_WERKSTATT_STICK, gesetzt von web/tools/stick.mjs) → sofort frei, ohne Aufruf.
 //   - Host nicht in "hosts" aus config/zugang.json (lokale Vorschau, file://, App …) → frei mit art 'offen', ohne
-//     Aufruf des Dienstes. Ebenso ohne Server-Adresse, mit "aktiv": false oder wenn die Datei nicht ladbar ist.
+//     Aufruf des Dienstes. Ebenso ohne Server-Adresse, mit "aktiv": false oder wenn die Datei lokal nicht ladbar ist.
 //   - Gespeichertes Zugangszeichen → beim Server prüfen (Widerruf wirkt sofort). Ohne Netz gilt ein früher
 //     bestätigtes Zeichen bis zu seinem Ablauf weiter.
 //   - Sonst: Mit ?einladung=<code> fragt die Maske nur einen Anzeigenamen, sendet die Anfrage und wartet auf die
@@ -15,6 +17,7 @@
 //     vor; das Passwort steht nie in der Adresse.
 //   - Zugang beantragen (nur wenn /api/lage es meldet): Name + Passwort → wartet auf Freigabe (Nachfragen alle 4 s),
 //     danach frei; der Antrag steht wie die Gastanfrage im Speicher des Browsers.
+import { voltJournal } from './voltjournal.js';
 import { NetzFehler, ladeKonfig, rufe, torAktiv } from './api.js';
 import { entfernen, geraeteKennung, lesen, schreiben } from './ablage.js';
 import { passkeyAnmelden, passkeysMoeglich } from './passkey.js';
@@ -277,6 +280,11 @@ export async function pruefeZugang(opt = {}) {
   // Stick-Fassung (eine Datei, file://): keine Anmeldung, kein Aufruf
   if (globalThis.__DIGITAL_WERKSTATT_STICK) return { ...OFFEN };
   const holen = opt.fetch ?? ((...a) => globalThis.fetch(...a));
+  const journal = await voltJournal(holen);
+  if (journal !== null) {
+    const art = location.pathname.startsWith('/digital-werkstatt-schueler/') ? 'schueler' : 'lehrer';
+    return { frei: journal, name: '', art: journal ? art : '' };
+  }
   const einst = await zugangsEinstellung({ ...opt, fetch: holen });
   if (!einst.tor) return { ...OFFEN };
   const umg = {

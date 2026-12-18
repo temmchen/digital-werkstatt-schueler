@@ -12,6 +12,9 @@
 Nur mit Zugang: Deine Lehrkraft gibt dir eine Einladung (QR-Code) oder Anmeldename und Passwort. Nichts installieren, keine Cookies, keine Werbung.
 Uniquement avec un accès : ton enseignant te donne une invitation (code QR) ou un identifiant et un mot de passe. Rien à installer, pas de cookies, pas de publicité.
 
+Lehrkräfte können die Schülerfassung aus VoltJournal über **Übersicht → Tools** öffnen. Diese Freigabe gilt im aktuellen Tab und wird online geprüft.
+Les enseignants peuvent ouvrir la version élève via **Aperçu → Outils** dans VoltJournal. Cet accès est vérifié en ligne dans l’onglet en cours.
+
 ![Die Schaltungs-Werkstatt](docs/img/werkstatt.png)
 
 ## Was kann ich damit machen? · Qu’est-ce que je peux faire ?

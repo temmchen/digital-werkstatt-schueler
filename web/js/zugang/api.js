@@ -12,18 +12,24 @@ function hostsAus(liste) {
 
 /**
  * Lädt die Einstellung { server, aktiv, hosts } von der eigenen Seite (nie vom Dienst). Schlägt das fehl
- * (z. B. file://), gilt der Zugang als aus.
+ * (z. B. file://), gilt der Zugang nur lokal als aus.
  * @param basis  Adresse, gegen die "config/zugang.json" aufgelöst wird (Standard: Wurzel des Repositorys, über web/)
  */
 export async function ladeKonfig(holen = globalThis.fetch, basis = new URL('../../../', import.meta.url)) {
+  // Auf GitHub Pages darf ein fehlgeschlagener Abruf das Tor nicht abschalten.
+  const fallback = globalThis.location?.origin === 'https://temmchen.github.io'
+    ? { server: 'https://werkbank-zugang.temmchen.workers.dev', aktiv: true, hosts: [...STANDARD_HOSTS] }
+    : { server: '', aktiv: false, hosts: [...STANDARD_HOSTS] };
   try {
     const r = await holen(new URL('config/zugang.json', basis), { cache: 'no-store' });
-    if (!r.ok) return { server: '', aktiv: false, hosts: [...STANDARD_HOSTS] };
+    if (!r.ok) return fallback;
     const k = await r.json();
     const server = typeof k.server === 'string' ? k.server.trim().replace(/\/+$/, '') : '';
-    return { server: /^https?:\/\/[^\s]+$/.test(server) ? server : '', aktiv: k.aktiv === true, hosts: hostsAus(k.hosts) };
+    const gueltig = /^https?:\/\/[^\s]+$/.test(server);
+    if (fallback.aktiv && (!gueltig || typeof k.aktiv !== 'boolean')) return fallback;
+    return { server: gueltig ? server : '', aktiv: k.aktiv === true, hosts: hostsAus(k.hosts) };
   } catch {
-    return { server: '', aktiv: false, hosts: [...STANDARD_HOSTS] };
+    return fallback;
   }
 }
 
